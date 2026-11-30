@@ -49,7 +49,7 @@
       "final_phase_impedance": 0.2670276243959482,
       "frame": "co-rotating at omega_0; initial order parameter phase set to zero",
       "seed": 11,
-      "software_result": "MEASURED",
+      "software_result": "FAIL",
       "stop_reason": null,
       "time_step_seconds": 0.0005
     }
