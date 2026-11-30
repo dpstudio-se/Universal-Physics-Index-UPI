@@ -2,6 +2,9 @@
   "assumptions": [
     "The energy whose mass equivalent is taken is a frequency-encoded information carrier."
   ],
+  "falsification_conditions": [
+    "For a frequency-encoded carrier with an operationally declared system boundary and independently measured energy E=hf, an inertial-mass measurement inconsistent with E/c^2 beyond combined uncertainty falsifies the proposed referent identity."
+  ],
   "relation": "DERIVED_FROM",
   "equations": [
     "m = h f / c^2",

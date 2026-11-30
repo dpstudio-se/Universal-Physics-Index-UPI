@@ -2,6 +2,9 @@
   "assumptions": [
     "The inertial station of the measure is information mass."
   ],
+  "falsification_conditions": [
+    "After specifying an operational measure and system boundary, independently calibrated carriers with identical declared information-mass inputs yielding non-equivalent measure outputs under the same mapping falsify the proposed universality."
+  ],
   "relation": "DERIVED_FROM",
   "equations": [
     "m = h f / c^2"

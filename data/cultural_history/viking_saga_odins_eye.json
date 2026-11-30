@@ -6,6 +6,9 @@
   "torus": "ODINS_EYE",
   "node": "VIKING_SAGA_SHADOW_FREQUENCY",
   "status": "HYP",
+  "falsification_conditions": [
+    "For a pre-registered, source-audited saga corpus with fixed event coding and validated shuffled/null controls, absence of reproducible temporal structure exceeding the null distribution falsifies the C3 periodicity hypothesis for that corpus."
+  ],
   "evidence_status": "STOP",
   "tags": [
     "Viking Age",

@@ -7,7 +7,7 @@ from typing import Any
 from .models import Bridge, PhysicsNode, ScientificStatus, VerificationType
 
 ERROR_MESSAGES = {
-    "UPI-E004": "Hypothesis lacks test or falsification metadata",
+    "UPI-E004": "HYP status requires non-empty falsification_conditions",
     "UPI-E005": "Symbolic statement cannot be marked established",
     "UPI-E007": "Scientific claim lacks evidence provenance",
     "UPI-E011": "Reference-frame ambiguity",
@@ -38,17 +38,16 @@ def validate_record_boundaries(data: dict[str, Any]) -> list[str]:
     """Apply evidence-boundary guards to decoded, untrusted JSON data."""
     errors: list[str] = []
     status = data.get("status")
-    if status == ScientificStatus.HYP.value and not any(
-        data.get(field)
-        for field in (
-            "test_method",
-            "predictions",
-            "predicted_observation",
-            "falsification_conditions",
-            "falsification_condition",
-            "measurable_variable",
+    falsification_conditions = data.get("falsification_conditions")
+    has_falsification_conditions = (
+        isinstance(falsification_conditions, list)
+        and bool(falsification_conditions)
+        and all(
+            isinstance(condition, str) and condition.strip()
+            for condition in falsification_conditions
         )
-    ):
+    )
+    if status == ScientificStatus.HYP.value and not has_falsification_conditions:
         errors.append(f"UPI-E004: {ERROR_MESSAGES['UPI-E004']}")
     if status == ScientificStatus.EST.value and data.get("symbolic_interpretation"):
         errors.append(f"UPI-E005: {ERROR_MESSAGES['UPI-E005']}")

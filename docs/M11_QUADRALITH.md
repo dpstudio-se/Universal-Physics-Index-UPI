@@ -39,7 +39,9 @@ but gives no entries or operation defining the phase rotation of each 3×9 block
 
 ### 3×4 Kuramoto torus
 
-`simulate_kuramoto()` uses 12 identical-frequency oscillators, periodic nearest-neighbour XY coupling on a 3×4 lattice, `J=15.0 s^-1`, `f0=8.0 Hz`, RK4, `dt=0.0005 s`, duration `0.250 s`, and deterministic seed 11. The reported phase impedance is evaluated in the frame rotating at `omega0`, with the initial order-parameter phase set to zero. This phase-reference convention is explicit because `|Im(Z)|/(|Re(Z)| + 1e-6)` changes under a common phase rotation; the metric is not phase-reference invariant.
+`simulate_kuramoto()` uses 12 identical-frequency oscillators, periodic nearest-neighbour XY coupling on a 3×4 lattice, `J=15.0 s^-1`, `f0=8.0 Hz`, RK4, `dt=0.0005 s`, duration `0.250 s`, and deterministic seed 11. It includes the declared cavity-feedback term `-gamma_damp * sin(theta[i] - (omega0*t + theta_0[i]))`, with `gamma_damp=34.0 s^-1` and configurable stationary phase offsets `theta_0[i]` (zero by default). This is an explicit numerical model assumption, not an independently established physical mechanism.
+
+The reported phase impedance is evaluated from each oscillator's phase error relative to its own co-rotating target. The test averages `|Z|` and `Omega_Z = |Im(Z)|/(|Re(Z)| + 1e-6)` over `t >= 0.150 s`, after the stated transient interval. No separate 30–110 ms injection term is modeled; the cutoff defines the measurement window, not a simulated injection boundary. Since this ratio depends on phase reference, the target-relative convention is part of the test definition; the result is software verification only.
 
 The thresholds `|Z| >= 0.90` and `Omega_Z <= 0.25` are software acceptance checks for that declared numerical run only. They are not a physical observation or an OpenWave criterion result.
 

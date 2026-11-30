@@ -2,6 +2,9 @@
   "assumptions": [
     "The gravitational side is asymptotically AdS."
   ],
+  "falsification_conditions": [
+    "A verified bulk-boundary pair with non-AdS asymptotics that nevertheless satisfies the stated GKP-Witten dictionary under the same boundary assumptions falsifies the claim that AdS-type asymptotics are necessary here."
+  ],
   "relation": "DERIVED_FROM",
   "equations": [
     "bulk = AdS_{d+1} (plus compact space)"

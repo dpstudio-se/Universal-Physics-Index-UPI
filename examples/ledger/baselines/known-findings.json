@@ -1,11 +1,11 @@
 {
-  "catalog_id": "index-triage-known-findings-v1",
+  "catalog_id": "index-triage-known-findings-v2",
   "workflow_id": "index-triage-v1",
   "status": "SYM",
   "verification_type": "software_test",
   "claims_experimental_verification": false,
   "baseline_runs": 3,
-  "artifact_hash": "733aff76a4d707fff1d2d1f13b6a6fdd4a3e4dc7711c4fe0c4d135a18c33c271",
+  "artifact_hash": "c1a01368733b5cd92ed5af9937ca0a956ad1d18952a780cdb0e41538493abf62",
   "findings": [
     {
       "code": "UPI-E007",
@@ -24,14 +24,6 @@
       "source_path": "bridges/abjm_from_m_brane.json"
     },
     {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:2a47ccdaf254077f",
-      "record_type": "bridge",
-      "class": "hypothesis_boundary_gap",
-      "source_path": "bridges/ads_cft_dual_brane.json"
-    },
-    {
       "code": "UPI-E007",
       "status": "ERR",
       "path": "path:2a47ccdaf254077f",
@@ -40,28 +32,12 @@
       "source_path": "bridges/ads_cft_dual_brane.json"
     },
     {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:3498dcfd18bae69e",
-      "record_type": "bridge",
-      "class": "hypothesis_boundary_gap",
-      "source_path": "bridges/ads_cft_from_ads.json"
-    },
-    {
       "code": "UPI-E007",
       "status": "ERR",
       "path": "path:3498dcfd18bae69e",
       "record_type": "bridge",
       "class": "provenance_gap",
       "source_path": "bridges/ads_cft_from_ads.json"
-    },
-    {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:0e84ad5243a82f03",
-      "record_type": "bridge",
-      "class": "hypothesis_boundary_gap",
-      "source_path": "bridges/ads_cft_from_cft.json"
     },
     {
       "code": "UPI-E007",
@@ -104,14 +80,6 @@
       "source_path": "bridges/hilbert_state_measured_by_born_rule.json"
     },
     {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:dc93823c0adb05c5",
-      "record_type": "bridge",
-      "class": "hypothesis_boundary_gap",
-      "source_path": "bridges/information_mass_from_frequency_mass.json"
-    },
-    {
       "code": "UPI-E007",
       "status": "ERR",
       "path": "path:dc93823c0adb05c5",
@@ -128,28 +96,12 @@
       "source_path": "bridges/leech_from_golay.json"
     },
     {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:9a89799b0bf7bb2f",
-      "record_type": "bridge",
-      "class": "hypothesis_boundary_gap",
-      "source_path": "bridges/measure_dual_bekenstein.json"
-    },
-    {
       "code": "UPI-E007",
       "status": "ERR",
       "path": "path:9a89799b0bf7bb2f",
       "record_type": "bridge",
       "class": "provenance_gap",
       "source_path": "bridges/measure_dual_bekenstein.json"
-    },
-    {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:b133813bd7ca0d66",
-      "record_type": "bridge",
-      "class": "hypothesis_boundary_gap",
-      "source_path": "bridges/measure_from_information_mass.json"
     },
     {
       "code": "UPI-E007",
@@ -166,6 +118,76 @@
       "record_type": "bridge",
       "class": "provenance_gap",
       "source_path": "bridges/multi_qudit_register_from_hilbert_spaces.json"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:0c42289fef07ec74",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:0c42289fef07ec74",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:0c42289fef07ec74",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:0c42289fef07ec74",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:e68a7782771303a0",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:7c4c0f4db6c28acb",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:27dd4377839949e8",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:27dd4377839949e8",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
+      "code": "UPI-E007",
+      "status": "ERR",
+      "path": "path:27dd4377839949e8",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
+      "code": "UPI-E007",
+      "status": "ERR",
+      "path": "path:7d64e80b1eb346e4",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
     },
     {
       "code": "UPI-E007",
@@ -256,6 +278,13 @@
       "source_path": "bridges/torus_search_from_tensor_register.json"
     },
     {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:2dde68bef1692702",
+      "record_type": null,
+      "class": "baseline_refresh_2026-09-24"
+    },
+    {
       "code": "UPI-D003",
       "status": "ERR",
       "path": "path:bd5de5f47561ce33",
@@ -288,94 +317,16 @@
       "source_path": "examples/invalid_symbolic_as_established.json"
     },
     {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:3f70057c5352c8d1",
-      "record_type": null,
-      "class": "source_manifest",
-      "source_path": "sources/indaleko.json"
-    },
-    {
       "code": "UPI-D003",
       "status": "ERR",
-      "path": "path:0c42289fef07ec74",
+      "path": "path:2e88973b805b9db9",
       "record_type": null,
       "class": "baseline_refresh_2026-09-24"
     },
     {
       "code": "UPI-D003",
       "status": "ERR",
-      "path": "path:0c42289fef07ec74",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:0c42289fef07ec74",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:0c42289fef07ec74",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:e68a7782771303a0",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:7c4c0f4db6c28acb",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:27dd4377839949e8",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:27dd4377839949e8",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-E007",
-      "status": "ERR",
-      "path": "path:27dd4377839949e8",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:7d64e80b1eb346e4",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-E007",
-      "status": "ERR",
-      "path": "path:7d64e80b1eb346e4",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:2dde68bef1692702",
+      "path": "path:2e88973b805b9db9",
       "record_type": null,
       "class": "baseline_refresh_2026-09-24"
     },
@@ -383,20 +334,6 @@
       "code": "UPI-D002",
       "status": "STOP",
       "path": "path:163e0b08660814a8",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:2e88973b805b9db9",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:2e88973b805b9db9",
       "record_type": null,
       "class": "baseline_refresh_2026-09-24"
     },
@@ -494,10 +431,19 @@
     {
       "code": "UPI-D002",
       "status": "STOP",
+      "path": "path:3f70057c5352c8d1",
+      "record_type": null,
+      "class": "source_manifest",
+      "source_path": "sources/indaleko.json"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
       "path": "path:0e319f6590b1d7eb",
       "record_type": null,
       "class": "baseline_refresh_2026-09-24"
     }
   ],
-  "confusion_guard": "Cataloged software-test findings remain unresolved until their source records are corrected; catalog membership is not scientific validation."
+  "confusion_guard": "Cataloged software-test findings remain unresolved until their source records are corrected; catalog membership is not scientific validation.",
+  "notes": "Human-approved baseline refresh after adding explicit falsification_conditions to seven HYP bridges. The seven resolved UPI-E004 findings are removed; all 29 UPI-E007 provenance findings remain open. This is software-test evidence only and does not promote scientific status."
 }

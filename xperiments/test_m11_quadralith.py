@@ -80,11 +80,11 @@ def _write_report() -> None:
     criteria = RESULTS["criteria"]
     names = list(criteria)
     colors = [
-        "#4c9f70"
-        if criteria[name]["software_result"] == "PASS"
-        else "#c44e52"
-        if criteria[name]["software_result"] == "FAIL"
-        else "#b7791f"
+        (
+            "#4c9f70"
+            if criteria[name]["software_result"] == "PASS"
+            else "#c44e52" if criteria[name]["software_result"] == "FAIL" else "#b7791f"
+        )
         for name in names
     ]
     fig, axis = plt.subplots(figsize=(11, 4.5))
@@ -171,26 +171,44 @@ def test_annihilation_energy_conservation() -> None:
 
 
 def test_kuramoto_phase_locking() -> None:
-    result = simulate_kuramoto(TorusConfig())
+    config = TorusConfig()
+    result = simulate_kuramoto(config)
+    steady_state = result.times >= 0.150
+    steady_order = float(np.mean(result.order_parameter[steady_state]))
+    steady_impedance = float(np.mean(result.phase_impedance[steady_state]))
     final_order = float(result.order_parameter[-1])
     final_impedance = float(result.phase_impedance[-1])
 
-    criterion_passed = final_order >= 0.90 and final_impedance <= 0.25
+    criterion_passed = steady_order >= 0.90 and steady_impedance <= 0.25
     RESULTS["criteria"]["kuramoto_phase_locking"].update(
         software_result="PASS" if criterion_passed else "FAIL",
         candidate_status="HYP",
         final_order_parameter=final_order,
         final_phase_impedance=final_impedance,
-        time_step_seconds=0.0005,
-        duration_seconds=0.25,
-        carrier_hz=8.0,
-        coupling_per_second=15.0,
-        seed=11,
-        frame="co-rotating at omega_0; initial order parameter phase set to zero",
+        steady_state_mean_order_parameter=steady_order,
+        steady_state_mean_phase_impedance=steady_impedance,
+        measurement_window_start_seconds=0.150,
+        time_step_seconds=config.time_step,
+        duration_seconds=config.duration,
+        carrier_hz=config.carrier_hz,
+        coupling_per_second=config.coupling,
+        gamma_damp_per_second=config.gamma_damp,
+        target_phase_offsets=list(config.target_phase_offsets),
+        seed=config.seed,
+        frame="co-rotating with each declared cavity target phase",
     )
-    assert result.times.shape == (501,)
-    assert final_order >= 0.90
-    assert final_impedance <= 0.25
+    assert result.times.shape == (config.steps + 1,)
+    assert steady_order >= 0.90
+    assert steady_impedance <= 0.25
+
+    offsets = tuple(np.linspace(-0.05, 0.05, config.rows * config.columns))
+    offset_config = TorusConfig(target_phase_offsets=offsets)
+    offset_result = simulate_kuramoto(offset_config)
+    target_phase = offset_config.omega_0 * offset_result.times[-1] + np.asarray(
+        offsets, dtype=np.float64
+    ).reshape(config.rows, config.columns)
+    wrapped_target_error = np.angle(np.exp(1j * (offset_result.phases[-1] - target_phase)))
+    assert np.max(np.abs(wrapped_target_error)) < 0.05
 
 
 def test_cavity_damping_squared_amplitude_ratio() -> None:

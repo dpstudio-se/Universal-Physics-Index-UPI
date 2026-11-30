@@ -2,6 +2,9 @@
   "assumptions": [
     "The field-theory side is conformal, or a relevant deformation of a CFT."
   ],
+  "falsification_conditions": [
+    "For a claimed AdS_{d+1}/CFT_d pair within the stated scope, finding that boundary observables do not carry the conformal symmetry corresponding to the bulk AdS isometry falsifies the proposed relation."
+  ],
   "relation": "DERIVED_FROM",
   "equations": [
     "boundary = CFT_d"

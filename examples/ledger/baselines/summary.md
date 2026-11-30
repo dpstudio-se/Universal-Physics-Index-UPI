@@ -40,3 +40,10 @@ Finish line: three identical redacted reports, no scanner mutation of `data/`.
 - Reproduction/control: On Windows with Python 3.14.7 and pytest 9.1.1, run `.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.pytest-tmp/repair-control-UNIQUE` (choose an unused suffix). Expected and observed after repair: 153 passes. ResonanceFS: 9 passes. Ruff and mypy pass for both packages.
 - Falsification condition: JSON parsing fails, the regenerated report differs from the baseline, artifact hashes disagree, or a control test fails.
 - Scope: `verification_type: software_test`. These results establish local repository/software behavior only; they do not verify physical claims, external connectors, live UI rendering, or the CI Python-version matrix.
+
+## Baseline refresh (2026-11-30)
+
+- Human-approved refresh after adding explicit `falsification_conditions` to the seven HYP bridges that previously triggered `UPI-E004`.
+- Three consecutive read-only reports were byte-identical. Current report SHA-256: `c1a01368733b5cd92ed5af9937ca0a956ad1d18952a780cdb0e41538493abf62`.
+- The seven `UPI-E004` findings are resolved at the record-boundary layer. All 29 `UPI-E007` provenance findings remain open; HYP statuses were not promoted.
+- The refreshed report contains 58 findings. This baseline is `verification_type: software_test` and does not establish physical truth.
