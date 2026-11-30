@@ -199,6 +199,26 @@
     }
   },
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {"const": "HYP"}
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["falsification_conditions"],
+        "properties": {
+          "falsification_conditions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "pattern": "\\S"}
+          }
+        }
+      }
+    }
+  ],
   "if": {
     "properties": {
       "status": {"const": "STOP"}

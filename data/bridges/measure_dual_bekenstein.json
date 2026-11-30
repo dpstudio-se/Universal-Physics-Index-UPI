@@ -3,6 +3,9 @@
     "The mass is treated as a Schwarzschild source.",
     "R_s >> ℓ_P for the EST area law to apply."
   ],
+  "falsification_conditions": [
+    "For a Schwarzschild source satisfying R_s >> ℓ_P, an independent entropy result incompatible with A/(4 ℓ_P^2) at the declared uncertainty after deriving A from the same mass falsifies this duality bridge."
+  ],
   "relation": "DUAL_TO",
   "equations": [
     "S/k = A(m) / (4 ℓ_P^2)",

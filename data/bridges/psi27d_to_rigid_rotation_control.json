@@ -10,6 +10,9 @@
     "The reduced rigid-rotation field is a control only.",
     "No implication of Navier-Stokes regularity follows from this bridge without a proved mapping and bound."
   ],
+  "falsification_conditions": [
+    "Once the Psi27D functional and mapping are specified, failure on the analytic rigid-rotation control to recover omega=curl(u) within declared numerical tolerance, or to satisfy the bridge's predeclared invariant or bound, falsifies this candidate bridge."
+  ],
   "mechanism": "Use the analytic rigid-rotation field as a controlled baseline for testing whether a future Psi27D construction produces a nontrivial invariant or bound.",
   "status": "HYP",
   "confusion_guard": "Control-field compatibility is not evidence that Psi27D exists or controls general 3D Navier-Stokes solutions.",

@@ -2,6 +2,9 @@
   "assumptions": [
     "The 11D Freund–Rubin vacua are the near-horizon limits of M2/M5 stacks."
   ],
+  "falsification_conditions": [
+    "For either listed pair, a controlled calculation of a shared observable such as a spectrum, charge, or correlation function that is incompatible between the bulk and boundary descriptions under the same declared dictionary falsifies this bridge."
+  ],
   "relation": "DUAL_TO",
   "equations": [
     "AdS4 × S7 ↔ ABJM (M2)",

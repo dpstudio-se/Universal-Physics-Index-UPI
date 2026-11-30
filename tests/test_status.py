@@ -20,9 +20,23 @@ def test_all_statuses_are_stable() -> None:
     ]
 
 
-def test_hypothesis_requires_test_metadata() -> None:
-    errors = validate_record_boundaries({"status": "HYP", "provenance": ["proposal"]})
+def test_hypothesis_requires_nonempty_falsification_conditions() -> None:
+    errors = validate_record_boundaries(
+        {
+            "status": "HYP",
+            "provenance": ["proposal"],
+            "predictions": ["A measurable prediction."],
+            "falsification_conditions": ["  "],
+        }
+    )
     assert any(error.startswith("UPI-E004:") for error in errors)
+    assert not validate_record_boundaries(
+        {
+            "status": "HYP",
+            "evidence": [{"type": "other", "source": "test fixture"}],
+            "falsification_conditions": ["A declared result contradicts the hypothesis."],
+        }
+    )
 
 
 def test_symbolic_cannot_be_established() -> None:

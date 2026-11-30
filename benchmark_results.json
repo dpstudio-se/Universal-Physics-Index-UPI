@@ -1,0 +1,82 @@
+{
+  "candidate_status": "HYP",
+  "criteria": {
+    "albert_jordan_product": {
+      "candidate_status": "HYP",
+      "checks": [
+        "identity_element",
+        "commutativity"
+      ],
+      "random_seed": 2026,
+      "software_result": "PASS",
+      "stop_reason": null
+    },
+    "annihilation_energy_conservation": {
+      "candidate_status": "STOP",
+      "euclidean_squared_norm_loss": 1.0,
+      "software_result": "PROJECTOR_ONLY_NORM_LOSS",
+      "stop_reason": "P+ removes 100% of this anti-phase pair's Euclidean squared norm; a physical energy balance requires a declared energy functional and reservoir."
+    },
+    "cavity_damping_ratio": {
+      "candidate_status": "HYP",
+      "kappa": 0.35,
+      "software_result": "PASS",
+      "squared_amplitude_ratio": 0.42250000000000004,
+      "stop_reason": null
+    },
+    "derrick_soliton_stability": {
+      "candidate_status": "STOP",
+      "software_result": "NOT_RUN",
+      "stop_reason": "No soliton evolution equation or perturbation coupling was supplied."
+    },
+    "isometry_and_nullspace_dimension": {
+      "candidate_status": "STOP",
+      "fixture": "synthetic coordinate projection; not M11 P_3x27",
+      "software_result": "PASS",
+      "stop_reason": "The three phase-rotated 3x9 block coefficients were not specified."
+    },
+    "klein_gordon_dispersion": {
+      "candidate_status": "STOP",
+      "software_result": "NOT_RUN",
+      "stop_reason": "No wave equation, field domain, or independent wave solver was supplied."
+    },
+    "kuramoto_phase_locking": {
+      "candidate_status": "HYP",
+      "carrier_hz": 8.0,
+      "coupling_per_second": 15.0,
+      "duration_seconds": 0.25,
+      "final_order_parameter": 0.9999999999974096,
+      "final_phase_impedance": 0.0006993176950984867,
+      "frame": "co-rotating with each declared cavity target phase",
+      "gamma_damp_per_second": 34.0,
+      "measurement_window_start_seconds": 0.15,
+      "seed": 11,
+      "software_result": "PASS",
+      "steady_state_mean_order_parameter": 0.9999999244573032,
+      "steady_state_mean_phase_impedance": 0.005981982764429442,
+      "stop_reason": null,
+      "target_phase_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_step_seconds": 0.0005
+    }
+  },
+  "model": "M11_QUADRALITH",
+  "notes": [
+    "A passing software test does not establish physical truth.",
+    "OpenWave admission, author provenance, and independent adversarial review are not part of this UPI-local adapter."
+  ],
+  "overall_status": "STOP",
+  "verification_type": "software_test"
+}

@@ -7,19 +7,20 @@
   "input_trust": "untrusted",
   "source_paths_redacted": true,
   "summary": {
-    "files_scanned": 102,
-    "records_classified": 98,
-    "findings": 36,
+    "files_scanned": 146,
+    "records_classified": 128,
+    "findings": 58,
     "status_counts": {
-      "DER": 27,
-      "EST": 36,
-      "HYP": 12,
-      "STOP": 12,
-      "SYM": 11
+      "DER": 38,
+      "EST": 39,
+      "HYP": 15,
+      "INVALID": 1,
+      "STOP": 21,
+      "SYM": 14
     },
     "record_type_counts": {
-      "bridge": 40,
-      "node": 57,
+      "bridge": 47,
+      "node": 80,
       "theory": 1
     }
   },
@@ -43,15 +44,6 @@
       "verification_type": "software_test"
     },
     {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:2a47ccdaf254077f",
-      "record_type": "bridge",
-      "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
-      "correction": "Inspect the recorded evidence.",
-      "verification_type": "software_test"
-    },
-    {
       "code": "UPI-E007",
       "status": "ERR",
       "path": "path:2a47ccdaf254077f",
@@ -61,29 +53,11 @@
       "verification_type": "software_test"
     },
     {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:3498dcfd18bae69e",
-      "record_type": "bridge",
-      "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
-      "correction": "Inspect the recorded evidence.",
-      "verification_type": "software_test"
-    },
-    {
       "code": "UPI-E007",
       "status": "ERR",
       "path": "path:3498dcfd18bae69e",
       "record_type": "bridge",
       "message": "UPI-E007: Scientific claim lacks evidence provenance",
-      "correction": "Inspect the recorded evidence.",
-      "verification_type": "software_test"
-    },
-    {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:0e84ad5243a82f03",
-      "record_type": "bridge",
-      "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
       "correction": "Inspect the recorded evidence.",
       "verification_type": "software_test"
     },
@@ -133,15 +107,6 @@
       "verification_type": "software_test"
     },
     {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:dc93823c0adb05c5",
-      "record_type": "bridge",
-      "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
-      "correction": "Inspect the recorded evidence.",
-      "verification_type": "software_test"
-    },
-    {
       "code": "UPI-E007",
       "status": "ERR",
       "path": "path:dc93823c0adb05c5",
@@ -160,29 +125,11 @@
       "verification_type": "software_test"
     },
     {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:9a89799b0bf7bb2f",
-      "record_type": "bridge",
-      "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
-      "correction": "Inspect the recorded evidence.",
-      "verification_type": "software_test"
-    },
-    {
       "code": "UPI-E007",
       "status": "ERR",
       "path": "path:9a89799b0bf7bb2f",
       "record_type": "bridge",
       "message": "UPI-E007: Scientific claim lacks evidence provenance",
-      "correction": "Inspect the recorded evidence.",
-      "verification_type": "software_test"
-    },
-    {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:b133813bd7ca0d66",
-      "record_type": "bridge",
-      "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
       "correction": "Inspect the recorded evidence.",
       "verification_type": "software_test"
     },
@@ -199,6 +146,96 @@
       "code": "UPI-E007",
       "status": "ERR",
       "path": "path:3bd5c188f9aa18fa",
+      "record_type": "bridge",
+      "message": "UPI-E007: Scientific claim lacks evidence provenance",
+      "correction": "Inspect the recorded evidence.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:0c42289fef07ec74",
+      "record_type": "node",
+      "message": "$.status failed enum validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:0c42289fef07ec74",
+      "record_type": "node",
+      "message": "$.address failed pattern validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:0c42289fef07ec74",
+      "record_type": "node",
+      "message": "$ failed required validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:0c42289fef07ec74",
+      "record_type": "node",
+      "message": "$ failed additionalProperties validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:e68a7782771303a0",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:7c4c0f4db6c28acb",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:27dd4377839949e8",
+      "record_type": "node",
+      "message": "$ failed required validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:27dd4377839949e8",
+      "record_type": "node",
+      "message": "$ failed additionalProperties validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-E007",
+      "status": "ERR",
+      "path": "path:27dd4377839949e8",
+      "record_type": "node",
+      "message": "UPI-E007: Scientific claim lacks evidence provenance",
+      "correction": "Inspect the recorded evidence.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-E007",
+      "status": "ERR",
+      "path": "path:7d64e80b1eb346e4",
       "record_type": "bridge",
       "message": "UPI-E007: Scientific claim lacks evidence provenance",
       "correction": "Inspect the recorded evidence.",
@@ -304,6 +341,15 @@
       "verification_type": "software_test"
     },
     {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:2dde68bef1692702",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
       "code": "UPI-D003",
       "status": "ERR",
       "path": "path:bd5de5f47561ce33",
@@ -340,6 +386,150 @@
       "verification_type": "software_test"
     },
     {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:2e88973b805b9db9",
+      "record_type": "node",
+      "message": "$.source_status failed enum validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:2e88973b805b9db9",
+      "record_type": "node",
+      "message": "$ failed additionalProperties validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:163e0b08660814a8",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:70799d3f9238434d",
+      "record_type": "node",
+      "message": "$ failed additionalProperties validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:d7206f9fb6bcbf83",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:18a983a1a7e10deb",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:193e97e5ea144237",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:b453499634275c88",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:463630f666a62908",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:7e050247bb4fb747",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:65d33882ce4842af",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:ec679df0ffcaa6fb",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:48539ea240419382",
+      "record_type": "node",
+      "message": "$.verification_type failed enum validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D003",
+      "status": "ERR",
+      "path": "path:48539ea240419382",
+      "record_type": "node",
+      "message": "$ failed additionalProperties validation.",
+      "correction": "Correct the record so it validates against its declared UPI schema.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-E007",
+      "status": "ERR",
+      "path": "path:48539ea240419382",
+      "record_type": "node",
+      "message": "UPI-E007: Scientific claim lacks evidence provenance",
+      "correction": "Inspect the recorded evidence.",
+      "verification_type": "software_test"
+    },
+    {
+      "code": "UPI-D002",
+      "status": "STOP",
+      "path": "path:937f200f19f77de7",
+      "record_type": null,
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
+    },
+    {
       "code": "UPI-D002",
       "status": "STOP",
       "path": "path:3f70057c5352c8d1",
@@ -349,207 +539,13 @@
       "verification_type": "software_test"
     },
     {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:0c42289fef07ec74",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:0c42289fef07ec74",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:0c42289fef07ec74",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:0c42289fef07ec74",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:e68a7782771303a0",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:7c4c0f4db6c28acb",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:27dd4377839949e8",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:27dd4377839949e8",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-E007",
-      "status": "ERR",
-      "path": "path:27dd4377839949e8",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-E004",
-      "status": "ERR",
-      "path": "path:7d64e80b1eb346e4",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-E007",
-      "status": "ERR",
-      "path": "path:7d64e80b1eb346e4",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:2dde68bef1692702",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:163e0b08660814a8",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:2e88973b805b9db9",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:2e88973b805b9db9",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:70799d3f9238434d",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:d7206f9fb6bcbf83",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:18a983a1a7e10deb",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:193e97e5ea144237",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:b453499634275c88",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:463630f666a62908",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:7e050247bb4fb747",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:65d33882ce4842af",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:ec679df0ffcaa6fb",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:48539ea240419382",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D003",
-      "status": "ERR",
-      "path": "path:48539ea240419382",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-E007",
-      "status": "ERR",
-      "path": "path:48539ea240419382",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
-      "code": "UPI-D002",
-      "status": "STOP",
-      "path": "path:937f200f19f77de7",
-      "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
-    },
-    {
       "code": "UPI-D002",
       "status": "STOP",
       "path": "path:0e319f6590b1d7eb",
       "record_type": null,
-      "class": "baseline_refresh_2026-09-24"
+      "message": "Could not classify record as node, bridge, or theory.",
+      "correction": "Add the required node, bridge, or theory discriminator fields.",
+      "verification_type": "software_test"
     }
   ],
   "inspector": {
@@ -885,9 +881,9 @@
         }
       },
       {
-        "identity_hash": "622702efe000557b7e4f253fb3960a72af7ace6e984bf0286e10ed8964749bb2",
-        "path": "path:39ee32ac96276167",
-        "path_hash": "39ee32ac96276167b9cd8cc4346240ca99d3e8133318c1167f79b6ada55266be",
+        "identity_hash": "cb87a09e8b934483d16bad57116bd04fafb8aced515c2ddecde9bb878abde22c",
+        "path": "path:a96138ea272c057f",
+        "path_hash": "a96138ea272c057f6869d1b6bb0ab48347f07621984bbcf2f4c8afdd8426fccf",
         "record_type": "bridge",
         "status": "DER",
         "scale": {
@@ -897,7 +893,7 @@
           "length_scale_declared": false
         },
         "evidence_count": 1,
-        "equation_count": 0,
+        "equation_count": 2,
         "id": "record:11",
         "layer": "record"
       },
@@ -917,11 +913,11 @@
         "count": 1
       },
       {
-        "identity_hash": "60c994645783f61a7ffdd326d4e4c2f3f60991c9b46185753aa471d108d9f4ef",
-        "path": "path:c24477829b46b35b",
-        "path_hash": "c24477829b46b35b3b963efaa434cf679619e59fd2f6efd8d91124d2fa4e6b9a",
+        "identity_hash": "4683894d64733268d6dc40cb527144060fcf631a17e818833cd2f48ff3d16c12",
+        "path": "path:fa5f3c75b276d481",
+        "path_hash": "fa5f3c75b276d4817fa0184c1fce28a63c5d945d2c6d10964607da462a56a307",
         "record_type": "bridge",
-        "status": "DER",
+        "status": "STOP",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -929,7 +925,7 @@
           "length_scale_declared": false
         },
         "evidence_count": 0,
-        "equation_count": 2,
+        "equation_count": 1,
         "id": "record:12",
         "layer": "record"
       },
@@ -944,19 +940,19 @@
         }
       },
       {
-        "identity_hash": "e42f2b5fa069467f568c411c817fac92d154fbbd2aac9ad34c395b2270ffa675",
-        "path": "path:c042443184af8386",
-        "path_hash": "c042443184af83868a44b6db000bd2ef05b3cea178f78ace62af81e6156376c7",
+        "identity_hash": "d5f45e041f0915e652d4449afcb666bfb34487c138aa00ce28a558920009deb2",
+        "path": "path:9c2169039626dd7d",
+        "path_hash": "9c2169039626dd7d87af35b45ab3d8109524c056f57c6dc4c22f54022e2b1ee7",
         "record_type": "bridge",
-        "status": "EST",
+        "status": "DER",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         },
-        "evidence_count": 0,
-        "equation_count": 2,
+        "evidence_count": 1,
+        "equation_count": 1,
         "id": "record:13",
         "layer": "record"
       },
@@ -971,11 +967,16 @@
         }
       },
       {
-        "identity_hash": "65e327158c9964bd141b06903bc708c9454f850c25d8bf942ae4f857d3ae31ff",
-        "path": "path:24b7480ecdc71f4b",
-        "path_hash": "24b7480ecdc71f4b785f622b49b88c3096f5e310704f1870d374a1dd7d39f5ec",
+        "id": "evidence:13",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "a97975cda89ca9292a8c2c53b25392c995a9ae9a0ddaa362e1c69ba9a4079568",
+        "path": "path:a4382684e2ee52ef",
+        "path_hash": "a4382684e2ee52efbdf53dff5c61cce8a33b25adcb4713c67b39ab90bd87a1ef",
         "record_type": "bridge",
-        "status": "DER",
+        "status": "STOP",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -998,19 +999,19 @@
         }
       },
       {
-        "identity_hash": "375ec05b941f02939bfff4e6dc33507cd84da178381e0ce57f678eac1e9b73be",
-        "path": "path:329776a42b8f5917",
-        "path_hash": "329776a42b8f5917c854ce66efeb5be412594950f1c5cac15e4d48f2ea7eb291",
+        "identity_hash": "622702efe000557b7e4f253fb3960a72af7ace6e984bf0286e10ed8964749bb2",
+        "path": "path:39ee32ac96276167",
+        "path_hash": "39ee32ac96276167b9cd8cc4346240ca99d3e8133318c1167f79b6ada55266be",
         "record_type": "bridge",
-        "status": "EST",
+        "status": "DER",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         },
-        "evidence_count": 0,
-        "equation_count": 2,
+        "evidence_count": 1,
+        "equation_count": 0,
         "id": "record:15",
         "layer": "record"
       },
@@ -1025,11 +1026,16 @@
         }
       },
       {
-        "identity_hash": "b5b65aff88f938f782428925d8374613b9a418adba2502e0a3989f9de796861a",
-        "path": "path:dc93823c0adb05c5",
-        "path_hash": "dc93823c0adb05c5b2b90d3456b4554f901635fcd32d94f4a6dce483dcec9187",
+        "id": "evidence:15",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "60c994645783f61a7ffdd326d4e4c2f3f60991c9b46185753aa471d108d9f4ef",
+        "path": "path:c24477829b46b35b",
+        "path_hash": "c24477829b46b35b3b963efaa434cf679619e59fd2f6efd8d91124d2fa4e6b9a",
         "record_type": "bridge",
-        "status": "HYP",
+        "status": "DER",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -1037,7 +1043,7 @@
           "length_scale_declared": false
         },
         "evidence_count": 0,
-        "equation_count": 3,
+        "equation_count": 2,
         "id": "record:16",
         "layer": "record"
       },
@@ -1052,9 +1058,9 @@
         }
       },
       {
-        "identity_hash": "2c8dc752c57af80cd0e3362293af7e5c7541283c4866460909b6f40143988d72",
-        "path": "path:6479038070bb3750",
-        "path_hash": "6479038070bb375011ba08786bf0c493b43469dc6bbbe0b8e3cbf20b2a229a7c",
+        "identity_hash": "e42f2b5fa069467f568c411c817fac92d154fbbd2aac9ad34c395b2270ffa675",
+        "path": "path:c042443184af8386",
+        "path_hash": "c042443184af83868a44b6db000bd2ef05b3cea178f78ace62af81e6156376c7",
         "record_type": "bridge",
         "status": "EST",
         "scale": {
@@ -1064,7 +1070,7 @@
           "length_scale_declared": false
         },
         "evidence_count": 0,
-        "equation_count": 1,
+        "equation_count": 2,
         "id": "record:17",
         "layer": "record"
       },
@@ -1079,11 +1085,11 @@
         }
       },
       {
-        "identity_hash": "3a899ec0dc97aa9c6ddfbc4f1bfd5194fda2b4568d646bb0c343d8b6cf8ff11b",
-        "path": "path:83dfb821e9f126c3",
-        "path_hash": "83dfb821e9f126c39afb4ef3e4a957781e4dfcf839dacda34f18734371cb1d77",
+        "identity_hash": "65e327158c9964bd141b06903bc708c9454f850c25d8bf942ae4f857d3ae31ff",
+        "path": "path:24b7480ecdc71f4b",
+        "path_hash": "24b7480ecdc71f4b785f622b49b88c3096f5e310704f1870d374a1dd7d39f5ec",
         "record_type": "bridge",
-        "status": "SYM",
+        "status": "DER",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -1091,7 +1097,7 @@
           "length_scale_declared": false
         },
         "evidence_count": 0,
-        "equation_count": 1,
+        "equation_count": 2,
         "id": "record:18",
         "layer": "record"
       },
@@ -1106,11 +1112,11 @@
         }
       },
       {
-        "identity_hash": "580f53d84121f92ec1944853fa604dcbaf16aa0d2d79d5d5e2ae0d690c4faee5",
-        "path": "path:9a89799b0bf7bb2f",
-        "path_hash": "9a89799b0bf7bb2f7dd4b8698ad0b9308dfa1761fbbd7f5ec8b134d2581d85d2",
+        "identity_hash": "7a94fa9211729e451466b8b59f337a571c5c2c81ec8704dc6973e2e3b3dc304c",
+        "path": "path:26054b5d66834634",
+        "path_hash": "26054b5d66834634be24dea23877d1e333ee6f91a0dad41a8b1ee3fb693a5855",
         "record_type": "bridge",
-        "status": "HYP",
+        "status": "STOP",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -1133,6 +1139,168 @@
         }
       },
       {
+        "identity_hash": "e8588f3aa787d56a2c23a997d5333681ffbeed98d00932d1633a7f0d550fcdc7",
+        "path": "path:0abeb2bf06fb2642",
+        "path_hash": "0abeb2bf06fb2642bad3f78ec6157a58cdafdcf5072f0045166754dded8d4a09",
+        "record_type": "bridge",
+        "status": "STOP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 2,
+        "id": "record:20",
+        "layer": "record"
+      },
+      {
+        "id": "scale:20",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "375ec05b941f02939bfff4e6dc33507cd84da178381e0ce57f678eac1e9b73be",
+        "path": "path:329776a42b8f5917",
+        "path_hash": "329776a42b8f5917c854ce66efeb5be412594950f1c5cac15e4d48f2ea7eb291",
+        "record_type": "bridge",
+        "status": "EST",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 2,
+        "id": "record:21",
+        "layer": "record"
+      },
+      {
+        "id": "scale:21",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "b5b65aff88f938f782428925d8374613b9a418adba2502e0a3989f9de796861a",
+        "path": "path:dc93823c0adb05c5",
+        "path_hash": "dc93823c0adb05c5b2b90d3456b4554f901635fcd32d94f4a6dce483dcec9187",
+        "record_type": "bridge",
+        "status": "HYP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 3,
+        "id": "record:22",
+        "layer": "record"
+      },
+      {
+        "id": "scale:22",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "2c8dc752c57af80cd0e3362293af7e5c7541283c4866460909b6f40143988d72",
+        "path": "path:6479038070bb3750",
+        "path_hash": "6479038070bb375011ba08786bf0c493b43469dc6bbbe0b8e3cbf20b2a229a7c",
+        "record_type": "bridge",
+        "status": "EST",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 1,
+        "id": "record:23",
+        "layer": "record"
+      },
+      {
+        "id": "scale:23",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "3a899ec0dc97aa9c6ddfbc4f1bfd5194fda2b4568d646bb0c343d8b6cf8ff11b",
+        "path": "path:83dfb821e9f126c3",
+        "path_hash": "83dfb821e9f126c39afb4ef3e4a957781e4dfcf839dacda34f18734371cb1d77",
+        "record_type": "bridge",
+        "status": "SYM",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 1,
+        "id": "record:24",
+        "layer": "record"
+      },
+      {
+        "id": "scale:24",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "580f53d84121f92ec1944853fa604dcbaf16aa0d2d79d5d5e2ae0d690c4faee5",
+        "path": "path:9a89799b0bf7bb2f",
+        "path_hash": "9a89799b0bf7bb2f7dd4b8698ad0b9308dfa1761fbbd7f5ec8b134d2581d85d2",
+        "record_type": "bridge",
+        "status": "HYP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 2,
+        "id": "record:25",
+        "layer": "record"
+      },
+      {
+        "id": "scale:25",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
         "identity_hash": "f311fd0b11df81efbf9b44d140a3ac3cf18d816707427c039b2296c2f4371c79",
         "path": "path:41767d47c546ae9c",
         "path_hash": "41767d47c546ae9c787993dae554e3d10ad91a9f4a17d67188490b23180a1341",
@@ -1146,11 +1314,11 @@
         },
         "evidence_count": 0,
         "equation_count": 3,
-        "id": "record:20",
+        "id": "record:26",
         "layer": "record"
       },
       {
-        "id": "scale:20",
+        "id": "scale:26",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -1173,11 +1341,11 @@
         },
         "evidence_count": 0,
         "equation_count": 1,
-        "id": "record:21",
+        "id": "record:27",
         "layer": "record"
       },
       {
-        "id": "scale:21",
+        "id": "scale:27",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -1200,178 +1368,6 @@
         },
         "evidence_count": 0,
         "equation_count": 1,
-        "id": "record:22",
-        "layer": "record"
-      },
-      {
-        "id": "scale:22",
-        "layer": "scale",
-        "value": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        }
-      },
-      {
-        "identity_hash": "ebe9e0fe4c2cc7875d6330062f18c5c9d67a60c2f9ff4f6a5b74b2fc3e74f8ea",
-        "path": "path:3bd5c188f9aa18fa",
-        "path_hash": "3bd5c188f9aa18fac754d2a5b9e8089176c33e82fadb7a2bae8b33dab7521cc0",
-        "record_type": "bridge",
-        "status": "EST",
-        "scale": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        },
-        "evidence_count": 0,
-        "equation_count": 2,
-        "id": "record:23",
-        "layer": "record"
-      },
-      {
-        "id": "scale:23",
-        "layer": "scale",
-        "value": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        }
-      },
-      {
-        "identity_hash": "0a51b27233599e2ba77d4a5e1430a91ee18d4bc21930ba35e89fae297963ee99",
-        "path": "path:4e5c7a52e8f3864d",
-        "path_hash": "4e5c7a52e8f3864da0ec799aae931d0322546eba04a1e5ec7de9e50991ee92dc",
-        "record_type": "bridge",
-        "status": "EST",
-        "scale": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        },
-        "evidence_count": 1,
-        "equation_count": 1,
-        "id": "record:24",
-        "layer": "record"
-      },
-      {
-        "id": "scale:24",
-        "layer": "scale",
-        "value": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        }
-      },
-      {
-        "id": "evidence:24",
-        "layer": "evidence",
-        "count": 1
-      },
-      {
-        "identity_hash": "437d5783a0d2bf34c749028ef434eed0820586e47ba31d00cfeda88e99576608",
-        "path": "path:7f15f5953b3e0dc2",
-        "path_hash": "7f15f5953b3e0dc28548704c0e1aca465546c8d265af7e252659af7b11b11f25",
-        "record_type": "bridge",
-        "status": "DER",
-        "scale": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        },
-        "evidence_count": 1,
-        "equation_count": 3,
-        "id": "record:25",
-        "layer": "record"
-      },
-      {
-        "id": "scale:25",
-        "layer": "scale",
-        "value": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        }
-      },
-      {
-        "id": "evidence:25",
-        "layer": "evidence",
-        "count": 1
-      },
-      {
-        "identity_hash": "030251756569b23836ff093c46fbeb863e15012405e2119b89335cebcce1eaf1",
-        "path": "path:598598e0d9c1c907",
-        "path_hash": "598598e0d9c1c90719a1a8b13a1094a9ff0ccd8f9f412eb84ed8dbdd6eba6eb1",
-        "record_type": "bridge",
-        "status": "DER",
-        "scale": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        },
-        "evidence_count": 0,
-        "equation_count": 1,
-        "id": "record:26",
-        "layer": "record"
-      },
-      {
-        "id": "scale:26",
-        "layer": "scale",
-        "value": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        }
-      },
-      {
-        "identity_hash": "0c5af5ac7150c7ed23007abcc7c100afc276070a898276299a926531eb43df30",
-        "path": "path:586a5b090abca157",
-        "path_hash": "586a5b090abca157dbf013739b423c7c05b3c3084c3055d24172c31f53554e54",
-        "record_type": "bridge",
-        "status": "EST",
-        "scale": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        },
-        "evidence_count": 0,
-        "equation_count": 1,
-        "id": "record:27",
-        "layer": "record"
-      },
-      {
-        "id": "scale:27",
-        "layer": "scale",
-        "value": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        }
-      },
-      {
-        "identity_hash": "ac1ce748ed26e15551cc8ef73162fe53e2341416b179cdcc6f7979e32c11a83c",
-        "path": "path:55aa77e30b39cd1e",
-        "path_hash": "55aa77e30b39cd1e7ab55688f9f6939fbe0e6f6fe040cbca23cd38d3d6920f80",
-        "record_type": "bridge",
-        "status": "EST",
-        "scale": {
-          "scope_declared": false,
-          "unit_count": 0,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        },
-        "evidence_count": 0,
-        "equation_count": 2,
         "id": "record:28",
         "layer": "record"
       },
@@ -1386,9 +1382,9 @@
         }
       },
       {
-        "identity_hash": "5544c194137532033416f78c164d8700b75437d5328e25b77732e15eb1c6ab75",
-        "path": "path:416b032fb9612bb8",
-        "path_hash": "416b032fb9612bb8eb13113bdd6b276771140a7f6e4a8126084deb2ec654ed7b",
+        "identity_hash": "ebe9e0fe4c2cc7875d6330062f18c5c9d67a60c2f9ff4f6a5b74b2fc3e74f8ea",
+        "path": "path:3bd5c188f9aa18fa",
+        "path_hash": "3bd5c188f9aa18fac754d2a5b9e8089176c33e82fadb7a2bae8b33dab7521cc0",
         "record_type": "bridge",
         "status": "EST",
         "scale": {
@@ -1413,11 +1409,11 @@
         }
       },
       {
-        "identity_hash": "6fbf2c54e0cf6a3ebef6c63d2d750931541b9a4f158ab6da1451db860f842793",
-        "path": "path:d5b9a8c945e399ed",
-        "path_hash": "d5b9a8c945e399edbf23a8094531969da96f53444775fca5fce437311e13ee7d",
-        "record_type": "bridge",
-        "status": "DER",
+        "identity_hash": "618df01a672165e7089cdeb7baed4ef4baee149280b55d3ad3f43107b7fab2f3",
+        "path": "path:0c42289fef07ec74",
+        "path_hash": "0c42289fef07ec74396c80800ae1c7262681fcb2de25141156e96a8773bd9933",
+        "record_type": "node",
+        "status": "INVALID",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -1425,7 +1421,7 @@
           "length_scale_declared": false
         },
         "evidence_count": 0,
-        "equation_count": 2,
+        "equation_count": 0,
         "id": "record:30",
         "layer": "record"
       },
@@ -1440,18 +1436,18 @@
         }
       },
       {
-        "identity_hash": "0883d6f744eeb88479a890efcc2bf5ff9462502ba83e9b0d1a3dc1d589363fe1",
-        "path": "path:478949fa2de7780c",
-        "path_hash": "478949fa2de7780c510fabc811d44b04fa1d5c3d6a5e29879ef23a0ca668e531",
+        "identity_hash": "0a51b27233599e2ba77d4a5e1430a91ee18d4bc21930ba35e89fae297963ee99",
+        "path": "path:4e5c7a52e8f3864d",
+        "path_hash": "4e5c7a52e8f3864da0ec799aae931d0322546eba04a1e5ec7de9e50991ee92dc",
         "record_type": "bridge",
-        "status": "DER",
+        "status": "EST",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         },
-        "evidence_count": 0,
+        "evidence_count": 1,
         "equation_count": 1,
         "id": "record:31",
         "layer": "record"
@@ -1467,10 +1463,15 @@
         }
       },
       {
-        "identity_hash": "d103a0e23f648c119bea9d4f95accf9c0d482c5299113bac673abbdfee473a48",
-        "path": "path:574d2666a3d3785e",
-        "path_hash": "574d2666a3d3785e9b4a113f58fb03757a72c065a79ba05d0e3550e771cd2d95",
-        "record_type": "bridge",
+        "id": "evidence:31",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "7754eff98137e698d78688aadad8a575e82360efb3809c42e5ab5c0ab588d19c",
+        "path": "path:27dd4377839949e8",
+        "path_hash": "27dd4377839949e8f77d2aca9a0c615115b35c32a6e4b5781a20e446450837b4",
+        "record_type": "node",
         "status": "DER",
         "scale": {
           "scope_declared": false,
@@ -1479,7 +1480,7 @@
           "length_scale_declared": false
         },
         "evidence_count": 0,
-        "equation_count": 1,
+        "equation_count": 0,
         "id": "record:32",
         "layer": "record"
       },
@@ -1494,19 +1495,19 @@
         }
       },
       {
-        "identity_hash": "e19d83d5940611e2a4550a2a1ac9a756786648c0cb324b42ef435bdb1129ec5b",
-        "path": "path:d7c7756bab6b6e52",
-        "path_hash": "d7c7756bab6b6e52991be3c1cb36b903c1e5e835ae68ceb44653a503dcca3bec",
+        "identity_hash": "437d5783a0d2bf34c749028ef434eed0820586e47ba31d00cfeda88e99576608",
+        "path": "path:7f15f5953b3e0dc2",
+        "path_hash": "7f15f5953b3e0dc28548704c0e1aca465546c8d265af7e252659af7b11b11f25",
         "record_type": "bridge",
-        "status": "STOP",
+        "status": "DER",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         },
-        "evidence_count": 0,
-        "equation_count": 2,
+        "evidence_count": 1,
+        "equation_count": 3,
         "id": "record:33",
         "layer": "record"
       },
@@ -1521,19 +1522,24 @@
         }
       },
       {
-        "identity_hash": "18ffeec14e31d6a1aa10bf5799a804b111bb375eacafb66b4bb73ed51f8ae0ba",
-        "path": "path:918418fd90fd8805",
-        "path_hash": "918418fd90fd88051fbfadfcafc8e5460ecdfdbb0cea5849470e6634a7ee7243",
+        "id": "evidence:33",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "b4510bdc122103e5b20a94376c158d2cd2887f022247fde88c9e9690e9712e69",
+        "path": "path:7d64e80b1eb346e4",
+        "path_hash": "7d64e80b1eb346e47f74990674f701aced04379c166f2b223c8a08898cc0ac03",
         "record_type": "bridge",
-        "status": "DER",
+        "status": "HYP",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         },
-        "evidence_count": 1,
-        "equation_count": 1,
+        "evidence_count": 0,
+        "equation_count": 2,
         "id": "record:34",
         "layer": "record"
       },
@@ -1548,14 +1554,9 @@
         }
       },
       {
-        "id": "evidence:34",
-        "layer": "evidence",
-        "count": 1
-      },
-      {
-        "identity_hash": "710c6024448dd21c80093f21f22708b3854cf113a813f6e5bbef022acc7f3439",
-        "path": "path:eb3cb3dfbbf1d2dc",
-        "path_hash": "eb3cb3dfbbf1d2dcbbbc02ef6ce4b27874af8e8f5d41428332f36f8a7f610b14",
+        "identity_hash": "030251756569b23836ff093c46fbeb863e15012405e2119b89335cebcce1eaf1",
+        "path": "path:598598e0d9c1c907",
+        "path_hash": "598598e0d9c1c90719a1a8b13a1094a9ff0ccd8f9f412eb84ed8dbdd6eba6eb1",
         "record_type": "bridge",
         "status": "DER",
         "scale": {
@@ -1564,8 +1565,8 @@
           "time_scale_declared": false,
           "length_scale_declared": false
         },
-        "evidence_count": 1,
-        "equation_count": 2,
+        "evidence_count": 0,
+        "equation_count": 1,
         "id": "record:35",
         "layer": "record"
       },
@@ -1580,16 +1581,11 @@
         }
       },
       {
-        "id": "evidence:35",
-        "layer": "evidence",
-        "count": 1
-      },
-      {
-        "identity_hash": "349aefeb27029b8e1d72e44cfd03b221ba6cc19cab400cf2e0e5d787b3fad8a9",
-        "path": "path:ee94c7d02daa9057",
-        "path_hash": "ee94c7d02daa90578e4a4f4831d8107bfb2090a3431f90f323b401c7cab58a31",
+        "identity_hash": "0c5af5ac7150c7ed23007abcc7c100afc276070a898276299a926531eb43df30",
+        "path": "path:586a5b090abca157",
+        "path_hash": "586a5b090abca157dbf013739b423c7c05b3c3084c3055d24172c31f53554e54",
         "record_type": "bridge",
-        "status": "DER",
+        "status": "EST",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -1597,7 +1593,7 @@
           "length_scale_declared": false
         },
         "evidence_count": 0,
-        "equation_count": 3,
+        "equation_count": 1,
         "id": "record:36",
         "layer": "record"
       },
@@ -1612,11 +1608,11 @@
         }
       },
       {
-        "identity_hash": "167236565293ae1600096cdebb0684fd619df7374919076a88d6968eaeab301a",
-        "path": "path:d352429f74102024",
-        "path_hash": "d352429f7410202445810e4ec73b0b75c252a3963e2f96bad7210ec3b06700b5",
+        "identity_hash": "ac1ce748ed26e15551cc8ef73162fe53e2341416b179cdcc6f7979e32c11a83c",
+        "path": "path:55aa77e30b39cd1e",
+        "path_hash": "55aa77e30b39cd1e7ab55688f9f6939fbe0e6f6fe040cbca23cd38d3d6920f80",
         "record_type": "bridge",
-        "status": "DER",
+        "status": "EST",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -1639,11 +1635,11 @@
         }
       },
       {
-        "identity_hash": "0b66eca99a257fb8d55d87a7bdf2eda31795f7d91e885a7b01a4516f61caf9be",
-        "path": "path:d426cc2827628c6e",
-        "path_hash": "d426cc2827628c6e2afc7e59b3a6e9edb402a6197aa9b4b80a33b6afe8b8e9cb",
+        "identity_hash": "5544c194137532033416f78c164d8700b75437d5328e25b77732e15eb1c6ab75",
+        "path": "path:416b032fb9612bb8",
+        "path_hash": "416b032fb9612bb8eb13113bdd6b276771140a7f6e4a8126084deb2ec654ed7b",
         "record_type": "bridge",
-        "status": "DER",
+        "status": "EST",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -1666,9 +1662,9 @@
         }
       },
       {
-        "identity_hash": "5dfcab21c43ba3cfcba6b70b676eee3e4e586920d150e49b54ceb85cd726e691",
-        "path": "path:bb3fcbbc671dae68",
-        "path_hash": "bb3fcbbc671dae683eba266616a9f1351ce3c187a77567216d56b996d8069b24",
+        "identity_hash": "6fbf2c54e0cf6a3ebef6c63d2d750931541b9a4f158ab6da1451db860f842793",
+        "path": "path:d5b9a8c945e399ed",
+        "path_hash": "d5b9a8c945e399edbf23a8094531969da96f53444775fca5fce437311e13ee7d",
         "record_type": "bridge",
         "status": "DER",
         "scale": {
@@ -1693,11 +1689,11 @@
         }
       },
       {
-        "identity_hash": "a50206805db10f059894bcb54d7fdb89ac4e757fe883b476d46e23111bc0824c",
-        "path": "path:e51dc749ada200b2",
-        "path_hash": "e51dc749ada200b2dfe2f7b695f4a8ff90c80a51d11eb11535935fdf31a06b2c",
+        "identity_hash": "0883d6f744eeb88479a890efcc2bf5ff9462502ba83e9b0d1a3dc1d589363fe1",
+        "path": "path:478949fa2de7780c",
+        "path_hash": "478949fa2de7780c510fabc811d44b04fa1d5c3d6a5e29879ef23a0ca668e531",
         "record_type": "bridge",
-        "status": "STOP",
+        "status": "DER",
         "scale": {
           "scope_declared": false,
           "unit_count": 0,
@@ -1705,7 +1701,7 @@
           "length_scale_declared": false
         },
         "evidence_count": 0,
-        "equation_count": 2,
+        "equation_count": 1,
         "id": "record:40",
         "layer": "record"
       },
@@ -1720,19 +1716,19 @@
         }
       },
       {
-        "identity_hash": "0c3d30b6cea23fe151ea9bcf789c6c1dd6ccbe7ef14a764876e2e0b3a01f8180",
-        "path": "path:e1b7d554a4ee0340",
-        "path_hash": "e1b7d554a4ee0340b00b9ce28dd4c4d687bc5ff1077bd2abd9564caac0020ad4",
-        "record_type": "node",
-        "status": "EST",
+        "identity_hash": "d103a0e23f648c119bea9d4f95accf9c0d482c5299113bac673abbdfee473a48",
+        "path": "path:574d2666a3d3785e",
+        "path_hash": "574d2666a3d3785e9b4a113f58fb03757a72c065a79ba05d0e3550e771cd2d95",
+        "record_type": "bridge",
+        "status": "DER",
         "scale": {
           "scope_declared": false,
-          "unit_count": 1,
+          "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         },
-        "evidence_count": 1,
-        "equation_count": 3,
+        "evidence_count": 0,
+        "equation_count": 1,
         "id": "record:41",
         "layer": "record"
       },
@@ -1741,30 +1737,25 @@
         "layer": "scale",
         "value": {
           "scope_declared": false,
-          "unit_count": 1,
+          "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         }
       },
       {
-        "id": "evidence:41",
-        "layer": "evidence",
-        "count": 1
-      },
-      {
-        "identity_hash": "56cbc3d0d75f1ccf6b811ab09b79eef67e3c675c0368217ea358713d98371e17",
-        "path": "path:52f5efda3f6949f3",
-        "path_hash": "52f5efda3f6949f3a5bb7ef81c216104875cd76f1b0f1e8e7e9d21692f8e9560",
-        "record_type": "node",
-        "status": "EST",
+        "identity_hash": "e19d83d5940611e2a4550a2a1ac9a756786648c0cb324b42ef435bdb1129ec5b",
+        "path": "path:d7c7756bab6b6e52",
+        "path_hash": "d7c7756bab6b6e52991be3c1cb36b903c1e5e835ae68ceb44653a503dcca3bec",
+        "record_type": "bridge",
+        "status": "STOP",
         "scale": {
           "scope_declared": false,
-          "unit_count": 1,
+          "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         },
-        "evidence_count": 2,
-        "equation_count": 3,
+        "evidence_count": 0,
+        "equation_count": 2,
         "id": "record:42",
         "layer": "record"
       },
@@ -1773,53 +1764,16 @@
         "layer": "scale",
         "value": {
           "scope_declared": false,
-          "unit_count": 1,
+          "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         }
       },
       {
-        "id": "evidence:42",
-        "layer": "evidence",
-        "count": 2
-      },
-      {
-        "identity_hash": "966edcb7a3aa9aef7cf1914660744d9a2c96c6eb030e0c451b53915e8b1847a6",
-        "path": "path:7f18b21044220be2",
-        "path_hash": "7f18b21044220be2ea90a9094ef1ba6d86a440f3826a63e40c8d2406cd59efe3",
-        "record_type": "node",
-        "status": "EST",
-        "scale": {
-          "scope_declared": false,
-          "unit_count": 1,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        },
-        "evidence_count": 2,
-        "equation_count": 3,
-        "id": "record:43",
-        "layer": "record"
-      },
-      {
-        "id": "scale:43",
-        "layer": "scale",
-        "value": {
-          "scope_declared": false,
-          "unit_count": 1,
-          "time_scale_declared": false,
-          "length_scale_declared": false
-        }
-      },
-      {
-        "id": "evidence:43",
-        "layer": "evidence",
-        "count": 2
-      },
-      {
-        "identity_hash": "0974e8cb16abbe59db88a0406feed5aa4d12b06eec51b58ea665fc476325f81e",
-        "path": "path:538f5102fc7051f0",
-        "path_hash": "538f5102fc7051f02bc3ee29fbe30d8c6eb505b2c5e066cb07f8b819f734f667",
-        "record_type": "node",
+        "identity_hash": "18ffeec14e31d6a1aa10bf5799a804b111bb375eacafb66b4bb73ed51f8ae0ba",
+        "path": "path:918418fd90fd8805",
+        "path_hash": "918418fd90fd88051fbfadfcafc8e5460ecdfdbb0cea5849470e6634a7ee7243",
+        "record_type": "bridge",
         "status": "DER",
         "scale": {
           "scope_declared": false,
@@ -1828,7 +1782,39 @@
           "length_scale_declared": false
         },
         "evidence_count": 1,
-        "equation_count": 5,
+        "equation_count": 1,
+        "id": "record:43",
+        "layer": "record"
+      },
+      {
+        "id": "scale:43",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "id": "evidence:43",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "710c6024448dd21c80093f21f22708b3854cf113a813f6e5bbef022acc7f3439",
+        "path": "path:eb3cb3dfbbf1d2dc",
+        "path_hash": "eb3cb3dfbbf1d2dcbbbc02ef6ce4b27874af8e8f5d41428332f36f8a7f610b14",
+        "record_type": "bridge",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 1,
+        "equation_count": 2,
         "id": "record:44",
         "layer": "record"
       },
@@ -1848,6 +1834,350 @@
         "count": 1
       },
       {
+        "identity_hash": "349aefeb27029b8e1d72e44cfd03b221ba6cc19cab400cf2e0e5d787b3fad8a9",
+        "path": "path:ee94c7d02daa9057",
+        "path_hash": "ee94c7d02daa90578e4a4f4831d8107bfb2090a3431f90f323b401c7cab58a31",
+        "record_type": "bridge",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 3,
+        "id": "record:45",
+        "layer": "record"
+      },
+      {
+        "id": "scale:45",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "167236565293ae1600096cdebb0684fd619df7374919076a88d6968eaeab301a",
+        "path": "path:d352429f74102024",
+        "path_hash": "d352429f7410202445810e4ec73b0b75c252a3963e2f96bad7210ec3b06700b5",
+        "record_type": "bridge",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 2,
+        "id": "record:46",
+        "layer": "record"
+      },
+      {
+        "id": "scale:46",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "0b66eca99a257fb8d55d87a7bdf2eda31795f7d91e885a7b01a4516f61caf9be",
+        "path": "path:d426cc2827628c6e",
+        "path_hash": "d426cc2827628c6e2afc7e59b3a6e9edb402a6197aa9b4b80a33b6afe8b8e9cb",
+        "record_type": "bridge",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 2,
+        "id": "record:47",
+        "layer": "record"
+      },
+      {
+        "id": "scale:47",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "5dfcab21c43ba3cfcba6b70b676eee3e4e586920d150e49b54ceb85cd726e691",
+        "path": "path:bb3fcbbc671dae68",
+        "path_hash": "bb3fcbbc671dae683eba266616a9f1351ce3c187a77567216d56b996d8069b24",
+        "record_type": "bridge",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 2,
+        "id": "record:48",
+        "layer": "record"
+      },
+      {
+        "id": "scale:48",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "a50206805db10f059894bcb54d7fdb89ac4e757fe883b476d46e23111bc0824c",
+        "path": "path:e51dc749ada200b2",
+        "path_hash": "e51dc749ada200b2dfe2f7b695f4a8ff90c80a51d11eb11535935fdf31a06b2c",
+        "record_type": "bridge",
+        "status": "STOP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 2,
+        "id": "record:49",
+        "layer": "record"
+      },
+      {
+        "id": "scale:49",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "3c4e4455b658c7326fd9a462decb1e253584f57ec482881beec206b08269bd51",
+        "path": "path:7d05721e1ee4b59c",
+        "path_hash": "7d05721e1ee4b59c09cfb60485821a45c9edc693d4e49600beccafcc60be43ac",
+        "record_type": "node",
+        "status": "EST",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 3,
+        "id": "record:50",
+        "layer": "record"
+      },
+      {
+        "id": "scale:50",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "0c3d30b6cea23fe151ea9bcf789c6c1dd6ccbe7ef14a764876e2e0b3a01f8180",
+        "path": "path:e1b7d554a4ee0340",
+        "path_hash": "e1b7d554a4ee0340b00b9ce28dd4c4d687bc5ff1077bd2abd9564caac0020ad4",
+        "record_type": "node",
+        "status": "EST",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 1,
+        "equation_count": 3,
+        "id": "record:51",
+        "layer": "record"
+      },
+      {
+        "id": "scale:51",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "id": "evidence:51",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "014cc214144401f18aa1f30aeeb7ef85bf622113d6c494ce52dc68870c8ede68",
+        "path": "path:4f47b6c783fbe81f",
+        "path_hash": "4f47b6c783fbe81f938310d804b8ffad7c8c07b1ef7286f5c09a7f394b56e23c",
+        "record_type": "node",
+        "status": "EST",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 3,
+        "id": "record:52",
+        "layer": "record"
+      },
+      {
+        "id": "scale:52",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "56cbc3d0d75f1ccf6b811ab09b79eef67e3c675c0368217ea358713d98371e17",
+        "path": "path:52f5efda3f6949f3",
+        "path_hash": "52f5efda3f6949f3a5bb7ef81c216104875cd76f1b0f1e8e7e9d21692f8e9560",
+        "record_type": "node",
+        "status": "EST",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 2,
+        "equation_count": 3,
+        "id": "record:53",
+        "layer": "record"
+      },
+      {
+        "id": "scale:53",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "id": "evidence:53",
+        "layer": "evidence",
+        "count": 2
+      },
+      {
+        "identity_hash": "966edcb7a3aa9aef7cf1914660744d9a2c96c6eb030e0c451b53915e8b1847a6",
+        "path": "path:7f18b21044220be2",
+        "path_hash": "7f18b21044220be2ea90a9094ef1ba6d86a440f3826a63e40c8d2406cd59efe3",
+        "record_type": "node",
+        "status": "EST",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 2,
+        "equation_count": 3,
+        "id": "record:54",
+        "layer": "record"
+      },
+      {
+        "id": "scale:54",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "id": "evidence:54",
+        "layer": "evidence",
+        "count": 2
+      },
+      {
+        "identity_hash": "0974e8cb16abbe59db88a0406feed5aa4d12b06eec51b58ea665fc476325f81e",
+        "path": "path:538f5102fc7051f0",
+        "path_hash": "538f5102fc7051f02bc3ee29fbe30d8c6eb505b2c5e066cb07f8b819f734f667",
+        "record_type": "node",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 1,
+        "equation_count": 5,
+        "id": "record:55",
+        "layer": "record"
+      },
+      {
+        "id": "scale:55",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "id": "evidence:55",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "dc62722a9b25a626bace5a2bfda09c8ec7e582c58d5bbdb4bff92c78fe10b5b7",
+        "path": "path:1d82c90ea91756d9",
+        "path_hash": "1d82c90ea91756d9c9052f385a4bd131047aa6fb07290ea1a10f7feadb29cd36",
+        "record_type": "node",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 6,
+        "id": "record:56",
+        "layer": "record"
+      },
+      {
+        "id": "scale:56",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
         "identity_hash": "1498ae25ca5e53e1f649cede16c2e75ea20504b40bf79d2bcc86a01ea6610368",
         "path": "path:38a79c4bb365b1f4",
         "path_hash": "38a79c4bb365b1f48d342fd81b7bcae073c5ecebc96ea324b64dd5220df56dc6",
@@ -1861,11 +2191,11 @@
         },
         "evidence_count": 0,
         "equation_count": 2,
-        "id": "record:45",
+        "id": "record:57",
         "layer": "record"
       },
       {
-        "id": "scale:45",
+        "id": "scale:57",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -1888,11 +2218,11 @@
         },
         "evidence_count": 1,
         "equation_count": 3,
-        "id": "record:46",
+        "id": "record:58",
         "layer": "record"
       },
       {
-        "id": "scale:46",
+        "id": "scale:58",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -1902,7 +2232,7 @@
         }
       },
       {
-        "id": "evidence:46",
+        "id": "evidence:58",
         "layer": "evidence",
         "count": 1
       },
@@ -1920,11 +2250,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:47",
+        "id": "record:59",
         "layer": "record"
       },
       {
-        "id": "scale:47",
+        "id": "scale:59",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -1934,7 +2264,7 @@
         }
       },
       {
-        "id": "evidence:47",
+        "id": "evidence:59",
         "layer": "evidence",
         "count": 1
       },
@@ -1952,11 +2282,11 @@
         },
         "evidence_count": 1,
         "equation_count": 3,
-        "id": "record:48",
+        "id": "record:60",
         "layer": "record"
       },
       {
-        "id": "scale:48",
+        "id": "scale:60",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -1966,7 +2296,7 @@
         }
       },
       {
-        "id": "evidence:48",
+        "id": "evidence:60",
         "layer": "evidence",
         "count": 1
       },
@@ -1984,11 +2314,11 @@
         },
         "evidence_count": 1,
         "equation_count": 3,
-        "id": "record:49",
+        "id": "record:61",
         "layer": "record"
       },
       {
-        "id": "scale:49",
+        "id": "scale:61",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -1998,7 +2328,7 @@
         }
       },
       {
-        "id": "evidence:49",
+        "id": "evidence:61",
         "layer": "evidence",
         "count": 1
       },
@@ -2016,11 +2346,11 @@
         },
         "evidence_count": 1,
         "equation_count": 3,
-        "id": "record:50",
+        "id": "record:62",
         "layer": "record"
       },
       {
-        "id": "scale:50",
+        "id": "scale:62",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2030,7 +2360,7 @@
         }
       },
       {
-        "id": "evidence:50",
+        "id": "evidence:62",
         "layer": "evidence",
         "count": 1
       },
@@ -2048,11 +2378,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:51",
+        "id": "record:63",
         "layer": "record"
       },
       {
-        "id": "scale:51",
+        "id": "scale:63",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2062,7 +2392,7 @@
         }
       },
       {
-        "id": "evidence:51",
+        "id": "evidence:63",
         "layer": "evidence",
         "count": 1
       },
@@ -2080,11 +2410,11 @@
         },
         "evidence_count": 1,
         "equation_count": 4,
-        "id": "record:52",
+        "id": "record:64",
         "layer": "record"
       },
       {
-        "id": "scale:52",
+        "id": "scale:64",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2094,7 +2424,7 @@
         }
       },
       {
-        "id": "evidence:52",
+        "id": "evidence:64",
         "layer": "evidence",
         "count": 1
       },
@@ -2112,11 +2442,11 @@
         },
         "evidence_count": 1,
         "equation_count": 3,
-        "id": "record:53",
+        "id": "record:65",
         "layer": "record"
       },
       {
-        "id": "scale:53",
+        "id": "scale:65",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2126,7 +2456,7 @@
         }
       },
       {
-        "id": "evidence:53",
+        "id": "evidence:65",
         "layer": "evidence",
         "count": 1
       },
@@ -2144,11 +2474,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:54",
+        "id": "record:66",
         "layer": "record"
       },
       {
-        "id": "scale:54",
+        "id": "scale:66",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2158,7 +2488,7 @@
         }
       },
       {
-        "id": "evidence:54",
+        "id": "evidence:66",
         "layer": "evidence",
         "count": 1
       },
@@ -2176,11 +2506,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:55",
+        "id": "record:67",
         "layer": "record"
       },
       {
-        "id": "scale:55",
+        "id": "scale:67",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2190,7 +2520,7 @@
         }
       },
       {
-        "id": "evidence:55",
+        "id": "evidence:67",
         "layer": "evidence",
         "count": 1
       },
@@ -2208,11 +2538,11 @@
         },
         "evidence_count": 1,
         "equation_count": 3,
-        "id": "record:56",
+        "id": "record:68",
         "layer": "record"
       },
       {
-        "id": "scale:56",
+        "id": "scale:68",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2222,7 +2552,39 @@
         }
       },
       {
-        "id": "evidence:56",
+        "id": "evidence:68",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "ed4834cf5d0ee81ec3b846455297ccb6ce72299f7b566cd5495959e6adb4f23d",
+        "path": "path:7c3c195ddf67890d",
+        "path_hash": "7c3c195ddf67890dc7590e4f429b7d57a8a7ce19e7d9decfe12b5fff858687dd",
+        "record_type": "node",
+        "status": "STOP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 3,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 1,
+        "equation_count": 2,
+        "id": "record:69",
+        "layer": "record"
+      },
+      {
+        "id": "scale:69",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 3,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "id": "evidence:69",
         "layer": "evidence",
         "count": 1
       },
@@ -2240,11 +2602,11 @@
         },
         "evidence_count": 0,
         "equation_count": 0,
-        "id": "record:57",
+        "id": "record:70",
         "layer": "record"
       },
       {
-        "id": "scale:57",
+        "id": "scale:70",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2267,11 +2629,11 @@
         },
         "evidence_count": 0,
         "equation_count": 0,
-        "id": "record:58",
+        "id": "record:71",
         "layer": "record"
       },
       {
-        "id": "scale:58",
+        "id": "scale:71",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2294,11 +2656,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:59",
+        "id": "record:72",
         "layer": "record"
       },
       {
-        "id": "scale:59",
+        "id": "scale:72",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2308,7 +2670,7 @@
         }
       },
       {
-        "id": "evidence:59",
+        "id": "evidence:72",
         "layer": "evidence",
         "count": 1
       },
@@ -2326,11 +2688,11 @@
         },
         "evidence_count": 3,
         "equation_count": 9,
-        "id": "record:60",
+        "id": "record:73",
         "layer": "record"
       },
       {
-        "id": "scale:60",
+        "id": "scale:73",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2340,7 +2702,7 @@
         }
       },
       {
-        "id": "evidence:60",
+        "id": "evidence:73",
         "layer": "evidence",
         "count": 3
       },
@@ -2358,11 +2720,11 @@
         },
         "evidence_count": 1,
         "equation_count": 0,
-        "id": "record:61",
+        "id": "record:74",
         "layer": "record"
       },
       {
-        "id": "scale:61",
+        "id": "scale:74",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2372,7 +2734,7 @@
         }
       },
       {
-        "id": "evidence:61",
+        "id": "evidence:74",
         "layer": "evidence",
         "count": 1
       },
@@ -2390,11 +2752,11 @@
         },
         "evidence_count": 1,
         "equation_count": 1,
-        "id": "record:62",
+        "id": "record:75",
         "layer": "record"
       },
       {
-        "id": "scale:62",
+        "id": "scale:75",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2404,7 +2766,7 @@
         }
       },
       {
-        "id": "evidence:62",
+        "id": "evidence:75",
         "layer": "evidence",
         "count": 1
       },
@@ -2422,11 +2784,11 @@
         },
         "evidence_count": 0,
         "equation_count": 0,
-        "id": "record:63",
+        "id": "record:76",
         "layer": "record"
       },
       {
-        "id": "scale:63",
+        "id": "scale:76",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2449,11 +2811,11 @@
         },
         "evidence_count": 1,
         "equation_count": 0,
-        "id": "record:64",
+        "id": "record:77",
         "layer": "record"
       },
       {
-        "id": "scale:64",
+        "id": "scale:77",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2463,7 +2825,7 @@
         }
       },
       {
-        "id": "evidence:64",
+        "id": "evidence:77",
         "layer": "evidence",
         "count": 1
       },
@@ -2481,11 +2843,11 @@
         },
         "evidence_count": 0,
         "equation_count": 0,
-        "id": "record:65",
+        "id": "record:78",
         "layer": "record"
       },
       {
-        "id": "scale:65",
+        "id": "scale:78",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2508,11 +2870,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:66",
+        "id": "record:79",
         "layer": "record"
       },
       {
-        "id": "scale:66",
+        "id": "scale:79",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2522,7 +2884,7 @@
         }
       },
       {
-        "id": "evidence:66",
+        "id": "evidence:79",
         "layer": "evidence",
         "count": 1
       },
@@ -2540,11 +2902,11 @@
         },
         "evidence_count": 0,
         "equation_count": 2,
-        "id": "record:67",
+        "id": "record:80",
         "layer": "record"
       },
       {
-        "id": "scale:67",
+        "id": "scale:80",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2567,11 +2929,11 @@
         },
         "evidence_count": 0,
         "equation_count": 0,
-        "id": "record:68",
+        "id": "record:81",
         "layer": "record"
       },
       {
-        "id": "scale:68",
+        "id": "scale:81",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2594,15 +2956,187 @@
         },
         "evidence_count": 0,
         "equation_count": 0,
-        "id": "record:69",
+        "id": "record:82",
         "layer": "record"
       },
       {
-        "id": "scale:69",
+        "id": "scale:82",
         "layer": "scale",
         "value": {
           "scope_declared": false,
           "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "798a81d169e03ada18278b8faf9a4fb1cb0811dc409c508e8e6706bf901bea34",
+        "path": "path:2e88973b805b9db9",
+        "path_hash": "2e88973b805b9db9901934dbf42d1ff4628bf47bf1ecc01e0c839a788381fa6e",
+        "record_type": "node",
+        "status": "HYP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 1,
+        "equation_count": 7,
+        "id": "record:83",
+        "layer": "record"
+      },
+      {
+        "id": "scale:83",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "id": "evidence:83",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "f570b2248fe76349c908706078538681c30abe981e593d387aa1c30912dbd6e9",
+        "path": "path:a00881d6623fd736",
+        "path_hash": "a00881d6623fd7365ea6b7c63d08874451902e633e01333892f320daf66ca4b5",
+        "record_type": "node",
+        "status": "HYP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 1,
+        "equation_count": 2,
+        "id": "record:84",
+        "layer": "record"
+      },
+      {
+        "id": "scale:84",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "id": "evidence:84",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "029c2927f8017069f1f61c73f6d1301da625158bcf108ac36548bdaadd7e140c",
+        "path": "path:d8542ac857db6534",
+        "path_hash": "d8542ac857db65345d085215702ce817c7163c31165b42c7d882544206a79f1a",
+        "record_type": "node",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 8,
+        "id": "record:85",
+        "layer": "record"
+      },
+      {
+        "id": "scale:85",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "766df9bfd812f10a225d7f62a5d87ee097f96f38503e0d68fd9188e08a7fe2dd",
+        "path": "path:cb79d003dcffd766",
+        "path_hash": "cb79d003dcffd766c202ed1a03cd1733e3cec8f5adce102376e803cbecbff4bf",
+        "record_type": "node",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 4,
+        "id": "record:86",
+        "layer": "record"
+      },
+      {
+        "id": "scale:86",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "06ead8c9f660d7ea8e3a03dc3273940fd17b1eeca694e0afbc0030312d2429f2",
+        "path": "path:4c51e24254eef63e",
+        "path_hash": "4c51e24254eef63eab4cdedda885e5e3e5b259395eb61a3f7863fe7115dd6acc",
+        "record_type": "node",
+        "status": "SYM",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 2,
+        "id": "record:87",
+        "layer": "record"
+      },
+      {
+        "id": "scale:87",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "f4134f962901f0d435d95c64be4f6baab3507901356c981f987cbdf528416fad",
+        "path": "path:12d324336f410cec",
+        "path_hash": "12d324336f410cec618d1dd232e7917f8d19ef79f8610fcee507af173e19113a",
+        "record_type": "node",
+        "status": "SYM",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 7,
+        "id": "record:88",
+        "layer": "record"
+      },
+      {
+        "id": "scale:88",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 1,
           "time_scale_declared": false,
           "length_scale_declared": false
         }
@@ -2621,11 +3155,11 @@
         },
         "evidence_count": 3,
         "equation_count": 15,
-        "id": "record:70",
+        "id": "record:89",
         "layer": "record"
       },
       {
-        "id": "scale:70",
+        "id": "scale:89",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2635,7 +3169,7 @@
         }
       },
       {
-        "id": "evidence:70",
+        "id": "evidence:89",
         "layer": "evidence",
         "count": 3
       },
@@ -2653,11 +3187,11 @@
         },
         "evidence_count": 1,
         "equation_count": 12,
-        "id": "record:71",
+        "id": "record:90",
         "layer": "record"
       },
       {
-        "id": "scale:71",
+        "id": "scale:90",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2667,9 +3201,36 @@
         }
       },
       {
-        "id": "evidence:71",
+        "id": "evidence:90",
         "layer": "evidence",
         "count": 1
+      },
+      {
+        "identity_hash": "7bce1ac5d3685455b749c6192d484c0cf20dcbf30df72a1ccd5307b5cc5333a8",
+        "path": "path:db034c84fef79bd3",
+        "path_hash": "db034c84fef79bd3bae7f797497f2211b6b9f60b15c02988fcb8bb0c8d2c5263",
+        "record_type": "node",
+        "status": "SYM",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 2,
+        "id": "record:91",
+        "layer": "record"
+      },
+      {
+        "id": "scale:91",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
       },
       {
         "identity_hash": "e1a083ee78d014187078646b172570610d4b965ea774dae746b511a7b309433c",
@@ -2685,11 +3246,11 @@
         },
         "evidence_count": 3,
         "equation_count": 3,
-        "id": "record:72",
+        "id": "record:92",
         "layer": "record"
       },
       {
-        "id": "scale:72",
+        "id": "scale:92",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2699,7 +3260,7 @@
         }
       },
       {
-        "id": "evidence:72",
+        "id": "evidence:92",
         "layer": "evidence",
         "count": 3
       },
@@ -2717,11 +3278,11 @@
         },
         "evidence_count": 1,
         "equation_count": 4,
-        "id": "record:73",
+        "id": "record:93",
         "layer": "record"
       },
       {
-        "id": "scale:73",
+        "id": "scale:93",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2731,7 +3292,7 @@
         }
       },
       {
-        "id": "evidence:73",
+        "id": "evidence:93",
         "layer": "evidence",
         "count": 1
       },
@@ -2749,11 +3310,11 @@
         },
         "evidence_count": 2,
         "equation_count": 3,
-        "id": "record:74",
+        "id": "record:94",
         "layer": "record"
       },
       {
-        "id": "scale:74",
+        "id": "scale:94",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2763,9 +3324,63 @@
         }
       },
       {
-        "id": "evidence:74",
+        "id": "evidence:94",
         "layer": "evidence",
         "count": 2
+      },
+      {
+        "identity_hash": "ddd2f762fda6705e861d0afe9508bcfeac6ba413cd5821a930a236960e03e72b",
+        "path": "path:f2f9c14a6fcc7ab7",
+        "path_hash": "f2f9c14a6fcc7ab75fcc2d3a85ab89a07820ea642d21810c537efa721c7907dd",
+        "record_type": "node",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 3,
+        "id": "record:95",
+        "layer": "record"
+      },
+      {
+        "id": "scale:95",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "09af8f77ebf922c28bd3cd6cec47d922d0ba7fc37dd9d40034e8f1b3b339134b",
+        "path": "path:591a5ed1f4392d5a",
+        "path_hash": "591a5ed1f4392d5ab3426cc53de15c3806d6e5a3091f20955ba194e88a7c3266",
+        "record_type": "node",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 6,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 5,
+        "id": "record:96",
+        "layer": "record"
+      },
+      {
+        "id": "scale:96",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 6,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
       },
       {
         "identity_hash": "aa78f326b8db0c21feff71a63917b86856607b1cc7f14975baad0651beeb6847",
@@ -2781,11 +3396,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:75",
+        "id": "record:97",
         "layer": "record"
       },
       {
-        "id": "scale:75",
+        "id": "scale:97",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2795,7 +3410,7 @@
         }
       },
       {
-        "id": "evidence:75",
+        "id": "evidence:97",
         "layer": "evidence",
         "count": 1
       },
@@ -2813,11 +3428,11 @@
         },
         "evidence_count": 2,
         "equation_count": 5,
-        "id": "record:76",
+        "id": "record:98",
         "layer": "record"
       },
       {
-        "id": "scale:76",
+        "id": "scale:98",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2827,9 +3442,36 @@
         }
       },
       {
-        "id": "evidence:76",
+        "id": "evidence:98",
         "layer": "evidence",
         "count": 2
+      },
+      {
+        "identity_hash": "76b9f380b782f78c500d2ead5eac938ba7a42d488cb706bb2845960923a2b1b7",
+        "path": "path:70799d3f9238434d",
+        "path_hash": "70799d3f9238434d8522dcdb7167f99dc42c2c4dfb75728e13edf7b5fb2e9996",
+        "record_type": "node",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 0,
+        "id": "record:99",
+        "layer": "record"
+      },
+      {
+        "id": "scale:99",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
       },
       {
         "identity_hash": "4a7e2a062909deb59ed49aeb1e145354cb54ec2ea18af36c7405de4b20a8e9a4",
@@ -2845,11 +3487,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:77",
+        "id": "record:100",
         "layer": "record"
       },
       {
-        "id": "scale:77",
+        "id": "scale:100",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2859,7 +3501,7 @@
         }
       },
       {
-        "id": "evidence:77",
+        "id": "evidence:100",
         "layer": "evidence",
         "count": 1
       },
@@ -2877,11 +3519,11 @@
         },
         "evidence_count": 3,
         "equation_count": 3,
-        "id": "record:78",
+        "id": "record:101",
         "layer": "record"
       },
       {
-        "id": "scale:78",
+        "id": "scale:101",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2891,7 +3533,7 @@
         }
       },
       {
-        "id": "evidence:78",
+        "id": "evidence:101",
         "layer": "evidence",
         "count": 3
       },
@@ -2909,11 +3551,11 @@
         },
         "evidence_count": 3,
         "equation_count": 29,
-        "id": "record:79",
+        "id": "record:102",
         "layer": "record"
       },
       {
-        "id": "scale:79",
+        "id": "scale:102",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2923,9 +3565,68 @@
         }
       },
       {
-        "id": "evidence:79",
+        "id": "evidence:102",
         "layer": "evidence",
         "count": 3
+      },
+      {
+        "identity_hash": "de8bbce729737987728044f0364c5c842a86965176c2df6ef930a9565223206a",
+        "path": "path:30f74753cedc24f4",
+        "path_hash": "30f74753cedc24f4445e7dc5c6e74059a497064e746d659b664c18edfb3e74ab",
+        "record_type": "node",
+        "status": "EST",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 1,
+        "equation_count": 9,
+        "id": "record:103",
+        "layer": "record"
+      },
+      {
+        "id": "scale:103",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "id": "evidence:103",
+        "layer": "evidence",
+        "count": 1
+      },
+      {
+        "identity_hash": "af056f14bc8bdd3c93c62364d63d968143734a97ca97c113042b9260f333133a",
+        "path": "path:f9502219a1410fdf",
+        "path_hash": "f9502219a1410fdf411a7d4ba3f322d82864b100b6ecb0e34b372bfdbaa9e86b",
+        "record_type": "node",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 5,
+        "id": "record:104",
+        "layer": "record"
+      },
+      {
+        "id": "scale:104",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
       },
       {
         "identity_hash": "b5f7cd3afc126b38277b323cf01104307fe9ca5f0097eeca4d116b02a6b36b98",
@@ -2941,11 +3642,11 @@
         },
         "evidence_count": 2,
         "equation_count": 9,
-        "id": "record:80",
+        "id": "record:105",
         "layer": "record"
       },
       {
-        "id": "scale:80",
+        "id": "scale:105",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -2955,9 +3656,36 @@
         }
       },
       {
-        "id": "evidence:80",
+        "id": "evidence:105",
         "layer": "evidence",
         "count": 2
+      },
+      {
+        "identity_hash": "84e1d7c51accccc41c650159eff8036d3383e42ae8608a77816dcf7752488936",
+        "path": "path:f25fe9b81e2d7a88",
+        "path_hash": "f25fe9b81e2d7a8808b6aed917d379e6e3e396a799a6be921c897ed0f409e380",
+        "record_type": "node",
+        "status": "STOP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 3,
+        "id": "record:106",
+        "layer": "record"
+      },
+      {
+        "id": "scale:106",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
       },
       {
         "identity_hash": "96a9ba6092956b808029d59a6f6746dd679dcf2d4253838ffca24e5d64c0a92f",
@@ -2973,15 +3701,42 @@
         },
         "evidence_count": 0,
         "equation_count": 0,
-        "id": "record:81",
+        "id": "record:107",
         "layer": "record"
       },
       {
-        "id": "scale:81",
+        "id": "scale:107",
         "layer": "scale",
         "value": {
           "scope_declared": false,
           "unit_count": 1,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "d5f2cfb7ea69676bcb6b9d60306a4e76ea5924ea41a33bcaabbbb2c7b0823e58",
+        "path": "path:134b73b562ae54de",
+        "path_hash": "134b73b562ae54deac4ce6d21f66aee29e4d24af6d9d83bcfc58eac787864967",
+        "record_type": "node",
+        "status": "STOP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 3,
+        "id": "record:108",
+        "layer": "record"
+      },
+      {
+        "id": "scale:108",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
           "time_scale_declared": false,
           "length_scale_declared": false
         }
@@ -3000,11 +3755,11 @@
         },
         "evidence_count": 0,
         "equation_count": 2,
-        "id": "record:82",
+        "id": "record:109",
         "layer": "record"
       },
       {
-        "id": "scale:82",
+        "id": "scale:109",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3027,11 +3782,38 @@
         },
         "evidence_count": 0,
         "equation_count": 3,
-        "id": "record:83",
+        "id": "record:110",
         "layer": "record"
       },
       {
-        "id": "scale:83",
+        "id": "scale:110",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
+      },
+      {
+        "identity_hash": "e3de36b5821e9d8ce31fec96c42a82e40f528c03766bfd31e5771bcdec40eadc",
+        "path": "path:435a09488f412674",
+        "path_hash": "435a09488f4126747ab333aea196fa79342765247f76f02c6cb24843ee2c844a",
+        "record_type": "node",
+        "status": "STOP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 3,
+        "id": "record:111",
+        "layer": "record"
+      },
+      {
+        "id": "scale:111",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3054,11 +3836,11 @@
         },
         "evidence_count": 2,
         "equation_count": 5,
-        "id": "record:84",
+        "id": "record:112",
         "layer": "record"
       },
       {
-        "id": "scale:84",
+        "id": "scale:112",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3068,9 +3850,36 @@
         }
       },
       {
-        "id": "evidence:84",
+        "id": "evidence:112",
         "layer": "evidence",
         "count": 2
+      },
+      {
+        "identity_hash": "29cbd0c8ff0d5193fbea5a18ad774a26f57f3b47d7bf159734df6a324f3a5bcf",
+        "path": "path:0211246e8dc22265",
+        "path_hash": "0211246e8dc222654f246b75ec0a465b9b625ea01b949a1eaf5879a3ac608b50",
+        "record_type": "node",
+        "status": "STOP",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 0,
+        "id": "record:113",
+        "layer": "record"
+      },
+      {
+        "id": "scale:113",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
       },
       {
         "identity_hash": "3ccf70f573239411f07ba466da085d3ac3695ab637167e2d3e2f15baf8279f00",
@@ -3086,11 +3895,11 @@
         },
         "evidence_count": 1,
         "equation_count": 7,
-        "id": "record:85",
+        "id": "record:114",
         "layer": "record"
       },
       {
-        "id": "scale:85",
+        "id": "scale:114",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3100,7 +3909,7 @@
         }
       },
       {
-        "id": "evidence:85",
+        "id": "evidence:114",
         "layer": "evidence",
         "count": 1
       },
@@ -3118,11 +3927,11 @@
         },
         "evidence_count": 1,
         "equation_count": 5,
-        "id": "record:86",
+        "id": "record:115",
         "layer": "record"
       },
       {
-        "id": "scale:86",
+        "id": "scale:115",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3132,7 +3941,7 @@
         }
       },
       {
-        "id": "evidence:86",
+        "id": "evidence:115",
         "layer": "evidence",
         "count": 1
       },
@@ -3150,11 +3959,11 @@
         },
         "evidence_count": 1,
         "equation_count": 5,
-        "id": "record:87",
+        "id": "record:116",
         "layer": "record"
       },
       {
-        "id": "scale:87",
+        "id": "scale:116",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3164,7 +3973,7 @@
         }
       },
       {
-        "id": "evidence:87",
+        "id": "evidence:116",
         "layer": "evidence",
         "count": 1
       },
@@ -3182,11 +3991,11 @@
         },
         "evidence_count": 2,
         "equation_count": 5,
-        "id": "record:88",
+        "id": "record:117",
         "layer": "record"
       },
       {
-        "id": "scale:88",
+        "id": "scale:117",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3196,7 +4005,7 @@
         }
       },
       {
-        "id": "evidence:88",
+        "id": "evidence:117",
         "layer": "evidence",
         "count": 2
       },
@@ -3214,11 +4023,11 @@
         },
         "evidence_count": 1,
         "equation_count": 5,
-        "id": "record:89",
+        "id": "record:118",
         "layer": "record"
       },
       {
-        "id": "scale:89",
+        "id": "scale:118",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3228,7 +4037,7 @@
         }
       },
       {
-        "id": "evidence:89",
+        "id": "evidence:118",
         "layer": "evidence",
         "count": 1
       },
@@ -3246,11 +4055,11 @@
         },
         "evidence_count": 1,
         "equation_count": 4,
-        "id": "record:90",
+        "id": "record:119",
         "layer": "record"
       },
       {
-        "id": "scale:90",
+        "id": "scale:119",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3260,7 +4069,7 @@
         }
       },
       {
-        "id": "evidence:90",
+        "id": "evidence:119",
         "layer": "evidence",
         "count": 1
       },
@@ -3278,11 +4087,11 @@
         },
         "evidence_count": 2,
         "equation_count": 2,
-        "id": "record:91",
+        "id": "record:120",
         "layer": "record"
       },
       {
-        "id": "scale:91",
+        "id": "scale:120",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3292,9 +4101,36 @@
         }
       },
       {
-        "id": "evidence:91",
+        "id": "evidence:120",
         "layer": "evidence",
         "count": 2
+      },
+      {
+        "identity_hash": "2b29307e8b8a3ef617849f2194baa2f051bf2d2c1fd0fdb155d4e996ff9b9853",
+        "path": "path:48539ea240419382",
+        "path_hash": "48539ea2404193825097f898347a5f6e405728cc2165dd5cf8ecc84668ba593d",
+        "record_type": "node",
+        "status": "DER",
+        "scale": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        },
+        "evidence_count": 0,
+        "equation_count": 0,
+        "id": "record:121",
+        "layer": "record"
+      },
+      {
+        "id": "scale:121",
+        "layer": "scale",
+        "value": {
+          "scope_declared": false,
+          "unit_count": 0,
+          "time_scale_declared": false,
+          "length_scale_declared": false
+        }
       },
       {
         "identity_hash": "6eff53bd7a2b3e2370f0250248cbf6221bb9cfdfcb11cc2e75c81c66be56755a",
@@ -3310,11 +4146,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:92",
+        "id": "record:122",
         "layer": "record"
       },
       {
-        "id": "scale:92",
+        "id": "scale:122",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3324,7 +4160,7 @@
         }
       },
       {
-        "id": "evidence:92",
+        "id": "evidence:122",
         "layer": "evidence",
         "count": 1
       },
@@ -3342,11 +4178,11 @@
         },
         "evidence_count": 1,
         "equation_count": 3,
-        "id": "record:93",
+        "id": "record:123",
         "layer": "record"
       },
       {
-        "id": "scale:93",
+        "id": "scale:123",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3356,7 +4192,7 @@
         }
       },
       {
-        "id": "evidence:93",
+        "id": "evidence:123",
         "layer": "evidence",
         "count": 1
       },
@@ -3374,11 +4210,11 @@
         },
         "evidence_count": 1,
         "equation_count": 2,
-        "id": "record:94",
+        "id": "record:124",
         "layer": "record"
       },
       {
-        "id": "scale:94",
+        "id": "scale:124",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3388,7 +4224,7 @@
         }
       },
       {
-        "id": "evidence:94",
+        "id": "evidence:124",
         "layer": "evidence",
         "count": 1
       },
@@ -3406,11 +4242,11 @@
         },
         "evidence_count": 1,
         "equation_count": 3,
-        "id": "record:95",
+        "id": "record:125",
         "layer": "record"
       },
       {
-        "id": "scale:95",
+        "id": "scale:125",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3420,7 +4256,7 @@
         }
       },
       {
-        "id": "evidence:95",
+        "id": "evidence:125",
         "layer": "evidence",
         "count": 1
       },
@@ -3438,11 +4274,11 @@
         },
         "evidence_count": 1,
         "equation_count": 5,
-        "id": "record:96",
+        "id": "record:126",
         "layer": "record"
       },
       {
-        "id": "scale:96",
+        "id": "scale:126",
         "layer": "scale",
         "value": {
           "scope_declared": true,
@@ -3452,7 +4288,7 @@
         }
       },
       {
-        "id": "evidence:96",
+        "id": "evidence:126",
         "layer": "evidence",
         "count": 1
       },
@@ -3470,11 +4306,11 @@
         },
         "evidence_count": 1,
         "equation_count": 3,
-        "id": "record:97",
+        "id": "record:127",
         "layer": "record"
       },
       {
-        "id": "scale:97",
+        "id": "scale:127",
         "layer": "scale",
         "value": {
           "scope_declared": false,
@@ -3484,7 +4320,7 @@
         }
       },
       {
-        "id": "evidence:97",
+        "id": "evidence:127",
         "layer": "evidence",
         "count": 1
       },
@@ -3523,11 +4359,11 @@
       {
         "id": "finding:2",
         "layer": "finding",
-        "code": "UPI-E004",
+        "code": "UPI-E007",
         "status": "ERR",
         "path": "path:2a47ccdaf254077f",
         "record_type": "bridge",
-        "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
+        "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
         "verification_type": "software_test"
       },
@@ -3541,7 +4377,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:2a47ccdaf254077f",
+        "path": "path:3498dcfd18bae69e",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3555,11 +4391,11 @@
       {
         "id": "finding:4",
         "layer": "finding",
-        "code": "UPI-E004",
+        "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:3498dcfd18bae69e",
+        "path": "path:0e84ad5243a82f03",
         "record_type": "bridge",
-        "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
+        "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
         "verification_type": "software_test"
       },
@@ -3573,7 +4409,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:3498dcfd18bae69e",
+        "path": "path:c24477829b46b35b",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3587,11 +4423,11 @@
       {
         "id": "finding:6",
         "layer": "finding",
-        "code": "UPI-E004",
+        "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:0e84ad5243a82f03",
+        "path": "path:c042443184af8386",
         "record_type": "bridge",
-        "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
+        "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
         "verification_type": "software_test"
       },
@@ -3605,7 +4441,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:0e84ad5243a82f03",
+        "path": "path:24b7480ecdc71f4b",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3621,7 +4457,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:c24477829b46b35b",
+        "path": "path:329776a42b8f5917",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3637,7 +4473,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:c042443184af8386",
+        "path": "path:dc93823c0adb05c5",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3653,7 +4489,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:24b7480ecdc71f4b",
+        "path": "path:6479038070bb3750",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3669,7 +4505,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:329776a42b8f5917",
+        "path": "path:9a89799b0bf7bb2f",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3683,11 +4519,11 @@
       {
         "id": "finding:12",
         "layer": "finding",
-        "code": "UPI-E004",
+        "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:dc93823c0adb05c5",
+        "path": "path:b133813bd7ca0d66",
         "record_type": "bridge",
-        "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
+        "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
         "verification_type": "software_test"
       },
@@ -3701,7 +4537,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:dc93823c0adb05c5",
+        "path": "path:3bd5c188f9aa18fa",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3715,138 +4551,138 @@
       {
         "id": "finding:14",
         "layer": "finding",
-        "code": "UPI-E007",
+        "code": "UPI-D003",
         "status": "ERR",
-        "path": "path:6479038070bb3750",
-        "record_type": "bridge",
-        "message": "UPI-E007: Scientific claim lacks evidence provenance",
-        "correction": "Inspect the recorded evidence.",
+        "path": "path:0c42289fef07ec74",
+        "record_type": "node",
+        "message": "$.status failed enum validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:14",
         "layer": "correction",
-        "value": "Inspect the recorded evidence."
+        "value": "Correct the record so it validates against its declared UPI schema."
       },
       {
         "id": "finding:15",
         "layer": "finding",
-        "code": "UPI-E004",
+        "code": "UPI-D003",
         "status": "ERR",
-        "path": "path:9a89799b0bf7bb2f",
-        "record_type": "bridge",
-        "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
-        "correction": "Inspect the recorded evidence.",
+        "path": "path:0c42289fef07ec74",
+        "record_type": "node",
+        "message": "$.address failed pattern validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:15",
         "layer": "correction",
-        "value": "Inspect the recorded evidence."
+        "value": "Correct the record so it validates against its declared UPI schema."
       },
       {
         "id": "finding:16",
         "layer": "finding",
-        "code": "UPI-E007",
+        "code": "UPI-D003",
         "status": "ERR",
-        "path": "path:9a89799b0bf7bb2f",
-        "record_type": "bridge",
-        "message": "UPI-E007: Scientific claim lacks evidence provenance",
-        "correction": "Inspect the recorded evidence.",
+        "path": "path:0c42289fef07ec74",
+        "record_type": "node",
+        "message": "$ failed required validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:16",
         "layer": "correction",
-        "value": "Inspect the recorded evidence."
+        "value": "Correct the record so it validates against its declared UPI schema."
       },
       {
         "id": "finding:17",
         "layer": "finding",
-        "code": "UPI-E004",
+        "code": "UPI-D003",
         "status": "ERR",
-        "path": "path:b133813bd7ca0d66",
-        "record_type": "bridge",
-        "message": "UPI-E004: Hypothesis lacks test or falsification metadata",
-        "correction": "Inspect the recorded evidence.",
+        "path": "path:0c42289fef07ec74",
+        "record_type": "node",
+        "message": "$ failed additionalProperties validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:17",
         "layer": "correction",
-        "value": "Inspect the recorded evidence."
+        "value": "Correct the record so it validates against its declared UPI schema."
       },
       {
         "id": "finding:18",
         "layer": "finding",
-        "code": "UPI-E007",
-        "status": "ERR",
-        "path": "path:b133813bd7ca0d66",
-        "record_type": "bridge",
-        "message": "UPI-E007: Scientific claim lacks evidence provenance",
-        "correction": "Inspect the recorded evidence.",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:e68a7782771303a0",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:18",
         "layer": "correction",
-        "value": "Inspect the recorded evidence."
+        "value": "Add the required node, bridge, or theory discriminator fields."
       },
       {
         "id": "finding:19",
         "layer": "finding",
-        "code": "UPI-E007",
-        "status": "ERR",
-        "path": "path:3bd5c188f9aa18fa",
-        "record_type": "bridge",
-        "message": "UPI-E007: Scientific claim lacks evidence provenance",
-        "correction": "Inspect the recorded evidence.",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:7c4c0f4db6c28acb",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:19",
         "layer": "correction",
-        "value": "Inspect the recorded evidence."
+        "value": "Add the required node, bridge, or theory discriminator fields."
       },
       {
         "id": "finding:20",
         "layer": "finding",
-        "code": "UPI-E007",
+        "code": "UPI-D003",
         "status": "ERR",
-        "path": "path:598598e0d9c1c907",
-        "record_type": "bridge",
-        "message": "UPI-E007: Scientific claim lacks evidence provenance",
-        "correction": "Inspect the recorded evidence.",
+        "path": "path:27dd4377839949e8",
+        "record_type": "node",
+        "message": "$ failed required validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:20",
         "layer": "correction",
-        "value": "Inspect the recorded evidence."
+        "value": "Correct the record so it validates against its declared UPI schema."
       },
       {
         "id": "finding:21",
         "layer": "finding",
-        "code": "UPI-E007",
+        "code": "UPI-D003",
         "status": "ERR",
-        "path": "path:586a5b090abca157",
-        "record_type": "bridge",
-        "message": "UPI-E007: Scientific claim lacks evidence provenance",
-        "correction": "Inspect the recorded evidence.",
+        "path": "path:27dd4377839949e8",
+        "record_type": "node",
+        "message": "$ failed additionalProperties validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:21",
         "layer": "correction",
-        "value": "Inspect the recorded evidence."
+        "value": "Correct the record so it validates against its declared UPI schema."
       },
       {
         "id": "finding:22",
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:55aa77e30b39cd1e",
-        "record_type": "bridge",
+        "path": "path:27dd4377839949e8",
+        "record_type": "node",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
         "verification_type": "software_test"
@@ -3861,7 +4697,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:416b032fb9612bb8",
+        "path": "path:7d64e80b1eb346e4",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3877,7 +4713,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:d5b9a8c945e399ed",
+        "path": "path:598598e0d9c1c907",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3893,7 +4729,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:478949fa2de7780c",
+        "path": "path:586a5b090abca157",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3909,7 +4745,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:574d2666a3d3785e",
+        "path": "path:55aa77e30b39cd1e",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3925,7 +4761,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:ee94c7d02daa9057",
+        "path": "path:416b032fb9612bb8",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3941,7 +4777,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:d352429f74102024",
+        "path": "path:d5b9a8c945e399ed",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3957,7 +4793,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:d426cc2827628c6e",
+        "path": "path:478949fa2de7780c",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3973,7 +4809,7 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:bb3fcbbc671dae68",
+        "path": "path:574d2666a3d3785e",
         "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
@@ -3987,43 +4823,43 @@
       {
         "id": "finding:31",
         "layer": "finding",
-        "code": "UPI-D003",
+        "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:bd5de5f47561ce33",
-        "record_type": "node",
-        "message": "$ failed additionalProperties validation.",
-        "correction": "Correct the record so it validates against its declared UPI schema.",
+        "path": "path:ee94c7d02daa9057",
+        "record_type": "bridge",
+        "message": "UPI-E007: Scientific claim lacks evidence provenance",
+        "correction": "Inspect the recorded evidence.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:31",
         "layer": "correction",
-        "value": "Correct the record so it validates against its declared UPI schema."
+        "value": "Inspect the recorded evidence."
       },
       {
         "id": "finding:32",
         "layer": "finding",
-        "code": "UPI-D003",
+        "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:bd5de5f47561ce33",
-        "record_type": "node",
-        "message": "$.address failed type validation.",
-        "correction": "Correct the record so it validates against its declared UPI schema.",
+        "path": "path:d352429f74102024",
+        "record_type": "bridge",
+        "message": "UPI-E007: Scientific claim lacks evidence provenance",
+        "correction": "Inspect the recorded evidence.",
         "verification_type": "software_test"
       },
       {
         "id": "correction:32",
         "layer": "correction",
-        "value": "Correct the record so it validates against its declared UPI schema."
+        "value": "Inspect the recorded evidence."
       },
       {
         "id": "finding:33",
         "layer": "finding",
-        "code": "UPI-E005",
+        "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:bd5de5f47561ce33",
-        "record_type": "node",
-        "message": "UPI-E005: Symbolic statement cannot be marked established",
+        "path": "path:d426cc2827628c6e",
+        "record_type": "bridge",
+        "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
         "verification_type": "software_test"
       },
@@ -4037,8 +4873,8 @@
         "layer": "finding",
         "code": "UPI-E007",
         "status": "ERR",
-        "path": "path:bd5de5f47561ce33",
-        "record_type": "node",
+        "path": "path:bb3fcbbc671dae68",
+        "record_type": "bridge",
         "message": "UPI-E007: Scientific claim lacks evidence provenance",
         "correction": "Inspect the recorded evidence.",
         "verification_type": "software_test"
@@ -4053,7 +4889,7 @@
         "layer": "finding",
         "code": "UPI-D002",
         "status": "STOP",
-        "path": "path:3f70057c5352c8d1",
+        "path": "path:2dde68bef1692702",
         "record_type": null,
         "message": "Could not classify record as node, bridge, or theory.",
         "correction": "Add the required node, bridge, or theory discriminator fields.",
@@ -4061,6 +4897,358 @@
       },
       {
         "id": "correction:35",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:36",
+        "layer": "finding",
+        "code": "UPI-D003",
+        "status": "ERR",
+        "path": "path:bd5de5f47561ce33",
+        "record_type": "node",
+        "message": "$ failed additionalProperties validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:36",
+        "layer": "correction",
+        "value": "Correct the record so it validates against its declared UPI schema."
+      },
+      {
+        "id": "finding:37",
+        "layer": "finding",
+        "code": "UPI-D003",
+        "status": "ERR",
+        "path": "path:bd5de5f47561ce33",
+        "record_type": "node",
+        "message": "$.address failed type validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:37",
+        "layer": "correction",
+        "value": "Correct the record so it validates against its declared UPI schema."
+      },
+      {
+        "id": "finding:38",
+        "layer": "finding",
+        "code": "UPI-E005",
+        "status": "ERR",
+        "path": "path:bd5de5f47561ce33",
+        "record_type": "node",
+        "message": "UPI-E005: Symbolic statement cannot be marked established",
+        "correction": "Inspect the recorded evidence.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:38",
+        "layer": "correction",
+        "value": "Inspect the recorded evidence."
+      },
+      {
+        "id": "finding:39",
+        "layer": "finding",
+        "code": "UPI-E007",
+        "status": "ERR",
+        "path": "path:bd5de5f47561ce33",
+        "record_type": "node",
+        "message": "UPI-E007: Scientific claim lacks evidence provenance",
+        "correction": "Inspect the recorded evidence.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:39",
+        "layer": "correction",
+        "value": "Inspect the recorded evidence."
+      },
+      {
+        "id": "finding:40",
+        "layer": "finding",
+        "code": "UPI-D003",
+        "status": "ERR",
+        "path": "path:2e88973b805b9db9",
+        "record_type": "node",
+        "message": "$.source_status failed enum validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:40",
+        "layer": "correction",
+        "value": "Correct the record so it validates against its declared UPI schema."
+      },
+      {
+        "id": "finding:41",
+        "layer": "finding",
+        "code": "UPI-D003",
+        "status": "ERR",
+        "path": "path:2e88973b805b9db9",
+        "record_type": "node",
+        "message": "$ failed additionalProperties validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:41",
+        "layer": "correction",
+        "value": "Correct the record so it validates against its declared UPI schema."
+      },
+      {
+        "id": "finding:42",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:163e0b08660814a8",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:42",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:43",
+        "layer": "finding",
+        "code": "UPI-D003",
+        "status": "ERR",
+        "path": "path:70799d3f9238434d",
+        "record_type": "node",
+        "message": "$ failed additionalProperties validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:43",
+        "layer": "correction",
+        "value": "Correct the record so it validates against its declared UPI schema."
+      },
+      {
+        "id": "finding:44",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:d7206f9fb6bcbf83",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:44",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:45",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:18a983a1a7e10deb",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:45",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:46",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:193e97e5ea144237",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:46",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:47",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:b453499634275c88",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:47",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:48",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:463630f666a62908",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:48",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:49",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:7e050247bb4fb747",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:49",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:50",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:65d33882ce4842af",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:50",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:51",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:ec679df0ffcaa6fb",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:51",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:52",
+        "layer": "finding",
+        "code": "UPI-D003",
+        "status": "ERR",
+        "path": "path:48539ea240419382",
+        "record_type": "node",
+        "message": "$.verification_type failed enum validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:52",
+        "layer": "correction",
+        "value": "Correct the record so it validates against its declared UPI schema."
+      },
+      {
+        "id": "finding:53",
+        "layer": "finding",
+        "code": "UPI-D003",
+        "status": "ERR",
+        "path": "path:48539ea240419382",
+        "record_type": "node",
+        "message": "$ failed additionalProperties validation.",
+        "correction": "Correct the record so it validates against its declared UPI schema.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:53",
+        "layer": "correction",
+        "value": "Correct the record so it validates against its declared UPI schema."
+      },
+      {
+        "id": "finding:54",
+        "layer": "finding",
+        "code": "UPI-E007",
+        "status": "ERR",
+        "path": "path:48539ea240419382",
+        "record_type": "node",
+        "message": "UPI-E007: Scientific claim lacks evidence provenance",
+        "correction": "Inspect the recorded evidence.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:54",
+        "layer": "correction",
+        "value": "Inspect the recorded evidence."
+      },
+      {
+        "id": "finding:55",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:937f200f19f77de7",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:55",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:56",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:3f70057c5352c8d1",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:56",
+        "layer": "correction",
+        "value": "Add the required node, bridge, or theory discriminator fields."
+      },
+      {
+        "id": "finding:57",
+        "layer": "finding",
+        "code": "UPI-D002",
+        "status": "STOP",
+        "path": "path:0e319f6590b1d7eb",
+        "record_type": null,
+        "message": "Could not classify record as node, bridge, or theory.",
+        "correction": "Add the required node, bridge, or theory discriminator fields.",
+        "verification_type": "software_test"
+      },
+      {
+        "id": "correction:57",
         "layer": "correction",
         "value": "Add the required node, bridge, or theory discriminator fields."
       }
@@ -4157,6 +5345,11 @@
         "relation": "MEASURED_BY"
       },
       {
+        "source": "record:13",
+        "target": "evidence:13",
+        "relation": "DERIVED_FROM"
+      },
+      {
         "source": "record:14",
         "target": "scale:14",
         "relation": "MEASURED_BY"
@@ -4165,6 +5358,11 @@
         "source": "record:15",
         "target": "scale:15",
         "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:15",
+        "target": "evidence:15",
+        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:16",
@@ -4212,19 +5410,9 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:24",
-        "target": "evidence:24",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:25",
         "target": "scale:25",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:25",
-        "target": "evidence:25",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:26",
@@ -4257,6 +5445,11 @@
         "relation": "MEASURED_BY"
       },
       {
+        "source": "record:31",
+        "target": "evidence:31",
+        "relation": "DERIVED_FROM"
+      },
+      {
         "source": "record:32",
         "target": "scale:32",
         "relation": "MEASURED_BY"
@@ -4267,24 +5460,19 @@
         "relation": "MEASURED_BY"
       },
       {
+        "source": "record:33",
+        "target": "evidence:33",
+        "relation": "DERIVED_FROM"
+      },
+      {
         "source": "record:34",
         "target": "scale:34",
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:34",
-        "target": "evidence:34",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:35",
         "target": "scale:35",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:35",
-        "target": "evidence:35",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:36",
@@ -4317,19 +5505,9 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:41",
-        "target": "evidence:41",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:42",
         "target": "scale:42",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:42",
-        "target": "evidence:42",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:43",
@@ -4362,19 +5540,9 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:46",
-        "target": "evidence:46",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:47",
         "target": "scale:47",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:47",
-        "target": "evidence:47",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:48",
@@ -4382,29 +5550,14 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:48",
-        "target": "evidence:48",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:49",
         "target": "scale:49",
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:49",
-        "target": "evidence:49",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:50",
         "target": "scale:50",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:50",
-        "target": "evidence:50",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:51",
@@ -4420,11 +5573,6 @@
         "source": "record:52",
         "target": "scale:52",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:52",
-        "target": "evidence:52",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:53",
@@ -4462,11 +5610,6 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:56",
-        "target": "evidence:56",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:57",
         "target": "scale:57",
         "relation": "MEASURED_BY"
@@ -4475,6 +5618,11 @@
         "source": "record:58",
         "target": "scale:58",
         "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:58",
+        "target": "evidence:58",
+        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:59",
@@ -4522,6 +5670,11 @@
         "relation": "MEASURED_BY"
       },
       {
+        "source": "record:63",
+        "target": "evidence:63",
+        "relation": "DERIVED_FROM"
+      },
+      {
         "source": "record:64",
         "target": "scale:64",
         "relation": "MEASURED_BY"
@@ -4535,6 +5688,11 @@
         "source": "record:65",
         "target": "scale:65",
         "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:65",
+        "target": "evidence:65",
+        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:66",
@@ -4552,9 +5710,19 @@
         "relation": "MEASURED_BY"
       },
       {
+        "source": "record:67",
+        "target": "evidence:67",
+        "relation": "DERIVED_FROM"
+      },
+      {
         "source": "record:68",
         "target": "scale:68",
         "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:68",
+        "target": "evidence:68",
+        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:69",
@@ -4562,24 +5730,19 @@
         "relation": "MEASURED_BY"
       },
       {
+        "source": "record:69",
+        "target": "evidence:69",
+        "relation": "DERIVED_FROM"
+      },
+      {
         "source": "record:70",
         "target": "scale:70",
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:70",
-        "target": "evidence:70",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:71",
         "target": "scale:71",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:71",
-        "target": "evidence:71",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:72",
@@ -4627,11 +5790,6 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:76",
-        "target": "evidence:76",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:77",
         "target": "scale:77",
         "relation": "MEASURED_BY"
@@ -4645,11 +5803,6 @@
         "source": "record:78",
         "target": "scale:78",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:78",
-        "target": "evidence:78",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:79",
@@ -4667,11 +5820,6 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:80",
-        "target": "evidence:80",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:81",
         "target": "scale:81",
         "relation": "MEASURED_BY"
@@ -4685,6 +5833,11 @@
         "source": "record:83",
         "target": "scale:83",
         "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:83",
+        "target": "evidence:83",
+        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:84",
@@ -4702,19 +5855,9 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:85",
-        "target": "evidence:85",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:86",
         "target": "scale:86",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:86",
-        "target": "evidence:86",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:87",
@@ -4722,19 +5865,9 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:87",
-        "target": "evidence:87",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:88",
         "target": "scale:88",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:88",
-        "target": "evidence:88",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:89",
@@ -4760,11 +5893,6 @@
         "source": "record:91",
         "target": "scale:91",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:91",
-        "target": "evidence:91",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:92",
@@ -4802,19 +5930,9 @@
         "relation": "MEASURED_BY"
       },
       {
-        "source": "record:95",
-        "target": "evidence:95",
-        "relation": "DERIVED_FROM"
-      },
-      {
         "source": "record:96",
         "target": "scale:96",
         "relation": "MEASURED_BY"
-      },
-      {
-        "source": "record:96",
-        "target": "evidence:96",
-        "relation": "DERIVED_FROM"
       },
       {
         "source": "record:97",
@@ -4824,6 +5942,256 @@
       {
         "source": "record:97",
         "target": "evidence:97",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:98",
+        "target": "scale:98",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:98",
+        "target": "evidence:98",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:99",
+        "target": "scale:99",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:100",
+        "target": "scale:100",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:100",
+        "target": "evidence:100",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:101",
+        "target": "scale:101",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:101",
+        "target": "evidence:101",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:102",
+        "target": "scale:102",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:102",
+        "target": "evidence:102",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:103",
+        "target": "scale:103",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:103",
+        "target": "evidence:103",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:104",
+        "target": "scale:104",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:105",
+        "target": "scale:105",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:105",
+        "target": "evidence:105",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:106",
+        "target": "scale:106",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:107",
+        "target": "scale:107",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:108",
+        "target": "scale:108",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:109",
+        "target": "scale:109",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:110",
+        "target": "scale:110",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:111",
+        "target": "scale:111",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:112",
+        "target": "scale:112",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:112",
+        "target": "evidence:112",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:113",
+        "target": "scale:113",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:114",
+        "target": "scale:114",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:114",
+        "target": "evidence:114",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:115",
+        "target": "scale:115",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:115",
+        "target": "evidence:115",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:116",
+        "target": "scale:116",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:116",
+        "target": "evidence:116",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:117",
+        "target": "scale:117",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:117",
+        "target": "evidence:117",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:118",
+        "target": "scale:118",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:118",
+        "target": "evidence:118",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:119",
+        "target": "scale:119",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:119",
+        "target": "evidence:119",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:120",
+        "target": "scale:120",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:120",
+        "target": "evidence:120",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:121",
+        "target": "scale:121",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:122",
+        "target": "scale:122",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:122",
+        "target": "evidence:122",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:123",
+        "target": "scale:123",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:123",
+        "target": "evidence:123",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:124",
+        "target": "scale:124",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:124",
+        "target": "evidence:124",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:125",
+        "target": "scale:125",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:125",
+        "target": "evidence:125",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:126",
+        "target": "scale:126",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:126",
+        "target": "evidence:126",
+        "relation": "DERIVED_FROM"
+      },
+      {
+        "source": "record:127",
+        "target": "scale:127",
+        "relation": "MEASURED_BY"
+      },
+      {
+        "source": "record:127",
+        "target": "evidence:127",
         "relation": "DERIVED_FROM"
       },
       {
@@ -5004,6 +6372,116 @@
       {
         "source": "finding:35",
         "target": "correction:35",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:36",
+        "target": "correction:36",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:37",
+        "target": "correction:37",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:38",
+        "target": "correction:38",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:39",
+        "target": "correction:39",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:40",
+        "target": "correction:40",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:41",
+        "target": "correction:41",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:42",
+        "target": "correction:42",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:43",
+        "target": "correction:43",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:44",
+        "target": "correction:44",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:45",
+        "target": "correction:45",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:46",
+        "target": "correction:46",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:47",
+        "target": "correction:47",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:48",
+        "target": "correction:48",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:49",
+        "target": "correction:49",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:50",
+        "target": "correction:50",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:51",
+        "target": "correction:51",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:52",
+        "target": "correction:52",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:53",
+        "target": "correction:53",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:54",
+        "target": "correction:54",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:55",
+        "target": "correction:55",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:56",
+        "target": "correction:56",
+        "relation": "STOPS_AT"
+      },
+      {
+        "source": "finding:57",
+        "target": "correction:57",
         "relation": "STOPS_AT"
       }
     ],

@@ -91,6 +91,10 @@
       "type": "string",
       "description": "Warning about common misinterpretations"
     },
+    "falsification_conditions": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
     "stop_reason": {
       "type": "string",
       "description": "Required if status='STOP': why the bridge is incomplete"
@@ -101,6 +105,26 @@
     }
   },
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {"const": "HYP"}
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["falsification_conditions"],
+        "properties": {
+          "falsification_conditions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "pattern": "\\S"}
+          }
+        }
+      }
+    }
+  ],
   "if": {
     "properties": {
       "status": {"const": "STOP"}
