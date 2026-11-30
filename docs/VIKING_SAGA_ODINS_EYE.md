@@ -71,43 +71,30 @@ The analysis should track, where the source permits:
 
 ## Frequency layer
 
-Narrative events can be converted into a discrete temporal signal:
-
-[
-X(t)={birth, alliance, conflict, journey, gift, insult, revenge, death, succession}.
-]
-
-For a selected event class (k), construct:
-
-[
-x_k(t)=sum_i w_i,delta(t-t_i)
-]
-
-and inspect its spectrum:
-
-[
-P_k(f)=|mathcal{F}{x_k(t)}|^2.
-]
+Narrative events can be represented as a discrete temporal signal. For a selected
+event class \(k\), a declared time axis and event weights \(w_i\), construct
+\(x_k(t)=\sum_i w_i\delta(t-t_i)\) and inspect
+\(P_k(f)=|\mathcal{F}\{x_k(t)\}|^2\), subject to the time resolution and
+uncertainty of the sources.
 
 This measures **narrative/historical recurrence**, not a physical frequency of Vikings.
 
 The physical reference frequencies remain separate:
-
-[
-f_Sapprox7.83,Hz,qquad f_c=8.00,Hz.
-]
+\(f_S\approx7.83\,Hz\) and \(f_c=8.00\,Hz\) are configurable references, not
+universal constants. A narrative recurrence \(f_{\text{narrativ}}\), for
+example in cycles per year, has inverse-time dimensions like Hz but describes
+a different quantity on a different time scale. Converting units alone does
+not establish a physical coupling or equivalence.
 
 No causal relationship between saga dynamics and Schumann resonance is established by this record.
 
 ## Two-scale model
 
-A proposed research model is:
-
-[
-Y(t)=A(t)cos(2pi f_c t+phi)
-]
-
-where (A(t)) is the empirically constructed historical/narrative activity envelope and (f_c=8,Hz) is only a configurable reference carrier.
+A proposed research model is \(Y(t)=A(t)\cos(2\pi f_c t+\phi)\), where
+\(A(t)\) is an empirically constructed historical/narrative activity envelope
+on a declared time axis, and \(f_c\) is only a configurable reference carrier.
+The common time axis and any relation between the two quantities must be
+specified before evaluating this expression as a physical model.
 
 This is **HYP/SYM**, not EST.
 
