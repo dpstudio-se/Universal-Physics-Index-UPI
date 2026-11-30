@@ -3,6 +3,11 @@ const list = document.getElementById("node-list");
 const preview = document.getElementById("address-preview");
 const statusEl = document.getElementById("form-status");
 const robustnessLens = document.getElementById("robustness-lens");
+const nodesStatus = document.getElementById("nodes-status");
+const submitButton = form.querySelector('button[type="submit"]');
+const searchBox = document.getElementById("search-box");
+let activeNodeRequest;
+let searchTimer;
 
 function addressFromForm(data) {
   return `UPI<${data.get("domain")},${data.get("generation")},${data.get("torus")},${data.get("node")}>`;
@@ -13,9 +18,19 @@ function refreshPreview() {
   preview.textContent = addressFromForm(data);
 }
 
+function updateRequirements() {
+  const status = form.elements.status.value;
+  form.elements.evidence_source.required = status === "HYP" || status === "DER";
+  form.elements.falsification.required = status === "HYP";
+  form.elements.stop_reason.required = status === "STOP";
+}
+
 ["domain", "generation", "torus", "node"].forEach((name) => {
   form.elements[name].addEventListener("input", refreshPreview);
 });
+form.elements.status.addEventListener("change", updateRequirements);
+form.addEventListener("reset", () => setTimeout(updateRequirements, 0));
+updateRequirements();
 refreshPreview();
 
 function renderNode(node, prepend = false) {
@@ -38,17 +53,42 @@ function renderNode(node, prepend = false) {
 }
 
 async function loadNodes() {
-  const box = document.getElementById("search-box");
+  if (activeNodeRequest) activeNodeRequest.abort();
+  const request = new AbortController();
+  activeNodeRequest = request;
+  nodesStatus.textContent = "Loading live index…";
+  nodesStatus.className = "hint";
+
   const params = new URLSearchParams();
-  if (box && box.value) params.set("q", box.value);
+  if (searchBox && searchBox.value) params.set("q", searchBox.value);
   if (robustnessLens && robustnessLens.checked) {
     params.set("evidence_lens", "linked-robustness");
   }
   const query = params.toString();
-  const response = await fetch(`/api/nodes${query ? `?${query}` : ""}`);
-  const body = await response.json();
-  list.replaceChildren();
-  (body.nodes || []).forEach((node) => renderNode(node));
+  try {
+    const response = await fetch(`/api/nodes${query ? `?${query}` : ""}`, {
+      signal: request.signal,
+    });
+    const body = await response.json();
+    if (!response.ok) {
+      throw new Error((body.errors || [`HTTP ${response.status}`]).join(" · "));
+    }
+    if (!Array.isArray(body.nodes)) throw new Error("Node response must contain a nodes array.");
+    if (request.signal.aborted) return;
+
+    list.replaceChildren();
+    body.nodes.forEach((node) => renderNode(node));
+    nodesStatus.textContent = body.nodes.length
+      ? `${body.nodes.length} record${body.nodes.length === 1 ? "" : "s"} shown.`
+      : "No records match this search.";
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    console.error("Could not load the live index.", error);
+    nodesStatus.textContent = "Could not load the live index. Check your connection and try again.";
+    nodesStatus.className = "bad";
+  } finally {
+    if (activeNodeRequest === request) activeNodeRequest = null;
+  }
 }
 
 form.addEventListener("submit", async (event) => {
@@ -56,6 +96,7 @@ form.addEventListener("submit", async (event) => {
   statusEl.textContent = "Validating…";
   statusEl.className = "";
   const data = new FormData(form);
+  submitButton.disabled = true;
   const payload = {
     address: addressFromForm(data),
     title: data.get("title"),
@@ -74,70 +115,91 @@ form.addEventListener("submit", async (event) => {
   if (data.get("falsification")) payload.falsification_conditions = [data.get("falsification")];
   if (data.get("stop_reason")) payload.stop_reason = data.get("stop_reason");
 
-  const response = await fetch("/api/nodes", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const body = await response.json();
-  if (!response.ok) {
-    statusEl.textContent = (body.errors || ["rejected"]).join(" · ");
+  try {
+    const response = await fetch("/api/nodes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const body = await response.json();
+    if (!response.ok) {
+      statusEl.textContent = (body.errors || ["rejected"]).join(" · ");
+      statusEl.className = "bad";
+      return;
+    }
+    statusEl.textContent = `Added ${body.address}`;
+    statusEl.className = "ok";
+    form.reset();
+    form.elements.status.value = "SYM";
+    updateRequirements();
+    refreshPreview();
+    loadNodes();
+  } catch (error) {
+    console.error("Could not submit the contribution.", error);
+    statusEl.textContent = "Could not submit the record. Check your connection and try again.";
     statusEl.className = "bad";
-    return;
+  } finally {
+    submitButton.disabled = false;
   }
-  statusEl.textContent = `Added ${body.address}`;
-  statusEl.className = "ok";
-  form.reset();
-  form.elements.status.value = "SYM";
-  refreshPreview();
 });
 
 function listen() {
   const stream = new EventSource("/api/events");
   stream.onmessage = (message) => {
-    const event = JSON.parse(message.data);
-    if (event.kind === "contribution") loadNodes();
+    try {
+      const event = JSON.parse(message.data);
+      if (event.kind === "contribution") loadNodes();
+    } catch (error) {
+      console.error("Could not read a live index event.", error);
+    }
   };
 }
 
-loadNodes().catch(() => {
-  statusEl.textContent = "Could not load the live index.";
-  statusEl.className = "bad";
-});
+loadNodes();
 listen();
-const searchBox = document.getElementById("search-box");
-if (searchBox) searchBox.addEventListener("input", () => loadNodes());
+if (searchBox) {
+  searchBox.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(loadNodes, 200);
+  });
+}
 if (robustnessLens) robustnessLens.addEventListener("change", () => loadNodes());
 
 const ingestStatus = document.getElementById("ingest-status");
 const batchFile = document.getElementById("batch-file");
 
 async function ingest(mode) {
-  if (!batchFile.files.length) {
+  const file = batchFile.files[0];
+  if (!file) {
     ingestStatus.textContent = "Choose a JSON batch file first.";
     ingestStatus.className = "bad";
     return;
   }
   ingestStatus.textContent = mode === "check" ? "Checking…" : "Inserting…";
   ingestStatus.className = "";
-  const text = await batchFile.files[0].text();
   let payload;
   try {
-    payload = JSON.parse(text);
+    payload = JSON.parse(await file.text());
   } catch {
     ingestStatus.textContent = "File is not valid JSON.";
     ingestStatus.className = "bad";
     return;
   }
-  const response = await fetch(`/api/ingest?mode=${mode}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const body = await response.json();
-  ingestStatus.textContent = JSON.stringify(body, null, 2);
-  ingestStatus.className = body.ok ? "ok" : "bad";
-  if (mode === "insert") loadNodes();
+  try {
+    const response = await fetch(`/api/ingest?mode=${mode}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const body = await response.json();
+    ingestStatus.textContent = JSON.stringify(body, null, 2);
+    ingestStatus.className = response.ok && body.ok ? "ok" : "bad";
+    if (mode === "insert") loadNodes();
+  } catch (error) {
+    console.error("Could not process the uploaded batch.", error);
+    ingestStatus.textContent = "Could not reach the server. The batch was not confirmed.";
+    ingestStatus.className = "bad";
+  }
 }
 
 document.getElementById("check-batch").addEventListener("click", () => ingest("check"));

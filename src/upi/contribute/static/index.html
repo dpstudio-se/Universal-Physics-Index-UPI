@@ -75,7 +75,7 @@
           <input name="stop_reason">
         </label>
         <label>Confusion guard
-          <input name="confusion_guard" value="Software validation is not experimental verification.">
+          <textarea name="confusion_guard" rows="2">Software validation is not experimental verification.</textarea>
         </label>
         <button type="submit">Validate and add</button>
         <p id="form-status" role="status"></p>
@@ -93,7 +93,8 @@
       <label>Search
         <input id="search-box" type="search" placeholder="address, title, status…">
       </label>
-      <ol id="node-list"></ol>
+      <p id="nodes-status" class="hint" role="status" aria-live="polite">Loading live index…</p>
+      <ol id="node-list" aria-labelledby="live-title"></ol>
     </section>
   </main>
 
