@@ -96,7 +96,15 @@ def remote_manifest() -> dict[str, Any]:
             "upi ingest upi-batch.json --check",
             "upi ingest upi-batch.json --insert --database sqlite:///upi.db",
             "upi merge-check --data-root data",
+            "python -m upi.cli context --task bridge-validation --format json",
         ],
+        "task_context": {
+            "command": "python -m upi.cli context --task bridge-validation --format json",
+            "decisions": ["CONTEXT_READY", "MISSING_CONTEXT", "STOP"],
+            "missing_context": "MISSING_CONTEXT names the absent source and does not open the rest of the repository.",
+            "verification_type": "software_test",
+            "claims_experimental_verification": False,
+        },
         "flow": "MODEL -> PROPOSAL -> UPI CHECKS -> REVIEW -> MERGE",
         "research_mode": {
             "master_prompt": "prompts/upi-research-master.md",
@@ -141,7 +149,18 @@ def render_llms_txt() -> str:
     lines += ["", "## Endpoints", ""]
     for name, ep in m["endpoints"].items():
         lines.append(f"- {name}: {ep['method']} {ep['path']}")
-    lines += ["", "## Hard rules", ""]
+    task_context = m["task_context"]
+    lines += [
+        "",
+        "## Task context",
+        "",
+        f"- {task_context['command']}",
+        f"- {task_context['missing_context']}",
+        "- The command does not assign EST and does not write canonical data/.",
+        "",
+        "## Hard rules",
+        "",
+    ]
     lines += [f"- {rule}" for rule in GUARDRAILS]
     lines.append("")
     return "\n".join(lines)

@@ -27,6 +27,21 @@ def print_json(data):
     print(json.dumps(data, indent=2))
 
 
+def context_cmd(args):
+    """Print one task-scoped context package and exit with its decision code."""
+    from .context_governance import EXIT_CODES, build_context
+
+    package = build_context(
+        Path(args.root),
+        args.task,
+        record_path=args.record,
+        budget_tokens=args.budget,
+        response_format=args.format,
+    )
+    print(json.dumps(package, indent=2, sort_keys=True, ensure_ascii=False))
+    sys.exit(EXIT_CODES.get(package["decision"], 3))
+
+
 def frequency_to_mass(args):
     """Convert frequency to mass."""
     frequency_hz = float(args.frequency)
@@ -625,6 +640,22 @@ def main():
     merge_parser.add_argument("--data-root", default="data")
     merge_parser.add_argument("--output", help="Write merge pack JSON")
     merge_parser.set_defaults(func=merge_check_cmd)
+
+    context_parser = subparsers.add_parser(
+        "context",
+        help="Build a task-scoped context package without reading the whole repository",
+    )
+    context_parser.add_argument("--task", required=True, help="Task id, for example bridge-validation")
+    context_parser.add_argument("--format", default="json", choices=["json"])
+    context_parser.add_argument("--root", default=".", help="Repository root. Does not search parent directories.")
+    context_parser.add_argument("--record", default=None, help="Optional JSON record to judge with the task rules")
+    context_parser.add_argument(
+        "--budget",
+        type=int,
+        default=None,
+        help="Peak context token budget. Default comes from the rule catalog.",
+    )
+    context_parser.set_defaults(func=context_cmd)
 
     args = parser.parse_args()
 
