@@ -1,87 +1,281 @@
-# UPI-trädet
+# UPI — the tree cycle and the mirror
 
-Självförklarande ingång till kretsloppet. Bilden är en karta, i projektets mening ett `SYM`: den är inte en biologisk modell och inte ett fysikaliskt påstående. Den ersätter inte `docs/STATUS_MODEL.md`, `docs/SCOPE.md`, `AGENTS.md` eller `llms.txt`.
+**Document status:** Proposed introduction  
+**Principle:** Seed → Mirror → Bearing V → New growth  
+**Purpose:** Make UPI understandable for a person or an AI without an oral history of the project.
 
-`verification_type: software_test` när ett exempel nedan räknas i programvara. Den här sidan tilldelar inte `EST` och skriver inte i kanoniska `data/`.
+This page explains the cycle. It does not replace `docs/STATUS_MODEL.md`, the schemas, the running code, or the human approval boundary. Record status still means what the status model says. `verification_type` for a software check is `software_test`. This page does not assign `EST` and it does not write canonical `data/`.
 
-English, in short: read this page before the status table. The crown holds new ideas. The mirror tests them on two distinct paths. The trunk keeps a relation while its verification conditions hold. The roots are evidence and provenance. The well is unfinished exploration, which is not verified physics. A local fault is repaired in place. Three documented failures stop that repair, not the whole index.
+The tree is a teaching picture. Biological processes and UPI's program functions are not the same thing. In project vocabulary the picture is `SYM`.
 
-När texterna är oense gäller fortfarande denna ordning för det som redan är bindande:
+## 1. Start with a seed
 
-1. Schema och körande kod binder det programmet faktiskt kontrollerar.
-2. `AGENTS.md` binder agentens arbete i repot.
-3. `docs/SCOPE.md` vinner om en fil behandlar ett annat projekt som UPI.
-4. `docs/STATUS_MODEL.md` binder betydelsen av poststatus.
-5. Den här sidan förklarar hur en ny läsare går genom kretsloppet. Den ändrar inte punkterna 1–4.
+An investigation starts with something:
+
+- a question
+- an observation
+- a mathematical relation
+- a practical experience
+- a philosophical or religious interpretation
+- a pattern that is not yet explained
+
+UPI does not require the seed to be proved already.
+
+**The origin of a question does not decide whether it may be examined.**
+
+That does not make every explanation scientifically equal. The inquiry is open. The status of a conclusion is decided by the test.
+
+## 2. The tree as a readable model
+
+A tree is a picture of a structure that can grow, branch, adapt, and carry its continuity forward.
 
 <p align="center">
-  <img src="ui/upi-tree-lifecycle.svg" alt="UPI-trädet med krona, spegelprövning, stam, rötter och brunn" width="340">
+  <img src="ui/upi-tree-lifecycle.svg" alt="Teaching picture of the UPI tree: crown, mirror, trunk, roots, and the well of open inquiry" width="340">
 </p>
 
-## Kretsloppet
+| Tree | UPI |
+| --- | --- |
+| Seed | The original question or hypothesis |
+| Water and nourishment | Information flow and new observations |
+| Roots | Evidence, provenance, and history |
+| Trunk | Bearing verified relations |
+| Branches | Derivations, models, and hypotheses |
+| Crown | New areas and new questions |
+| Damaged branch | An identified fault |
+| Regrowth | Correction and restoration |
 
-| Del | Vad den betyder | Vad den inte betyder |
-|---|---|---|
-| Brunn | Ofärdiga idéer får undersökas och skrivas ned | Att idén är verifierad fysik |
-| Rötter | Evidens och provenans som ett påstående kan spåras till | Att en liknande text räcker som källa |
-| Stam | Bärande V: en relation består så länge dess verifieringsvillkor håller | Att ett lokalt fel nollställer oberoende poster |
-| Spegel | Tripp, Trapp och Trull prövar vad som kan bära nästa nivå | Att två genomgångar av samma räkning är två bevis |
-| Krona | Nya idéer och hypoteser | Att en hypotes redan är stam |
+## 3. The basic cycle
 
-Fröet får gro. Spegeln prövar. Stammen bär. Kronan växer. Det som brister behöver inte fälla hela trädet.
+**Question → Information → Testing → Bearing structure → Feedback → Next question**
 
-## Spegeln
+<p align="center">
+  <img src="../assets/upi-tree-lifecycle.png" alt="Six steps around V. The mirror sits between testing and the bearing structure." width="720">
+</p>
 
-Tripp, Trapp och Trull är tre moment i en prövning, inte tre betydelser av poststatus.
+The figure shows those six steps around **V: preserve and test**. The mirror is the passage from testing to a bearing relation. It is not a new record status.
 
-1. **Tripp — identifiera.** Skriv uttrycket, enheten för varje symbol, resultatsenheten, antagandena, det förväntade utfallet och provenansen. Namnet är en etikett.
-2. **Trapp — motpröva.** Gå bakåt från resultatet på en annan väg än den som räknade fram det. Skriv vad som är gemensamt underlag. En andra körning av samma funktion är en egengranskning.
-3. **Trull — bevara.** Behåll det som fortfarande har minst en giltig stödväg och inget direkt motbevis. Ett fel i en post tar inte bort en oberoende post.
+### Step 1 — Seed: question
 
-Framåt- och bakåtvägen ska kunna vara oense. När de är oense väljs ingen sida automatiskt. Saknas ett underlag som vägen kräver är beslutet vetenskaplig status `STOP`, med `stop_reason` som namnger just det underlaget. Gissa inte och fyll inte luckan med resten av repot.
+Record the idea without demanding a finished explanation.
 
-## Poststatus och arbetsflöde
+### Step 2 — Inflow: information
 
-Poststatus har den betydelse `docs/STATUS_MODEL.md` skriver: `EST`, `DER`, `HYP`, `STOP`, `ERR` och `SYM`.
+Collect the relevant observations, sources, calculations, and alternative readings.
 
-Arbetsflödesord är separata. `ACCEPT` betyder att en granskning inom sin angivna omfattning kan gå vidare till människa. `REVISE` betyder att samma sak ska rättas och prövas igen. `INCONCLUSIVE` betyder att verktyget avbröts innan ett utfall fanns. `STOP_REBUILD` betyder att den aktuella reparationen ska sluta. Inget av dessa ord är en poststatus. Inget av dem publicerar kanonisk kunskap.
+The flow stays open for a legitimate inquiry, with respect for applicable legal, privacy, and security limits.
 
-Modeller får föreslå `DER`, `HYP`, `STOP`, `SYM` och `ERR`. De tilldelar inte `EST`. De skriver inte i kanoniska `data/`. Ett programtest är `verification_type: software_test` och är inte ett fysikaliskt experiment. Överensstämmelse mellan två modeller är inte evidens.
+### Step 3 — Testing: the mirror
 
-## PatchLedger
+Use Tripp, Trapp, Trull to examine whether the relation holds.
 
-Ett lokalt fel repareras lokalt. Protokollet förs i klartext om den checkout som används inte har en körande räknare. En räknare som finns ska använda samma nyckel och får inte nollställa oberoende poster.
+### Step 4 — Structure: bearing V
 
-Felidentiteten är trippeln test-ID, förväntat utfall och SHA-256 av indata. Samma trippel är samma fel. Ett annat test, ett annat förväntat utfall eller en annan indata är ett nytt fel.
+Only a conclusion with sufficient support may carry the next verified level.
 
-Ett försök räknas bara när en verklig kod- eller regeländring har gjorts, det relevanta testet har körts mot ändringen, utfallet fortfarande visar felet eller en regression inom de registrerade testen, och utfallet är loggat. En upprepad körning utan ny ändring räknas inte. Ett verktygsavbrott är `INCONCLUSIVE`: det ökar inte räknaren och nollställer den inte.
+### Step 5 — Feedback
 
-1. Första dokumenterade misslyckandet ger `REVISE`.
-2. Andra dokumenterade misslyckandet ger `REVISE` och en beroendegranskning på den andra vägen.
-3. Tredje dokumenterade misslyckandet ger `STOP_REBUILD` för den felidentiteten.
+Record what held, what failed, and what is still unknown.
 
-Då avbryts lokal patchning. Orsakerna, evidensen och historiken står kvar. Senaste bärande V står kvar. Oberoende giltiga poster står kvar. Ytterligare ett försök på samma identitet lägger inte till en fjärde orsak. Tre misslyckanden betyder att reparationsstrategin har nått sitt stopp. De betyder inte att stammen är falsk.
+### Step 6 — New questions
 
-En dokumenterad patch som uppfyller det förväntade utfallet avslutar den felcykeln. Den ändrar inte en annan felidentitet, höjer inte `HYP` till `EST` och skriver inte i `data/`.
+Let the result open new inquiries without losing knowledge that is still valid.
 
-## Lyftprovet
+The cycle can repeat. A turn does not have to end in a final answer.
 
-Provet använder bara befintliga regler. En sten har massan 10 kg. Den angivna gravitationsaccelerationen är 9,81 m/s². Anta att kapaciteten är den uppåtriktade kraften på stenen, att inga andra vertikala krafter verkar, och att domänen är den makroskopiska, icke-relativistiska domän som redan står i `UPI<physics,1,classical,newtonian_mechanics>`.
+## 4. Mirror verification — Tripp, Trapp, Trull
 
-Framåt från `F = ma` med `a = g` är den krävda kraften 98,1 N. Bakåt från `W = F·d` över samma positiva höjd ger samma jämförelse, eftersom höjden tar ut sig. De två vägarna är två ekvationer ur den befintliga posten.
+The mirror stands between testing and the bearing structure. It does not change V. V remains: preserve what holds, and test what is proposed.
 
-- 120 N räcker under antagandena. Det påståendet är `DER`. Det är inte en mätning av en viss sten och därför inte ett nytt `EST`.
-- 50 N räcker inte. Påståendet att just den kraften lyfter stenen är `ERR`. Underskottet, 48,1 N, är ett härlett resultat. En annan angiven kraft är ett nytt fall. Ett löfte om en framtida maskin ändrar inte 50 N.
-- Okänd kapacitet är `STOP`. Den saknade storheten är lyftkapaciteten. Varken 50 N eller 120 N får fyllas i.
-- Påståendet att energi uppstår utan motsvarande tillförsel, med `Q = 0` och `W = 0` i `Delta U = Q - W` från `UPI<THERMODYNAMICS,1,ENERGY_ENTROPY,FIRST_SECOND_LAWS>`, är `ERR`. Mer lyftkraft ändrar inte den ekvationen. Om det bara är sagt att systemet är slutet för massa, och värme eller arbete inte är angivna, saknas gränsen: det läget är `STOP`.
+### Tripp (+): formulate
 
-Ett lokalt verktygsfel, till exempel att dimensionskontrollen inte har enheten m/s², dokumenteras där det uppstår. Det tar inte bort den newtonska posten och inte termodynamikposten.
+- What is claimed?
+- Which assumptions does it require?
+- What result is expected?
+- How could the claim be tested?
 
-## Så följer en ny läsare sidan
+### Trapp (−): try to break it
 
-1. Läs den här kartan.
-2. Läs `docs/SCOPE.md` innan ett annat projekt behandlas som UPI.
-3. Klassa en post med `docs/STATUS_MODEL.md`. Håll arbetsflödesorden ovan skilda från den klassningen.
-4. Pröva framåt och bakåt. Namnge den saknade källan i stället för att gissa.
-5. Reparera ett fel i taget. Vid tredje dokumenterade misslyckandet: stanna den felcykeln och behåll stammen.
-6. Lämna kanonisk publicering till en människa.
+- Is there a counterexample?
+- Are the dimensions correct?
+- Is a necessary dependency missing?
+- Do any observations contradict the claim?
+
+### Trull (↔): compare and preserve
+
+- Do the stated control paths support the conclusion?
+- Are those paths actually independent?
+- Which relations hold?
+- Which ones must be tested again?
+- Which results stay valid whatever this outcome is?
+
+Two calculations that share the same assumptions can show internal consistency. They are not automatically two independent experiments. A second run of the same function is a self-check.
+
+When the paths disagree, neither side is chosen automatically. When a path lacks an input it requires, the scientific status is `STOP` and `stop_reason` names that input. Do not guess, and do not fill the gap by reading the rest of the repository.
+
+## 5. When a seed is ready to test
+
+An idea is ready for a defined test when:
+
+1. The claim is stated so a reader can understand it.
+2. It is possible to say what would support it and what would contradict it.
+3. Assumptions and necessary dependencies are visible.
+4. A separate control path can review the result without using the first conclusion as the answer key.
+
+If these conditions are not met, the idea may remain an open question.
+
+It must not be treated as verified.
+
+## 6. Three possible outcomes
+
+### Carries
+
+The relation passes the defined test.
+
+- Record the evidence.
+- Keep the support path.
+- Allow further derivation inside the stated conditions.
+
+### Open
+
+The material is not enough for a conclusion.
+
+- Record what is missing.
+- Keep the question.
+- Resume the test when new material exists.
+
+### Fails
+
+The relation is contradicted or lacks necessary support.
+
+- Identify the failing part.
+- Check its dependencies.
+- Correct that construction, or retire it.
+- Keep independent results that are still valid.
+
+These three words are teaching names, not new scientific statuses. Use the adopted status model:
+
+- A conclusion that follows from explicit assumptions is `DER`. It is not a new `EST`.
+- A falsifiable claim that has not been verified is `HYP`.
+- A missing input or an unresolved boundary is `STOP`, with the missing piece named.
+- A contradicted, dimensionally inconsistent, or unsupported claim is `ERR`.
+- A picture, a philosophical reading, or a non-physical mapping is `SYM`.
+
+A personal interpretation may be examined and described with respect. An empirical claim needs testable evidence before it is treated as scientifically verified.
+
+## 7. Local faults and PatchLedger
+
+A local fault must not cause an unmotivated global reset.
+
+PatchLedger records:
+
+- a stable fault identity
+- the affected relation or branch
+- documented correction attempts
+- test results
+- the reason for another try, or for a stop
+- the latest valid support path
+
+The fault identity is the triple of test id, expected outcome, and the SHA-256 of the input. The same triple is the same fault. A different test, a different expected outcome, or a different input is a new fault.
+
+An attempt counts only when a real code or rule change was made, the relevant test was run against that change, the outcome still shows the fault or a regression inside the tests registered for it, and the outcome is logged. Running the same test again without a new change does not count. A tool abort, before any verdict exists, is the repair-log outcome `INCONCLUSIVE`. It is not a record status. It does not increase the counter and it does not reset it. Tripp, Trapp, and Trull are the three moments of the mirror. They are not record statuses and they do not replace `DER`, `HYP`, `STOP`, `ERR`, or `SYM`.
+
+If the checkout has no running counter, keep this protocol in writing. A counter that does exist must use this identity and must not clear independent records.
+
+### The three-attempt rule
+
+After three distinct, documented, failed patch attempts on the same fault, stop that local repair and review the structure.
+
+**STOP_REBUILD** is a repair decision, not a scientific record status.
+
+A rebuild starts from the latest sustainable V. Earlier history and independent verified results stay. Another attempt on the same identity does not add a fourth failure reason. Three failures mean that this repair strategy has reached its stop. They do not mean that the trunk is false.
+
+A documented patch that meets the expected outcome closes that fault cycle. It does not close another fault, it does not raise `HYP` to `EST`, and it does not write canonical `data/`.
+
+## 8. No unnecessary new physics
+
+First ask whether the problem can be handled with relations, statuses, and methods UPI already has.
+
+A new function is not automatically a new law of nature.
+
+A technical limit today is not automatically a physical impossibility later. A promise of a future machine does not change a number that is already known, and it does not amend a conservation law inside the assumptions where that law applies.
+
+When the existing structure is sufficient, do not add a status, a rule, or code only to give the same thing a new name.
+
+## 9. The same function in different languages
+
+People and AIs may describe similar relations through everyday pictures, cycles in nature, equations, physical models, and philosophical or cultural terms.
+
+UPI looks for the shared testable structure. Similar words or symbols do not prove physical identity.
+
+**Different names may describe the same relation. The same name may describe different relations.**
+
+The test decides.
+
+## 10. The scientific and philosophical boundary
+
+Keep these apart:
+
+- verified physics, inside its stated domain and provenance
+- mathematical derivations
+- testable hypotheses
+- incomplete or unknown explanations
+- philosophical, religious, and spiritual interpretations
+
+Models may propose `DER`, `HYP`, `STOP`, `SYM`, and `ERR`. They do not assign `EST`. They do not write canonical `data/`. Agreement between two models is not evidence. A software test establishes the tested software behavior only.
+
+## 11. A workflow that explains itself
+
+A new person or AI should be able to:
+
+1. Understand what the cycle is for.
+2. Find the rules that apply to the current task.
+3. Formulate a relation and try to break it.
+4. Name missing evidence.
+5. Stop without inventing an answer.
+6. Continue from verified knowledge that was kept.
+
+UPI should supply the context a task needs, rather than require the whole repository to be read for every task.
+
+## 12. Acceptance criteria
+
+| ID | Criterion |
+| --- | --- |
+| TREE-01 | A new idea can be recorded without a finished answer key |
+| TREE-02 | Testable claims have explicit assumptions |
+| TREE-03 | The counter-check can identify a counterexample |
+| TREE-04 | Dependencies between control paths are stated |
+| TREE-05 | Insufficient evidence leads to a traceable open state |
+| TREE-06 | A local fault does not reset independent valid results |
+| TREE-07 | New evidence allows the test to be resumed |
+| TREE-08 | PatchLedger keeps history at `STOP_REBUILD` |
+| TREE-09 | There is no automatic `EST` promotion and no canonical write |
+| TREE-10 | A new participant can explain and follow the cycle without an earlier conversation |
+
+These criteria are specifications. They are not reported here as passed automated tests. They have not been implemented as a test suite, and they have not been run.
+
+## 13. The principle V
+
+**Here, V means: preserve and test.**
+
+What holds may carry further development.
+
+What fails is corrected, tested again, or retired.
+
+What is unknown may stay open.
+
+No new conclusion inherits verified status without a valid support path.
+
+This introduction complements UPI's existing rules. It does not replace the status model, the schemas, the code, or the boundary where a human must approve.
+
+---
+
+**Seed → Mirror → Bearing V → New growth.**
+
+Freedom to propose.  
+A duty to test.  
+The right to stop.  
+The chance to grow again.
+
+**Different seeds. The same open method of testing. New branches without pulling up the roots.**
+
+*Different languages. The same pattern. Let the relation show the way.*
