@@ -15,6 +15,8 @@ canonical index.
 > authority for its records. Do not copy code, data or instructions between the
 > projects. See [Scope and boundaries](docs/SCOPE.md).
 
+**Read the cycle first.** [The UPI tree](docs/UPI_TREE_LIFECYCLE.md) is the self-explanatory introduction: ideas, the mirror test, bearing relations, evidence, and local repair. It is an addition. The [status model](docs/STATUS_MODEL.md) still defines record status.
+
 **Version 1.0.0** · [Svenska](README.sv.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 [Overview](#overview) · [Quick start](#quick-start) · [AI remote](#ai--agi--asi--llm-remote) · [Research mode](#research-mode-with-upi-as-the-core) · [Laboratory](#model-laboratory) · [Evidence model](#evidence-model) · [Verification](#verification) · [Documentation](#documentation)
@@ -346,6 +348,7 @@ dist/                       Generated packages; not committed
 | Understand the laboratory | [Model laboratory v1](docs/TEAX_LAB_V1.md) |
 | Publish or update the static site | [One.com UI deployment](docs/ONE_COM_UI.md) |
 | Configure the API and database | [Contribution UI](docs/CONTRIBUTE_UI.md) |
+| Follow the cycle before the status table | [UPI tree](docs/UPI_TREE_LIFECYCLE.md) |
 | Understand statuses and evidence | [Status model](docs/STATUS_MODEL.md), [provenance](docs/PROVENANCE.md) |
 | Explore a new conceptual proposal | [Collaborative discovery](docs/COLLABORATIVE_DISCOVERY.md) |
 | Check model compatibility | [Compatibility contract](docs/UPI_MODEL_COMPATIBILITY_CONTRACT.md), [adoption workflow](docs/UPI_MODEL_WORKFLOW.md) |

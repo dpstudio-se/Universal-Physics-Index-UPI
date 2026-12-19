@@ -19,6 +19,8 @@ påståenden mot det och föreslår poster, UPI kontrollerar dem och en människ
 > appen som ett "RNA-lager" för UPI. Om instruktioner eller filer på andra ställen säger
 > något annat gäller den här noteringen; rapportera avvikelsen. Detaljer: [Avgränsning](docs/SCOPE.md).
 
+**Läs kretsloppet först.** [UPI-trädet](docs/UPI_TREE_LIFECYCLE.md) är den självförklarande ingången: idéer, spegelprövning, bärande relationer, evidens och lokal reparation. Det är ett tillägg. [Statusmodellen](docs/STATUS_MODEL.md) definierar fortfarande poststatus.
+
 **Version 1.0.0** · [English](README.md) · [Ändringslogg](CHANGELOG.md) · [Bidra](CONTRIBUTING.md)
 
 [Kom igång](#kom-igång) · [AI-remote](#ai--agi--asi--llm-remote) · [Forskningsläge](#forskningsläge-med-upi-som-kärna) · [Laboratoriet](#laboratoriet) · [Publicera och uppdatera](#publicera-och-uppdatera) · [Status och evidens](#status-och-evidens) · [Dokumentation](#dokumentation)
@@ -306,6 +308,7 @@ Programtester, webbläsarkontroller och extern publicering verifieras var för s
 | Förstå UI:t och modellen | [Laboratorium v1](docs/TEAX_LAB_V1.md) |
 | Publicera eller uppdatera sidan | [One.com-guide](docs/ONE_COM_UI.md) |
 | Konfigurera bidrag och databas | [Bidrags-UI](docs/CONTRIBUTE_UI.md) |
+| Följa kretsloppet före statusmodellen | [UPI-trädet](docs/UPI_TREE_LIFECYCLE.md) |
 | Förstå märkning och underlag | [Statusmodell](docs/STATUS_MODEL.md), [proveniens](docs/PROVENANCE.md) |
 | Utveckla ett koncept | [Gemensam upptäcktsmetod](docs/COLLABORATIVE_DISCOVERY.md) |
 | Kontrollera modellkompatibilitet | [Kompatibilitetskontrakt](docs/UPI_MODEL_COMPATIBILITY_CONTRACT.md), [adoptionsflöde](docs/UPI_MODEL_WORKFLOW_SV.md) |
