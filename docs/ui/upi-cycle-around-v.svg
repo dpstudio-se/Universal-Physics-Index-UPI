@@ -1,0 +1,43 @@
+<svg viewBox="0 0 880 760" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif">
+  <rect width="880" height="760" fill="#f7f6f2"/>
+  <g fill="none" stroke="#36845F" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)">
+    <path d="M530 130 C 590 150, 600 190, 575 214"/>
+    <path d="M760 272 C 820 340, 820 430, 760 470"/>
+    <path d="M660 528 C 690 548, 680 566, 656 566"/>
+    <path d="M520 584 C 500 610, 480 618, 470 628"/>
+    <path d="M340 660 C 260 710, 200 640, 250 540"/>
+    <path d="M120 470 C 60 400, 60 300, 120 250"/>
+    <path d="M230 214 C 280 150, 340 120, 360 112"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#36845F"/>
+    </marker>
+  </defs>
+  <circle cx="440" cy="390" r="78" fill="#fff" stroke="#D4A646" stroke-width="4"/>
+  <text x="440" y="384" text-anchor="middle" font-size="28" font-weight="700" fill="#1c2421">V</text>
+  <text x="440" y="408" text-anchor="middle" font-size="13" fill="#1c2421">Preserve and test</text>
+  <g>
+    <rect x="340" y="78" width="200" height="58" rx="12" fill="#fff" stroke="#36845F" stroke-width="2"/>
+    <text x="440" y="102" text-anchor="middle" font-size="13" fill="#36845F">1</text>
+    <text x="440" y="120" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2421">Question</text>
+    <rect x="560" y="214" width="200" height="58" rx="12" fill="#fff" stroke="#36845F" stroke-width="2"/>
+    <text x="660" y="238" text-anchor="middle" font-size="13" fill="#36845F">2</text>
+    <text x="660" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2421">Information</text>
+    <rect x="560" y="470" width="200" height="58" rx="12" fill="#fff" stroke="#36845F" stroke-width="2"/>
+    <text x="660" y="494" text-anchor="middle" font-size="13" fill="#36845F">3</text>
+    <text x="660" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2421">Testing</text>
+    <rect x="505" y="548" width="150" height="36" rx="18" fill="#39966D"/>
+    <text x="580" y="571" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Mirror</text>
+    <rect x="340" y="630" width="200" height="58" rx="12" fill="#fff" stroke="#A7794B" stroke-width="2"/>
+    <text x="440" y="654" text-anchor="middle" font-size="13" fill="#805635">4</text>
+    <text x="440" y="672" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2421">Bearing structure</text>
+    <rect x="70" y="470" width="200" height="58" rx="12" fill="#fff" stroke="#36845F" stroke-width="2"/>
+    <text x="170" y="494" text-anchor="middle" font-size="13" fill="#36845F">5</text>
+    <text x="170" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2421">Feedback</text>
+    <rect x="70" y="214" width="200" height="58" rx="12" fill="#fff" stroke="#36845F" stroke-width="2"/>
+    <text x="170" y="238" text-anchor="middle" font-size="13" fill="#36845F">6</text>
+    <text x="170" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2421">Next question</text>
+  </g>
+  <text x="440" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1c2421">Seed, mirror, bearing V, new growth</text>
+</svg>

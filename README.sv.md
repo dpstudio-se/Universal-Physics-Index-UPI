@@ -19,9 +19,39 @@ påståenden mot det och föreslår poster, UPI kontrollerar dem och en människ
 > appen som ett "RNA-lager" för UPI. Om instruktioner eller filer på andra ställen säger
 > något annat gäller den här noteringen; rapportera avvikelsen. Detaljer: [Avgränsning](docs/SCOPE.md).
 
+## UPI:s grundläggande kretslopp
+
+**Frö → Spegel → Bärande V → Ny tillväxt.**
+
+UPI börjar med en fråga, inte med ett färdigt svar.
+
+En idé kan komma från fysik, matematik, praktisk erfarenhet, filosofi, religion, andlighet eller ett ännu oförklarat mönster. Ursprunget avgör inte om idén får undersökas. Det är observationer, logik, matematik och evidens som avgör vilka slutsatser den kan bära.
+
+UPI arbetar genom ett återkommande kretslopp:
+
+**Fråga → Information → Prövning → Hållbar struktur → Återkoppling → Nästa fråga**
+
+I centrum står **V: Bevara och pröva**.
+
+### Tripp, Trapp, Trull – spegelverifiering
+
+Spegeln ligger mellan prövning och bärande struktur. Den ändrar inte V.
+
+1. **Tripp (+):** Formulera den starkaste prövbara versionen av idén.
+2. **Trapp (−):** Sök motexempel, saknade beroenden och möjliga fel.
+3. **Trull (↔):** Jämför kontrollvägarna och bevara det som har giltigt stöd.
+
+En idé kan bära, behöva omprövas eller förbli öppen. Ett lokalt fel ska inte ogiltigförklara oberoende verifierade resultat.
+
+**Frihet att föreslå. Skyldighet att pröva. Rätt att stanna. Möjlighet att växa igen.**
+
+Läs hela modellen i [UPI-trädet](docs/UPI_TREE_LIFECYCLE.md). Det är ett tillägg. [Statusmodellen](docs/STATUS_MODEL.md) definierar fortfarande poststatus. Själva sidan är på engelska, så att en ny människa och en ny AI läser samma kretslopp.
+
+*Olika språk. Samma mönster. Låt relationen visa vägen.*
+
 **Version 1.0.0** · [English](README.md) · [Ändringslogg](CHANGELOG.md) · [Bidra](CONTRIBUTING.md)
 
-[Kom igång](#kom-igång) · [AI-remote](#ai--agi--asi--llm-remote) · [Forskningsläge](#forskningsläge-med-upi-som-kärna) · [Laboratoriet](#laboratoriet) · [Publicera och uppdatera](#publicera-och-uppdatera) · [Status och evidens](#status-och-evidens) · [Dokumentation](#dokumentation)
+[Kretslopp](#upis-grundläggande-kretslopp) · [Kom igång](#kom-igång) · [AI-remote](#ai--agi--asi--llm-remote) · [Forskningsläge](#forskningsläge-med-upi-som-kärna) · [Laboratoriet](#laboratoriet) · [Publicera och uppdatera](#publicera-och-uppdatera) · [Status och evidens](#status-och-evidens) · [Dokumentation](#dokumentation)
 
 <p align="center">
   <img src="docs/ui/teax-lab-v1.png" alt="T€@X-laboratoriet med massbrygga, dimensionsreduktion och Golay-kodens felgräns" width="820">
@@ -306,6 +336,7 @@ Programtester, webbläsarkontroller och extern publicering verifieras var för s
 | Förstå UI:t och modellen | [Laboratorium v1](docs/TEAX_LAB_V1.md) |
 | Publicera eller uppdatera sidan | [One.com-guide](docs/ONE_COM_UI.md) |
 | Konfigurera bidrag och databas | [Bidrags-UI](docs/CONTRIBUTE_UI.md) |
+| Följa kretsloppet före statusmodellen | [UPI-trädet](docs/UPI_TREE_LIFECYCLE.md) |
 | Förstå märkning och underlag | [Statusmodell](docs/STATUS_MODEL.md), [proveniens](docs/PROVENANCE.md) |
 | Utveckla ett koncept | [Gemensam upptäcktsmetod](docs/COLLABORATIVE_DISCOVERY.md) |
 | Kontrollera modellkompatibilitet | [Kompatibilitetskontrakt](docs/UPI_MODEL_COMPATIBILITY_CONTRACT.md), [adoptionsflöde](docs/UPI_MODEL_WORKFLOW_SV.md) |
