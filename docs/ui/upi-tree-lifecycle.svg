@@ -1,4 +1,5 @@
 <svg viewBox="0 0 340 370" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <rect width="340" height="370" fill="#f7f6f2"/>
     <g fill="#39966D" fill-opacity="0.16" stroke="#39966D" stroke-width="2">
       <ellipse cx="170" cy="104" rx="116" ry="78" />
       <ellipse cx="90" cy="143" rx="75" ry="55" />
@@ -9,7 +10,7 @@
     </g>
     <path d="M159 214 L154 276 L187 276 L181 214Z" fill="#A7794B" stroke="#805635" stroke-width="2" />
     <path d="M168 273 Q118 301 47 315 M170 274 Q147 326 115 345 M178 274 Q212 324 283 342 M181 273 Q251 298 311 314" fill="none" stroke="#A7794B" stroke-width="5" stroke-linecap="round" />
-    <g fill="currentColor" font-size="12" text-anchor="middle">
+    <g fill="#1c2421" font-size="12" text-anchor="middle">
       <text x="170" y="20" font-weight="600">Krona: nya idéer och hypoteser</text>
       <text x="170" y="196" font-weight="600">Spegelprövning</text>
       <text x="170" y="248" font-weight="600">Stam: bärande V</text>

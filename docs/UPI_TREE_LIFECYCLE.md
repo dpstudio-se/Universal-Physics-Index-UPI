@@ -189,7 +189,7 @@ After three distinct, documented, failed patch attempts on the same fault, stop 
 
 A rebuild starts from the latest sustainable V. Earlier history and independent verified results stay. Another attempt on the same identity does not add a fourth failure reason. Three failures mean that this repair strategy has reached its stop. They do not mean that the trunk is false.
 
-A documented patch that meets the expected outcome closes that fault cycle. It does not close another fault, it does not raise `HYP` to `EST`, and it does not write canonical `data/`.
+A documented patch closes that fault cycle only when it meets the expected outcome and no registered relevant regression test fails. A failure in one of those tests is a failed attempt. The workflow decision to close the cycle is not given in that case. Closure is a workflow decision for that fault identity. It is not a scientific record status. It does not close another fault, it does not raise `HYP` to `EST`, and it does not write canonical `data/`.
 
 ## 8. No unnecessary new physics
 
