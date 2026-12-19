@@ -179,7 +179,7 @@ The fault identity is the triple of test id, expected outcome, and the SHA-256 o
 
 An attempt counts only when a real code or rule change was made, the relevant test was run against that change, the outcome still shows the fault or a regression inside the tests registered for it, and the outcome is logged. Running the same test again without a new change does not count. A tool abort, before any verdict exists, is the repair-log outcome `INCONCLUSIVE`. It is not a record status. It does not increase the counter and it does not reset it. Tripp, Trapp, and Trull are the three moments of the mirror. They are not record statuses and they do not replace `DER`, `HYP`, `STOP`, `ERR`, or `SYM`.
 
-If the checkout has no running counter, keep this protocol in writing. A counter that does exist must use this identity and must not clear independent records.
+The running counter in this checkout is `upi.patch_ledger.PatchLedger`. It uses this identity and it does not clear independent records. A checkout that does not contain that module keeps the same protocol in writing. The counter implements this proposed repair rule as software. It does not adopt this page in place of the status model, and it does not change `validate_bridge_json` or a workflow's `max_attempts`.
 
 ### The three-attempt rule
 
@@ -251,7 +251,7 @@ UPI should supply the context a task needs, rather than require the whole reposi
 | TREE-09 | There is no automatic `EST` promotion and no canonical write |
 | TREE-10 | A new participant can explain and follow the cycle without an earlier conversation |
 
-These criteria are specifications. They are not reported here as passed automated tests. They have not been implemented as a test suite, and they have not been run.
+These criteria are specifications of software behavior. `tests/test_tree_lifecycle.py` implements them against `upi.patch_ledger`. A run of that file is `verification_type` `software_test`, and `claims_experimental_verification` is false. This page does not report that run as experimental verification and does not assign `EST`.
 
 ## 13. The principle V
 
