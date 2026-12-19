@@ -268,6 +268,7 @@ upi validate data/constants/planck.json
 upi graph data
 upi hypotheses data
 upi triage data --inspect --known examples/ledger/baselines/known-findings.json
+python -m upi.cli context --task bridge-validation --format json
 ```
 
 Canonical Git changes require maintainer review. To contribute from an AI model,

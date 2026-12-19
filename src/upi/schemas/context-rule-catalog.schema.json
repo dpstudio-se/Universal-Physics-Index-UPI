@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UPI context rule catalog",
+  "description": "Small machine-readable rule catalog for task-scoped context. Higher precedence wins. Equal precedence with different binding statements is a conflict.",
+  "type": "object",
+  "required": ["format", "version", "budget_tokens_default", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "upi-context-rule-catalog"},
+    "version": {"type": "string", "minLength": 1},
+    "budget_tokens_default": {"type": "integer", "minimum": 1},
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/definitions/rule"}
+    }
+  },
+  "definitions": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "scope",
+        "triggers",
+        "required_inputs",
+        "evidence_refs",
+        "dependencies",
+        "precedence",
+        "stop_conditions",
+        "source_path",
+        "version",
+        "binding",
+        "effect",
+        "statement",
+        "input_sha256"
+      ],
+      "properties": {
+        "rule_id": {"type": "string", "minLength": 1},
+        "scope": {"type": "string", "minLength": 1},
+        "triggers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "required_inputs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "precedence": {"type": "integer"},
+        "stop_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "source_path": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "binding": {"type": "boolean"},
+        "effect": {"type": "string", "minLength": 1},
+        "statement": {"type": "string", "minLength": 1},
+        "input_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

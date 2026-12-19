@@ -59,7 +59,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-upi = ["py.typed", "schemas/*.json", "contribute/static/*", "cip_linux.sh"]
+upi = ["py.typed", "schemas/*.json", "contribute/static/*", "cip_linux.sh", "context_rules.json"]
 
 [tool.pytest.ini_options]
 minversion = "7.0"

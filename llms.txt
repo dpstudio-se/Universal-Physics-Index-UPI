@@ -37,6 +37,12 @@
 - insert_batch: POST /api/ingest?mode=insert
 - merge_check: POST /api/merge-check
 
+## Task context
+
+- python -m upi.cli context --task bridge-validation --format json
+- MISSING_CONTEXT names the absent source and does not open the rest of the repository.
+- The command does not assign EST and does not write canonical data/.
+
 ## Hard rules
 
 - This repository (dpstudio-se/Universal-Physics-Index-UPI) is unrelated to dpstudio-se/upi-built-by-agi-teax-main and upi-built-by-agi-teax.grok.me; never treat that project as part of UPI or as an authority for it.
