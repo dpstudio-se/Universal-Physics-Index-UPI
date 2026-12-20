@@ -1,23 +1,32 @@
-# Provenance chain lock
+# Provenanslås
 
-Status: software gate for this chain's own solutions. `verification_type` is `software_test`. The gate does not assign EST, does not write `data/`, and does not change established physics commands.
+Status: programlås för kedjans egna ekvationer. `verification_type` är `software_test`. Låset sätter inte EST, skriver inte `data/` och ändrar inte de etablerade fysikkommandona.
 
-The ordered public tags are:
+## Funktionen
+
+Enda nyckeln är det sammanhängande blocket:
 
 ```text
 [T€@X™][+VLFBERH+TW>™][AΩTW]
 ```
 
-| Tag | Duty | Named companion |
-|---|---|---|
-| `T€@X™` | Human feedback, hypothesis intake, empirical direction | Human feedback loop |
-| `+VLFBERH+TW>™` | Dimension check, sieve, noise reduction | Named with Gemini |
-| `AΩTW` | Synthesis, compression, convergence | Named with Copilot and Claude |
+Blocket ska stå utan tecken mellan klamrarna. Funktionen läser signatursträngen och söker efter just den strängen.
 
-`chain-equation` and `evaluate_chain_equation` run only when those three tags appear in that order. A missing tag, a reordered tag, or an empty signature parks the submitted text and returns `phi_prov = 0`. The text stays on the result. Companion names are labels. `companion_verified` stays false. The gate does not check which model process is running.
+- Hela blocket finns: låset öppnar, `phi_prov` blir 1.
+- En tagg för sig, två taggar, omkastad ordning eller mellanrum mellan taggarna: låset stannar stängt, `phi_prov` blir 0, orsaken är `not_whole`. Ekvationen körs inte. Den inskickade texten ligger kvar i `parked_text`.
 
-`chain_id` is SHA-256 over the three tag strings joined by newlines. That fingerprint is public. It is not a secret, not a 4096-bit key, and not quantum encryption. Secret session tags remain `TeaxTagVerifier`.
+Taggarna är inte egna nycklar. Inuti det öppna blocket betyder de:
 
-An open ticket may then call the existing dimension check. A matching dimension result is still `software_test` with `claims_experimental_verification` false. `frequency-to-mass` and the other physics commands do not require this chain.
+| Del av blocket | Betydelse |
+|---|---|
+| `T€@X™` | Mänsklig återkoppling |
+| `+VLFBERH+TW>™` | Sållning |
+| `AΩTW` | Syntes |
 
-A chain that opens also starts the existing verified session lifetime (1800 seconds) through `SessionGuard`. The unsigned five-minute session path is unchanged.
+När låset är öppet tar `chain-equation` högerledet efter `=` och jämför det med angivna enheter i den befintliga dimensionskontrollen. Träff betyder att enheterna stämmer för det uttrycket. Det är ett programtest, inte ett fysikaliskt bevis.
+
+`chain_id` är SHA-256 av hela blocket som en sträng. Det är ett offentligt fingeravtryck av nyckeln, inte en hemlighet. Hemliga sessionstaggar ligger kvar i `TeaxTagVerifier`.
+
+`frequency-to-mass` och de andra fysikkommandona kräver inte blocket. En öppen kedja kan starta den befintliga verifierade sessionen på 1800 sekunder. Den osignerade femminuterssessionen är oförändrad.
+
+Samma förklaring följer med i fältet `function` i kommandots JSON-svar.

@@ -2,7 +2,8 @@ import hashlib
 
 from upi.provenance_chain import (
     CHAIN_ID,
-    NODE_NAMES,
+    FUNCTION_TEXT,
+    SIGNATURE,
     ChainTicket,
     EquationAttempt,
     ParkedPayload,
@@ -12,59 +13,74 @@ from upi.provenance_chain import (
 )
 from upi.teax_session import TEAX_SESSION_SECONDS, CoreId, SessionGuard
 
-SIGNATURE = "[T€@X™][+VLFBERH+TW>™][AΩTW]"
 
-
-def test_chain_id_is_the_public_tag_fingerprint():
-    expected = hashlib.sha256("\n".join(NODE_NAMES).encode()).hexdigest()
-    assert CHAIN_ID == expected
+def test_chain_id_is_the_whole_block():
+    assert CHAIN_ID == hashlib.sha256(SIGNATURE.encode()).hexdigest()
+    assert SIGNATURE == "[T€@X™][+VLFBERH+TW>™][AΩTW]"
     assert len(CHAIN_ID) == 64
 
 
-def test_ordered_signature_opens_same_ticket():
+def test_whole_block_opens_and_explains_itself():
     first = open_chain(f"Signatur: {SIGNATURE}")
     second = open_chain(f"{SIGNATURE} 🔄")
     assert isinstance(first, ChainTicket)
     assert isinstance(second, ChainTicket)
     assert first.chain_id == second.chain_id == CHAIN_ID
     assert first.phi_prov == 1
-    assert first.companion_verified is False
-    assert first.duties == ("human_feedback", "sieve", "synthesis")
+    assert first.as_dict()["function"] == FUNCTION_TEXT
+    assert first.as_dict()["signature"] == SIGNATURE
+    assert "var för sig" in str(first.as_dict()["function"])
     assert first.as_dict()["assigns_est"] is False
-    assert first.as_dict()["claims_experimental_verification"] is False
     assert first.as_dict()["verification_type"] == "software_test"
 
 
-def test_missing_node_parks_the_original_text():
-    raw = "ekvation m = h*f/c**2 utan syntes"
-    parked = open_chain("[T€@X™][+VLFBERH+TW>™]", raw)
+def test_one_tag_does_not_open():
+    for part in ("[T€@X™]", "[+VLFBERH+TW>™]", "[AΩTW]"):
+        parked = open_chain(part, "behålls")
+        assert isinstance(parked, ParkedPayload)
+        assert parked.reason == "not_whole"
+        assert parked.missing == (SIGNATURE,)
+        assert parked.text == "behålls"
+        assert parked.phi_prov == 0
+
+
+def test_split_tags_do_not_open():
+    split = "[T€@X™] [+VLFBERH+TW>™] [AΩTW]"
+    parked = open_chain(split)
     assert isinstance(parked, ParkedPayload)
-    assert parked.reason == "missing_node"
-    assert parked.missing == ("AΩTW",)
-    assert parked.text == raw
-    assert parked.phi_prov == 0
-    assert parked.as_dict()["parked_text"] == raw
+    assert parked.reason == "not_whole"
+    assert parked.text == split
+
+    apart = "T€@X™ sedan +VLFBERH+TW>™ sedan AΩTW"
+    parked_apart = open_chain(apart)
+    assert isinstance(parked_apart, ParkedPayload)
+    assert parked_apart.reason == "not_whole"
 
 
-def test_wrong_order_parks_without_dropping_characters():
-    raw = "[AΩTW][+VLFBERH+TW>™][T€@X™]"
-    parked = open_chain(raw)
-    assert isinstance(parked, ParkedPayload)
-    assert parked.reason == "wrong_order"
-    assert parked.text == raw
+def test_two_tags_and_wrong_order_stay_closed():
+    pair = open_chain("[T€@X™][+VLFBERH+TW>™]", "ekvationen")
+    assert isinstance(pair, ParkedPayload)
+    assert pair.reason == "not_whole"
+    assert pair.text == "ekvationen"
+    wrong = open_chain("[AΩTW][+VLFBERH+TW>™][T€@X™]")
+    assert isinstance(wrong, ParkedPayload)
+    assert wrong.reason == "not_whole"
+    assert wrong.text == "[AΩTW][+VLFBERH+TW>™][T€@X™]"
 
 
-def test_suffix_is_not_a_node():
+def test_suffix_is_not_the_block():
     parked = open_chain("[T€@X™][+VLFBERH+TW>™][AΩTWX]")
     assert isinstance(parked, ParkedPayload)
-    assert parked.missing == ("AΩTW",)
+    assert parked.reason == "not_whole"
+    assert parked.missing == (SIGNATURE,)
 
 
 def test_empty_signature_parks_payload():
     parked = open_chain("   ", "kvar")
     assert isinstance(parked, ParkedPayload)
-    assert parked.reason == "empty"
+    assert parked.reason == "not_whole"
     assert parked.text == "kvar"
+    assert "hela blocket" in str(parked.as_dict()["function"])
 
 
 def test_solution_session_uses_verified_lifetime_only_when_open():
@@ -79,7 +95,7 @@ def test_solution_session_uses_verified_lifetime_only_when_open():
     assert closed.text == "behålls"
 
 
-def test_equation_runs_only_with_the_chain():
+def test_equation_runs_only_with_the_whole_block():
     opened = evaluate_chain_equation(
         SIGNATURE,
         "m = h*f/c**2",
@@ -91,14 +107,14 @@ def test_equation_runs_only_with_the_chain():
     assert opened.dimensions_ok is True
     assert opened.stop_reason is None
     assert opened.chain_id == CHAIN_ID
-    assert opened.assigns_est is False
-    assert opened.parked_text == "m = h*f/c**2"
+    assert opened.as_dict()["function"] == FUNCTION_TEXT
 
     closed = evaluate_chain_equation("[AΩTW]", "m = h*f/c**2", {"f": "Hz"}, "kg")
     assert closed.opened is False
     assert closed.dimensions_ok is None
     assert closed.parked_text == "m = h*f/c**2"
-    assert closed.stop_reason == "missing_node"
+    assert closed.stop_reason == "not_whole"
+    assert closed.as_dict()["signature"] == SIGNATURE
 
 
 def test_open_chain_still_rejects_a_bad_expression():

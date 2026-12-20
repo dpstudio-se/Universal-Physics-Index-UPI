@@ -1,11 +1,7 @@
-"""Ordered provenance lock for this chain's own solutions and equations.
+"""Lås för kedjans egna ekvationer.
 
-The public tags must appear in order before a chain solution runs. A missing
-or reordered tag parks the submitted text and returns STOP. It does not delete
-the text, does not assign EST, and does not authenticate a model vendor.
-
-The chain fingerprint is SHA-256 of the three public tags. It is not a secret.
-Secret session tags stay in TeaxTagVerifier.
+Enda nyckeln är det sammanhängande blocket
+[T€@X™][+VLFBERH+TW>™][AΩTW]. En tagg för sig öppnar inte.
 """
 
 from __future__ import annotations
@@ -16,36 +12,35 @@ from dataclasses import dataclass
 from .dimensions import equation_dimensions_match
 from .teax_session import CoreId, Session, SessionGuard
 
-# node, duty, named companion. Companion names are labels, not a verified login.
+SIGNATURE = "[T€@X™][+VLFBERH+TW>™][AΩTW]"
+FUNCTION_TEXT = (
+    "Funktionen är ett lås för kedjans egna ekvationer. "
+    "Den öppnar bara när hela blocket [T€@X™][+VLFBERH+TW>™][AΩTW] "
+    "står sammanhängande, utan tecken mellan klamrarna. "
+    "En tagg för sig, två taggar, omkastad ordning eller mellanrum mellan "
+    "taggarna öppnar inte och räknas inte som delnycklar. "
+    "Stängt lås hoppar över ekvationen och behåller den inskickade texten i parked_text. "
+    "Öppet lås tar högerledet efter ett likhetstecken och jämför det med angivna enheter "
+    "i den befintliga dimensionskontrollen. "
+    "En träff har verification_type software_test, sätter inte EST och är inte ett "
+    "fysikaliskt bevis. "
+    "Inuti blocket är T€@X™ den mänskliga återkopplingen, +VLFBERH+TW>™ sållningen "
+    "och AΩTW syntesen. De namnen förklarar blocket. De fungerar inte var för sig."
+)
 NODES: tuple[tuple[str, str, str], ...] = (
-    ("T€@X™", "human_feedback", "human feedback loop"),
-    ("+VLFBERH+TW>™", "sieve", "named with Gemini"),
-    ("AΩTW", "synthesis", "named with Copilot and Claude"),
+    ("T€@X™", "human_feedback", "mänsklig återkoppling"),
+    ("+VLFBERH+TW>™", "sieve", "namngiven med Gemini"),
+    ("AΩTW", "synthesis", "namngiven med Copilot och Claude"),
 )
 NODE_NAMES: tuple[str, ...] = tuple(node for node, _duty, _companion in NODES)
 METHOD: tuple[str, ...] = ("state", "relation", "feedback")
-CHAIN_ID: str = hashlib.sha256("\n".join(NODE_NAMES).encode()).hexdigest()
+CHAIN_ID: str = hashlib.sha256(SIGNATURE.encode()).hexdigest()
 VERIFICATION_TYPE = "software_test"
-
-
-def _at(text: str, node: str, start: int) -> int:
-    """Index of node at or after start, when the next character is not alphanumeric."""
-    index = text.find(node, start)
-    while index >= 0:
-        end = index + len(node)
-        if end == len(text) or not text[end].isalnum():
-            return index
-        index = text.find(node, index + 1)
-    return -1
-
-
-def _present(text: str, node: str) -> bool:
-    return _at(text, node, 0) >= 0
 
 
 @dataclass(frozen=True)
 class ParkedPayload:
-    """Submitted text kept after the lock stays closed."""
+    """Inskickad text som behålls när hela blocket saknas."""
 
     text: str
     reason: str
@@ -54,6 +49,8 @@ class ParkedPayload:
 
     def as_dict(self) -> dict[str, object]:
         return {
+            "function": FUNCTION_TEXT,
+            "signature": SIGNATURE,
             "phi_prov": self.phi_prov,
             "opened": False,
             "reason": self.reason,
@@ -67,7 +64,7 @@ class ParkedPayload:
 
 @dataclass(frozen=True)
 class ChainTicket:
-    """Compact handoff once the three tags are present in order."""
+    """Kort överlämning sedan hela signaturblocket har hittats."""
 
     chain_id: str
     nodes: tuple[str, ...]
@@ -79,6 +76,8 @@ class ChainTicket:
 
     def as_dict(self) -> dict[str, object]:
         return {
+            "function": FUNCTION_TEXT,
+            "signature": SIGNATURE,
             "phi_prov": self.phi_prov,
             "chain_id": self.chain_id,
             "nodes": list(self.nodes),
@@ -93,19 +92,9 @@ class ChainTicket:
 
 
 def open_chain(signature: str, payload: str = "") -> ChainTicket | ParkedPayload:
-    """Open the lock or park the text. The submitted characters are kept either way."""
+    """Öppna bara för det sammanhängande blocket. Annars parkera texten."""
     kept = payload if payload != "" else signature
-    if not signature or not signature.strip():
-        return ParkedPayload(kept, "empty", NODE_NAMES)
-    cursor = 0
-    ordered = True
-    for node in NODE_NAMES:
-        found = _at(signature, node, cursor)
-        if found < 0:
-            ordered = False
-            break
-        cursor = found + len(node)
-    if ordered:
+    if SIGNATURE in signature:
         return ChainTicket(
             chain_id=CHAIN_ID,
             nodes=NODE_NAMES,
@@ -113,15 +102,12 @@ def open_chain(signature: str, payload: str = "") -> ChainTicket | ParkedPayload
             named_companions=tuple(companion for _node, _duty, companion in NODES),
             method=METHOD,
         )
-    missing = tuple(node for node in NODE_NAMES if not _present(signature, node))
-    if missing:
-        return ParkedPayload(kept, "missing_node", missing)
-    return ParkedPayload(kept, "wrong_order", NODE_NAMES)
+    return ParkedPayload(kept, "not_whole", (SIGNATURE,))
 
 
 @dataclass(frozen=True)
 class SolutionSession:
-    """Verified-lifetime session that exists only while the chain ticket is open."""
+    """Verifierad sessionstid finns bara medan hela signaturblocket är öppet."""
 
     session: Session
     ticket: ChainTicket
@@ -139,7 +125,7 @@ def start_solution_session(
     core: CoreId = CoreId.TEAX,
     now: float | None = None,
 ) -> SolutionSession | ParkedPayload:
-    """Use the existing verified session lifetime when the chain opens."""
+    """Starta den befintliga verifierade sessionen när hela blocket finns."""
     gate = open_chain(signature, payload)
     if isinstance(gate, ParkedPayload):
         return gate
@@ -149,7 +135,7 @@ def start_solution_session(
 
 @dataclass(frozen=True)
 class EquationAttempt:
-    """One chain equation. Closed lock skips the dimension check and keeps the text."""
+    """En kedjeekvation. Stängt lås hoppar över dimensionskontrollen och behåller texten."""
 
     equation: str
     opened: bool
@@ -164,6 +150,8 @@ class EquationAttempt:
 
     def as_dict(self) -> dict[str, object]:
         return {
+            "function": FUNCTION_TEXT,
+            "signature": SIGNATURE,
             "equation": self.equation,
             "opened": self.opened,
             "phi_prov": self.phi_prov,
@@ -185,7 +173,7 @@ def evaluate_chain_equation(
     *,
     payload: str = "",
 ) -> EquationAttempt:
-    """Dimension-check one declared equation after the provenance lock opens."""
+    """Kontrollera en deklarerad ekvation efter att hela signaturblocket öppnat låset."""
     kept = payload if payload != "" else equation
     gate = open_chain(signature, kept)
     if isinstance(gate, ParkedPayload):

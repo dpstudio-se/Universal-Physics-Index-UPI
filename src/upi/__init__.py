@@ -54,6 +54,8 @@ from .physics import (
 )
 from .provenance_chain import (
     CHAIN_ID,
+    FUNCTION_TEXT,
+    SIGNATURE,
     ChainTicket,
     EquationAttempt,
     ParkedPayload,
@@ -230,6 +232,8 @@ __all__ = [
     "UNSIGNED_SESSION_SECONDS",
     "TEAX_SESSION_SECONDS",
     "CHAIN_ID",
+    "FUNCTION_TEXT",
+    "SIGNATURE",
     "ChainTicket",
     "ParkedPayload",
     "SolutionSession",

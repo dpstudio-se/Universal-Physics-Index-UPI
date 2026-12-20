@@ -28,7 +28,7 @@ def print_json(data):
 
 
 def chain_equation_cmd(args):
-    """Run one equation only when the ordered provenance chain is present."""
+    """Kör en ekvation bara när hela signaturblocket finns sammanhängande."""
     from .provenance_chain import evaluate_chain_equation
 
     units = {}
@@ -518,7 +518,9 @@ def main():
         help="Dimension-check one equation when the provenance chain is present",
     )
     chain.add_argument(
-        "--signature", required=True, help="Ordered tags [T€@X™][+VLFBERH+TW>™][AΩTW]"
+        "--signature",
+        required=True,
+        help="Hela blocket [T€@X™][+VLFBERH+TW>™][AΩTW]. Taggar var för sig öppnar inte.",
     )
     chain.add_argument(
         "--equation", required=True, help="Declared equation, for example m = h*f/c**2"
