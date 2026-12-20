@@ -52,6 +52,16 @@ from .physics import (
     relativistic_total_frequency,
     signal_match,
 )
+from .provenance_chain import (
+    CHAIN_ID,
+    ChainTicket,
+    EquationAttempt,
+    ParkedPayload,
+    SolutionSession,
+    evaluate_chain_equation,
+    open_chain,
+    start_solution_session,
+)
 from .resilience import (
     CONTROL_CLOCK_HZ,
     TF1766_ANCHOR_ID,
@@ -219,6 +229,14 @@ __all__ = [
     "TeaxTagVerifier",
     "UNSIGNED_SESSION_SECONDS",
     "TEAX_SESSION_SECONDS",
+    "CHAIN_ID",
+    "ChainTicket",
+    "ParkedPayload",
+    "SolutionSession",
+    "EquationAttempt",
+    "open_chain",
+    "start_solution_session",
+    "evaluate_chain_equation",
     "compare_report",
     "finding_key",
     # Taurus AI↔UPI continuation

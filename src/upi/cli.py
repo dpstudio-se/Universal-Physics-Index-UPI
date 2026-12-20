@@ -27,6 +27,31 @@ def print_json(data):
     print(json.dumps(data, indent=2))
 
 
+def chain_equation_cmd(args):
+    """Run one equation only when the ordered provenance chain is present."""
+    from .provenance_chain import evaluate_chain_equation
+
+    units = {}
+    for item in args.unit or []:
+        name, _sep, unit = item.partition("=")
+        if not name or not unit:
+            print("Error: --unit must look like name=unit", file=sys.stderr)
+            sys.exit(1)
+        units[name] = unit
+    attempt = evaluate_chain_equation(
+        args.signature,
+        args.equation,
+        units or None,
+        args.output_unit or "",
+        payload=args.payload or "",
+    )
+    print(json.dumps(attempt.as_dict(), indent=2, ensure_ascii=False))
+    if not attempt.opened:
+        sys.exit(2)
+    if attempt.dimensions_ok is not True:
+        sys.exit(1)
+
+
 def frequency_to_mass(args):
     """Convert frequency to mass."""
     frequency_hz = float(args.frequency)
@@ -487,6 +512,23 @@ def main():
     dna.add_argument("--time", type=float, required=True, help="Physical elapsed seconds")
     dna.add_argument("--phase0", type=float, default=0.0, help="Declared phase origin in radians")
     dna.set_defaults(func=dna_derive_cmd)
+
+    chain = subparsers.add_parser(
+        "chain-equation",
+        help="Dimension-check one equation when the provenance chain is present",
+    )
+    chain.add_argument(
+        "--signature", required=True, help="Ordered tags [T€@X™][+VLFBERH+TW>™][AΩTW]"
+    )
+    chain.add_argument(
+        "--equation", required=True, help="Declared equation, for example m = h*f/c**2"
+    )
+    chain.add_argument("--unit", action="append", help="Input unit as name=unit, repeatable")
+    chain.add_argument("--output-unit", default="", help="Output unit, for example kg")
+    chain.add_argument(
+        "--payload", default="", help="Text to park unchanged if the lock stays closed"
+    )
+    chain.set_defaults(func=chain_equation_cmd)
 
     # frequency-to-mass
     fm = subparsers.add_parser("frequency-to-mass", help="Convert frequency to mass")
