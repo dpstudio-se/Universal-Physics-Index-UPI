@@ -1,11 +1,10 @@
 # Skill: Fc+ (optional real-time compression)
 
-Not always on. Activate when exploring or when token budget is tight.
+Updated with dual-∞ qualification.
 
 ### Modes
 - Full context
-- Structured context (3→6→9→12)
-- Live context (Fc+ with 10 % buffer)
+- Structured (3→6→9→12)
+- Live (Fc+ / fc- with buffer)
 
-### Usage
-Call explicitly. Tracks over time which mode is most efficient for the task.
+Activate on demand. Logs empirical results for UPI.
