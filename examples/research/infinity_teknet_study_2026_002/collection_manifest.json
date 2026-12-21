@@ -1,0 +1,28 @@
+{
+  "study_id": "INFINITY-TEKNET-STUDY-2026-002",
+  "protocol_sha256_before_collection": "3238980254293c34db832cf5da85082e64d962301a6e2cfe1d09145ca34b0a7f",
+  "csv_file": "real_host_sensors.csv",
+  "csv_sha256": "f595d4a098628ea87dc8d657c7fb0984386eb47b7a426385e93bc1d775aa49ce",
+  "samples_collected": 600,
+  "sampling_interval_s": 0.1,
+  "actual_duration_s": 59.9,
+  "started_utc": "2026-12-21T03:34:25.194340+00:00",
+  "ended_utc": "2026-12-21T03:35:25.094765+00:00",
+  "sensors": [
+    {
+      "column": "k10temp_degC",
+      "path": "/sys/class/hwmon/hwmon5/temp1_input",
+      "scale": 0.001
+    },
+    {
+      "column": "cpufreq_MHz",
+      "path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq",
+      "scale": 0.001
+    },
+    {
+      "column": "amdgpu_degC",
+      "path": "/sys/class/hwmon/hwmon4/temp1_input",
+      "scale": 0.001
+    }
+  ]
+}

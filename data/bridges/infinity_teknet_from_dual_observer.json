@@ -1,0 +1,26 @@
+{
+  "source": "UPI<information_physics,1,feedback,infinity_teknet_loop>",
+  "target": "UPI<information_physics,6,duality,dual_observer_trace>",
+  "relation": "FORM_SIMILAR",
+  "status": "DER",
+  "equations": [
+    "S = Psi * Omega",
+    "R0_TIR = (1/N) * sum_z min(1, abs(epsilon_z)/tau_z)"
+  ],
+  "assumptions": [
+    "Both models construct dimensionless audit metrics in [0, 1] to govern verification loops without upgrading software consistency to a physical law.",
+    "S measures process coverage while R0_TIR measures normalized reconstruction discrepancy; the two metrics are not algebraically identical."
+  ],
+  "mechanism": "Both Infinity Teknet and Dual-Observer Trace enforce traceable step-by-step verification with explicit tolerances, conflict/degradation detection, and fail-closed gating before any human review.",
+  "evidence": [
+    {
+      "type": "calculation",
+      "source": "Structural comparison between data/information_physics/infinity_teknet_loop.json and data/information_physics/dual_observer_trace.json",
+      "date": "2026-12-21",
+      "confidence": 0.95,
+      "notes": "Establishes shared audit-architecture form (FORM_SIMILAR) while keeping S and R0_TIR strictly distinct."
+    }
+  ],
+  "confusion_guard": "FORM_SIMILAR marks shared verification architecture only. Infinity Teknet process coverage S = Psi * Omega is not the Lorentz Minkowski invariant and is not the dual-observer conflict ratio R0_TIR.",
+  "version": "0.1.0"
+}

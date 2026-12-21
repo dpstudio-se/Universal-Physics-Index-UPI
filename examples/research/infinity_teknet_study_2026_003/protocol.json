@@ -1,0 +1,78 @@
+{
+  "study_id": "INFINITY-TEKNET-STUDY-2026-003",
+  "title": "Pre-Registered Evaluation of 4-Expert Anchored Fixed-Share Hedge (with Stationary Frozen AR(3) Anchor) in Infinity Teknet (3->6->9->12) on Independent 60s Host Sensor Streams",
+  "predecessor_study_id": "INFINITY-TEKNET-STUDY-2026-002",
+  "epistemic_policy": {
+    "no_cherry_picking": true,
+    "pre_registered_before_data_collection": true,
+    "synthetic_data_never_empirical_proof": true,
+    "failed_and_inconclusive_logged_to_Bn": true,
+    "ai_never_assigns_est": true,
+    "verification_type": "software_test"
+  },
+  "data_collection": {
+    "sampling_interval_s": 0.1,
+    "total_samples_per_series": 600,
+    "duration_target_s": 60.0,
+    "train_samples": 60,
+    "validation_samples": 30,
+    "test_samples": 510,
+    "leakage_policy": "strict_chronological_no_future_access",
+    "sensors": [
+      {
+        "column": "k10temp_degC",
+        "source": "/sys/class/hwmon/hwmon5/temp1_input",
+        "scale": 0.001,
+        "unit": "degC"
+      },
+      {
+        "column": "cpufreq_MHz",
+        "source": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq",
+        "scale": 0.001,
+        "unit": "MHz"
+      },
+      {
+        "column": "amdgpu_degC",
+        "source": "/sys/class/hwmon/hwmon4/temp1_input",
+        "scale": 0.001,
+        "unit": "degC"
+      }
+    ]
+  },
+  "ensemble_hyperparameters": {
+    "experts": [
+      "frozen_ar3_anchor",
+      "naive_persistence",
+      "nlms_ar3_pi_c",
+      "ewma_0_35"
+    ],
+    "include_frozen_anchor": true,
+    "ar_lags": 3,
+    "nlms_eta": 0.08,
+    "pi_c_l2_bound": 2.5,
+    "pi_c_bias_bound": 100.0,
+    "ewma_alpha": 0.35,
+    "hedge_learning_rate_gamma": 0.35,
+    "fixed_share_mixing_alpha": 0.02,
+    "update_only_on_matched_feedback": true
+  },
+  "acceptance_criteria": {
+    "min_data_quality": 0.95,
+    "min_psi": 0.80,
+    "min_omega": 0.90,
+    "min_s": 0.72,
+    "min_relative_mae_improvement_vs_control": 0.05,
+    "non_inferiority_margin_vs_best_baseline": 0.02,
+    "alpha_one_sided": 0.05,
+    "ci_level_two_sided": 0.95,
+    "dm_hac_max_lag": 6,
+    "block_bootstrap_resamples": 4000,
+    "block_bootstrap_block_len": 15,
+    "block_bootstrap_seed": 1766
+  },
+  "hypotheses": {
+    "H1_all_weather_4exp": "Adding frozen_ar3_anchor as Expert 0 allows Fixed-Share Hedge to pass the pre-registered 2% non-inferiority margin against min(MAE_frozen_ctrl, MAE_naive_persistence) across all three real host sensors, including stationary high-noise cpufreq_MHz.",
+    "H1_drift_preserved": "The 4-expert anchored Hedge retains strong out-of-sample gains on drifting thermal signals and controlled regime shifts (R4).",
+    "H0_falsification": "On i.i.d. white noise (R5), 4-expert Hedge MUST NOT pass PROVISIONAL_ACCEPT (parked in B2); under 25% feedback drop (R6), process gate MUST return GATE_REJECT_PROCESS (parked in B3); zero future data leakage must hold."
+  }
+}

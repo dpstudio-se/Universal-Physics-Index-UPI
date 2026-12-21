@@ -1,0 +1,95 @@
+{
+  "study_id": "INFINITY-TEKNET-STUDY-2026-001",
+  "title": "Empirical and Falsifiable Evaluation of the Infinity Teknet (3->6->9->inf) Feedback-Loop Architecture",
+  "epistemic_policy": {
+    "no_cherry_picking": true,
+    "pre_registered_before_data_collection": true,
+    "synthetic_data_never_empirical_proof": true,
+    "failed_and_inconclusive_logged_to_Bn": true
+  },
+  "operational_stages": {
+    "3_Observe": "Ingest chronological record y_t with timestamp and validity check",
+    "6_Measure": "Compute Psi (functional coverage), Omega (matched feedback ratio), S = Psi * Omega, and out-of-sample error",
+    "9_Test": "Test Delta = MAE_control - MAE_feedback against H0 using HAC Diebold-Mariano and Circular Block Bootstrap",
+    "inf_Iterate": "Continue only while evidence justifies iteration; stop if |S_{n+1} - S_n| < epsilon and rolling Delta <= 0"
+  },
+  "data_split": {
+    "total_samples_per_series": 240,
+    "train_samples": 60,
+    "validation_samples": 30,
+    "test_samples": 150,
+    "leakage_policy": "strict_chronological_no_future_access"
+  },
+  "acceptance_criteria": {
+    "min_data_quality": 0.95,
+    "min_psi": 0.80,
+    "min_omega": 0.90,
+    "min_s": 0.72,
+    "min_relative_mae_improvement": 0.05,
+    "alpha_one_sided": 0.05,
+    "ci_level_two_sided": 0.95,
+    "dm_hac_max_lag": 4,
+    "block_bootstrap_resamples": 4000,
+    "block_bootstrap_block_len": 10,
+    "block_bootstrap_seed": 1766,
+    "stopping_epsilon_s": 0.005,
+    "min_cycles_before_stop": 50,
+    "must_beat_frozen_control": true,
+    "secondary_benchmark_naive_persistence": true
+  },
+  "model_hyperparameters": {
+    "ar_lags": 3,
+    "feedback_learning_rate_eta": 0.08,
+    "weight_l2_bound_pi_c": 2.5,
+    "bias_bound_pi_c": 100.0,
+    "feedback_deadline_steps": 1,
+    "network_coupling_eta": 0.05
+  },
+  "experimental_regimes": [
+    {
+      "id": "R1_real_k10temp_tctl",
+      "type": "real_physical_sensor",
+      "source": "/sys/class/hwmon/hwmon5/temp1_input",
+      "unit": "degC",
+      "hypothesis": "H1: Feedback improves out-of-sample MAE vs frozen control on real CPU thermal series"
+    },
+    {
+      "id": "R2_real_cpufreq_mhz",
+      "type": "real_physical_sensor",
+      "source": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq",
+      "unit": "MHz",
+      "hypothesis": "H1: Independent real physical series test (high-volatility CPU frequency)"
+    },
+    {
+      "id": "R3_real_amdgpu_edge",
+      "type": "real_physical_sensor",
+      "source": "/sys/class/hwmon/hwmon4/temp1_input",
+      "unit": "degC",
+      "hypothesis": "H1: Second independent thermal circuit (GPU edge temperature)"
+    },
+    {
+      "id": "R4_controlled_regime_shift",
+      "type": "synthetic_controlled",
+      "unit": "arb",
+      "hypothesis": "H1: Controlled drifting signal with abrupt step shock tests adaptation"
+    },
+    {
+      "id": "R5_null_white_noise",
+      "type": "falsification_control",
+      "unit": "arb",
+      "hypothesis": "H0 TRUE: Pure i.i.d. Gaussian noise; feedback MUST NOT be accepted (tests false-positive resistance)"
+    },
+    {
+      "id": "R6_degraded_omega_gate",
+      "type": "process_gate_stress",
+      "unit": "arb",
+      "hypothesis": "Gate test: 25% dropped/late feedback forces Omega < 0.90 and S < 0.72; MUST be rejected and logged to B_n"
+    },
+    {
+      "id": "R7_coupled_3node_network",
+      "type": "real_multinode_network",
+      "unit": "degC",
+      "hypothesis": "H1_net: Coupled 3-node (k10temp + cpufreq + amdgpu) 3-6-9 network vs single-node feedback on k10temp"
+    }
+  ]
+}

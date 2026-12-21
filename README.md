@@ -355,4 +355,4 @@ dist/                       Generated packages; not committed
 
 ## License and citation
 
-MIT — see [LICENSE](LICENSE). Citation metadata is available in [CITATION.cff](CITATION.cff).
+MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC. See [LICENSE](LICENSE). This is not the MIT License. Copies already conveyed under the MIT License keep that earlier grant. Citation metadata is available in [CITATION.cff](CITATION.cff).

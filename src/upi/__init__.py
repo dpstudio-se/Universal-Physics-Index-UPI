@@ -28,6 +28,25 @@ from .dual_observer import (
     trace_integrity_ratio,
 )
 from .graph import UPIGraph
+from .infinity_teknet import (
+    CANONICAL_RECORDS as INFINITY_TEKNET_RECORDS,
+)
+from .infinity_teknet import (
+    NODE_ADDRESS as INFINITY_TEKNET_NODE_ADDRESS,
+)
+from .infinity_teknet import (
+    STOP_ADDRESS as INFINITY_TEKNET_STOP_ADDRESS,
+)
+from .infinity_teknet import (
+    BnParkingLog,
+    CoverageMetrics,
+    HedgeRegimeResult,
+    RegimeResult,
+    coverage_ratios,
+    run_feedback_regime,
+    run_hedge_ensemble_regime,
+    run_upi_teknet_self_test,
+)
 from .models import (
     Address,
     Bridge,
@@ -51,6 +70,18 @@ from .physics import (
     normalize_signal,
     relativistic_total_frequency,
     signal_match,
+)
+from .provenance_chain import (
+    CHAIN_ID,
+    FUNCTION_TEXT,
+    SIGNATURE,
+    ChainTicket,
+    EquationAttempt,
+    ParkedPayload,
+    SolutionSession,
+    evaluate_chain_equation,
+    open_chain,
+    start_solution_session,
 )
 from .resilience import (
     CONTROL_CLOCK_HZ,
@@ -208,6 +239,18 @@ __all__ = [
     "ResilienceController",
     # Graph
     "UPIGraph",
+    # Infinity Teknet self-testing loop
+    "INFINITY_TEKNET_NODE_ADDRESS",
+    "INFINITY_TEKNET_STOP_ADDRESS",
+    "INFINITY_TEKNET_RECORDS",
+    "CoverageMetrics",
+    "RegimeResult",
+    "HedgeRegimeResult",
+    "BnParkingLog",
+    "coverage_ratios",
+    "run_feedback_regime",
+    "run_hedge_ensemble_regime",
+    "run_upi_teknet_self_test",
     "generate_debug_report",
     "render_debug_markdown",
     "CoreId",
@@ -219,6 +262,16 @@ __all__ = [
     "TeaxTagVerifier",
     "UNSIGNED_SESSION_SECONDS",
     "TEAX_SESSION_SECONDS",
+    "CHAIN_ID",
+    "FUNCTION_TEXT",
+    "SIGNATURE",
+    "ChainTicket",
+    "ParkedPayload",
+    "SolutionSession",
+    "EquationAttempt",
+    "open_chain",
+    "start_solution_session",
+    "evaluate_chain_equation",
     "compare_report",
     "finding_key",
     # Taurus AI↔UPI continuation

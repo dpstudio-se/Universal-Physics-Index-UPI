@@ -1,0 +1,22 @@
+{
+  "source": "UPI<information_physics,1,feedback,infinity_teknet_loop>",
+  "target": "UPI<open_problems,1,feedback,infinity_teknet_physical_mass_stop>",
+  "relation": "STOPS_AT",
+  "status": "STOP",
+  "stop_reason": "Operational loop evidence in INFINITY-TEKNET-STUDY-2026-001 does not calibrate physical mass M = (h f / c^2) * S and does not establish universal single-predictor optimality across all signal classes.",
+  "assumptions": [
+    "Process coverage and out-of-sample MAE gains on host sensors stay within software/statistical scope unless physical coupling is independently measured."
+  ],
+  "mechanism": "Halts status inflation at the exact boundary between validated software/empirical feedback gates and uncalibrated physical-mass or universal-solver claims.",
+  "evidence": [
+    {
+      "type": "calculation",
+      "source": "data/open-problems/infinity_teknet_physical_mass_stop.json",
+      "date": "2026-12-21",
+      "confidence": 1.0,
+      "notes": "Explicit STOP boundary enforcing UPI evidence separation."
+    }
+  ],
+  "confusion_guard": "STOPS_AT blocks unwarranted claims while keeping the falsifiable feedback-loop node open for continued empirical testing.",
+  "version": "0.1.0"
+}

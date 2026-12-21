@@ -162,4 +162,4 @@ Include `confusion_guard` fields to prevent common misinterpretations:
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the MIT License.
+By contributing, you confirm that you can license your contribution under the MIT + NO CLAUDE License (MITNC-1.0) in [LICENSE](LICENSE), and that your contribution is offered under that license. This is not the MIT License. Do not relicense a third-party file that already names another license.

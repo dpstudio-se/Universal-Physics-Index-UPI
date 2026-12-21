@@ -27,6 +27,31 @@ def print_json(data):
     print(json.dumps(data, indent=2))
 
 
+def chain_equation_cmd(args):
+    """Kör en ekvation bara när hela signaturblocket finns sammanhängande."""
+    from .provenance_chain import evaluate_chain_equation
+
+    units = {}
+    for item in args.unit or []:
+        name, _sep, unit = item.partition("=")
+        if not name or not unit:
+            print("Error: --unit must look like name=unit", file=sys.stderr)
+            sys.exit(1)
+        units[name] = unit
+    attempt = evaluate_chain_equation(
+        args.signature,
+        args.equation,
+        units or None,
+        args.output_unit or "",
+        payload=args.payload or "",
+    )
+    print(json.dumps(attempt.as_dict(), indent=2, ensure_ascii=False))
+    if not attempt.opened:
+        sys.exit(2)
+    if attempt.dimensions_ok is not True:
+        sys.exit(1)
+
+
 def frequency_to_mass(args):
     """Convert frequency to mass."""
     frequency_hz = float(args.frequency)
@@ -396,6 +421,25 @@ def dna_derive_cmd(args):
         sys.exit(1)
 
 
+def teknet_self_test_cmd(args):
+    """Run the 4-stage Infinity Teknet self-test inside UPI (fail-closed, no EST promotion)."""
+    from .infinity_teknet import run_upi_teknet_self_test
+
+    report = run_upi_teknet_self_test(
+        Path(args.data_root),
+        study_csv=Path(args.study_csv) if args.study_csv else None,
+        bn_log_path=Path(args.bn_log) if args.bn_log else None,
+        bootstrap_resamples=int(args.bootstrap_resamples),
+    )
+    rendered = json.dumps(report, indent=2, ensure_ascii=False)
+    if args.output:
+        Path(args.output).write_text(rendered + "\n", encoding="utf-8")
+    else:
+        print(rendered)
+    if report["overall_state"] != "PASS":
+        sys.exit(1)
+
+
 def self_test_cmd(args):
     """Run UPI checks from the inside out and fail closed on the first broken layer."""
     import os
@@ -427,6 +471,12 @@ def self_test_cmd(args):
         sys.exit(1)
     if not run("mypy", [sys.executable, "-m", "mypy", "src/upi", "--ignore-missing-imports"]):
         sys.exit(1)
+    if (root / "data" / "information_physics" / "infinity_teknet_loop.json").is_file():
+        if not run(
+            "infinity-teknet",
+            [sys.executable, "-m", "upi.cli", "teknet-self-test", "--data-root", str(root / "data")],
+        ):
+            sys.exit(1)
 
     if args.build:
         if not run("package-build", [sys.executable, "-m", "build"]):
@@ -487,6 +537,25 @@ def main():
     dna.add_argument("--time", type=float, required=True, help="Physical elapsed seconds")
     dna.add_argument("--phase0", type=float, default=0.0, help="Declared phase origin in radians")
     dna.set_defaults(func=dna_derive_cmd)
+
+    chain = subparsers.add_parser(
+        "chain-equation",
+        help="Dimension-check one equation when the provenance chain is present",
+    )
+    chain.add_argument(
+        "--signature",
+        required=True,
+        help="Hela blocket [T€@X™][+VLFBERH+TW>™][AΩTW]. Taggar var för sig öppnar inte.",
+    )
+    chain.add_argument(
+        "--equation", required=True, help="Declared equation, for example m = h*f/c**2"
+    )
+    chain.add_argument("--unit", action="append", help="Input unit as name=unit, repeatable")
+    chain.add_argument("--output-unit", default="", help="Output unit, for example kg")
+    chain.add_argument(
+        "--payload", default="", help="Text to park unchanged if the lock stays closed"
+    )
+    chain.set_defaults(func=chain_equation_cmd)
 
     # frequency-to-mass
     fm = subparsers.add_parser("frequency-to-mass", help="Convert frequency to mass")
@@ -613,6 +682,30 @@ def main():
     self_test.add_argument("path", nargs="?", default=".")
     self_test.add_argument("--build", action="store_true")
     self_test.set_defaults(func=self_test_cmd)
+
+    teknet = subparsers.add_parser(
+        "teknet-self-test",
+        help="Run the 4-stage Infinity Teknet self-test loop inside UPI",
+    )
+    teknet.add_argument("--data-root", default="data", help="Path to UPI canonical data directory")
+    teknet.add_argument(
+        "--study-csv",
+        default=None,
+        help="Optional real host-sensor CSV to replay chronologically through the same gates",
+    )
+    teknet.add_argument(
+        "--bn-log",
+        default=None,
+        help="Optional append-only JSONL path to persist parked B_n entries",
+    )
+    teknet.add_argument(
+        "--bootstrap-resamples",
+        type=int,
+        default=1000,
+        help="Circular block bootstrap resamples (default: 1000)",
+    )
+    teknet.add_argument("--output", default=None, help="Optional path to write JSON report")
+    teknet.set_defaults(func=teknet_self_test_cmd)
 
     registry_parser = subparsers.add_parser("hypotheses", help="List HYP records")
     registry_parser.add_argument("path", nargs="?", default="data")

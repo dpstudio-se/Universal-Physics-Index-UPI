@@ -1,0 +1,523 @@
+{
+  "operation": "upi_infinity_teknet_self_test",
+  "node_address": "UPI<information_physics,1,feedback,infinity_teknet_loop>",
+  "stop_address": "UPI<open_problems,1,feedback,infinity_teknet_physical_mass_stop>",
+  "overall_state": "PASS",
+  "verification_type": "software_test",
+  "claims_experimental_verification": false,
+  "assigns_est": false,
+  "scientific_promotion": "NONE",
+  "stages": {
+    "stage_3_observe_canonical_graph": {
+      "outcome": "PASS",
+      "detail": "All 5 mapped Infinity Teknet nodes/bridges pass UPI schema, boundary and graph consistency.",
+      "verification_type": "software_test",
+      "metrics": {
+        "validated_records": 5,
+        "node_present": true,
+        "stop_node_present": true,
+        "record_sha256": {
+          "data/information_physics/infinity_teknet_loop.json": "f12dd95429e11f58b34d097fb6a29190d40ff5340c448abf9b763f581b8a9e0d",
+          "data/open-problems/infinity_teknet_physical_mass_stop.json": "1c0e55cea804333f494bb0bbb63395227c4bf834377a8447c1dd83d4a3636245",
+          "data/bridges/infinity_teknet_from_dual_observer.json": "d9f6633588d5446ace2b516de0b87f1015aa2b684ca9ab0f5b21a4e5d75a75b2",
+          "data/bridges/infinity_teknet_from_frequency_mass.json": "1a4608f2d72641fc47439a435ed63a924cb26a485a77bdfc72294a5e2f50ec7a",
+          "data/bridges/infinity_teknet_stops_at_physical_mass.json": "1b68ac101a8e746240b7c04722ae037fc9fbee2eff38a7181a0258910cebfaf9"
+        }
+      }
+    },
+    "stage_6_measure_gates_and_invariants": {
+      "outcome": "PASS",
+      "detail": "Drift accepted, H0 null rejected->B2, degraded Omega rejected->B3, 0 leakage, Pi_C bounded.",
+      "verification_type": "software_test",
+      "metrics": {
+        "S1_drift": {
+          "verdict": "PROVISIONAL_ACCEPT",
+          "rel_improvement": 0.6619,
+          "dm_hac_p": 1.0427850738459199e-07,
+          "S": 1.0
+        },
+        "S2_null_h0": {
+          "verdict": "INCONCLUSIVE",
+          "bucket": "B2",
+          "dm_hac_p": 0.8013058076732242
+        },
+        "S3_degraded_omega": {
+          "verdict": "GATE_REJECT_PROCESS",
+          "bucket": "B3",
+          "Omega": 0.72,
+          "S": 0.72
+        },
+        "S4_zero_future_leakage": true,
+        "S5_pi_c_glitch_stable": true,
+        "S5_pi_c_clip_count": 28,
+        "S5_final_lag_l2_norm": 2.5
+      }
+    },
+    "stage_6b_empirical_study1_replay": {
+      "outcome": "PASS",
+      "detail": "Bundled INFINITY-TEKNET-STUDY-2026-001 SHA-256 verified and all host sensor channels replayed.",
+      "verification_type": "software_test",
+      "metrics": {
+        "csv_sha256": "852b58b91c6cfb68ddeaefde71c568c238e62192496ac6943739c887ea800089",
+        "protocol_sha256": "998971155ea2a94e07632aedd8f4265767be00a473414aef5a623ae6df16c847",
+        "replayed_channels": [
+          "amdgpu_degC",
+          "cpufreq_MHz",
+          "k10temp_degC"
+        ],
+        "verdicts": {
+          "amdgpu_degC": "INCONCLUSIVE",
+          "cpufreq_MHz": "INCONCLUSIVE",
+          "k10temp_degC": "PROVISIONAL_ACCEPT"
+        }
+      }
+    },
+    "stage_6c_study2_hedge_ensemble_replay": {
+      "outcome": "PASS",
+      "detail": "Study 2 pre-registered protocol/CSV verified, Hedge safety gates passed, and all 60s channels replayed.",
+      "verification_type": "software_test",
+      "metrics": {
+        "protocol_sha256": "3238980254293c34db832cf5da85082e64d962301a6e2cfe1d09145ca34b0a7f",
+        "csv_sha256": "f595d4a098628ea87dc8d657c7fb0984386eb47b7a426385e93bc1d775aa49ce",
+        "verdicts": {
+          "amdgpu_degC": "PROVISIONAL_ACCEPT",
+          "cpufreq_MHz": "IMPROVEMENT_REJECTED",
+          "k10temp_degC": "PROVISIONAL_ACCEPT"
+        },
+        "non_inferiority": {
+          "amdgpu_degC": true,
+          "cpufreq_MHz": false,
+          "k10temp_degC": true
+        }
+      }
+    },
+    "stage_6d_study3_anchored_hedge_replay": {
+      "outcome": "PASS",
+      "detail": "Study 3 pre-registered protocol/CSV verified, 4-expert anchored Hedge safety gates passed, and all 60s channels replayed.",
+      "verification_type": "software_test",
+      "metrics": {
+        "protocol_sha256": "958e77c7bda10b728e4be20ab448c4ab1ac3ed21e19ada340f1dd3095d60b1fd",
+        "csv_sha256": "57d9191e9b889bfaea681c0818d88c9c2bcf088a8941e4b65f316ebb7275c183",
+        "verdicts": {
+          "amdgpu_degC": "PROVISIONAL_ACCEPT",
+          "cpufreq_MHz": "PROVISIONAL_ACCEPT",
+          "k10temp_degC": "INCONCLUSIVE"
+        },
+        "non_inferiority": {
+          "amdgpu_degC": true,
+          "cpufreq_MHz": true,
+          "k10temp_degC": false
+        }
+      }
+    },
+    "stage_9_test_upi_mirror_provenance_taurus": {
+      "outcome": "PASS",
+      "detail": "UPI feedback mirror, provenance-chain lock, and Taurus guardrails passed without EST promotion.",
+      "verification_type": "software_test",
+      "metrics": {
+        "feedback_mirror": {
+          "comparison": "AGREE",
+          "decision": "VERIFY",
+          "promotion_gate": "AWAITING_HUMAN_REVIEW",
+          "proposed_status": "HYP",
+          "proposal_sha256": "5871edc689aed67840d3c05ec831b06af6bf3e13ab3c152b395fc6826cbc4652"
+        },
+        "provenance_chain": {
+          "whole_block_opened": true,
+          "whole_block_dimensions_ok": true,
+          "partial_block_closed": true
+        },
+        "taurus": {
+          "continue_decision": "CONTINUE",
+          "fail_closed_decision": "STOP",
+          "round_trip_delta_hz": 0.0,
+          "shadow_count": 6
+        }
+      }
+    },
+    "stage_12_iterate_bn_ledger_and_stop": {
+      "outcome": "PASS",
+      "detail": "Append-only SHA-256 B_n chain verified, tamper detected, and stop rule holds.",
+      "verification_type": "software_test",
+      "metrics": {
+        "bn_chain_valid": true,
+        "bn_entries": 6,
+        "tamper_detected": true,
+        "stop_rule_ok": true,
+        "bn_log_written": null
+      }
+    }
+  },
+  "bn_parking_log": [
+    {
+      "timestamp_utc": "2026-12-21T03:39:56.435006+00:00",
+      "regime_id": "S2_null_white_noise_h0",
+      "bucket": "B2",
+      "verdict": "INCONCLUSIVE",
+      "failed_criteria": [
+        "rel_Delta=-0.0139 < 0.05",
+        "DM_HAC_p=0.80131 >= 0.05",
+        "Boot_CI_low=-0.0740 <= thresh(0.0825)"
+      ],
+      "summary": {
+        "Psi": 1.0,
+        "Omega": 1.0,
+        "S": 1.0,
+        "MAE_control": 1.650723413319936,
+        "MAE_feedback": 1.6735896456094226,
+        "Delta": -0.022866232289486588,
+        "DM_HAC_p": 0.8013058076732242
+      },
+      "prev_hash": "GENESIS_0GENESIS_0GENESIS_0GENESIS_0GENESIS_0GENESIS_0GENESIS_0GENESIS_0",
+      "entry_hash": "db3fc8b151805b8c279c795068dbd2f8b26d8b53d87bdf0de0e141590f5eb1dc"
+    },
+    {
+      "timestamp_utc": "2026-12-21T03:39:56.435115+00:00",
+      "regime_id": "S3_degraded_omega_gate",
+      "bucket": "B3",
+      "verdict": "GATE_REJECT_PROCESS",
+      "failed_criteria": [
+        "Omega=0.7200 < 0.9"
+      ],
+      "summary": {
+        "Psi": 1.0,
+        "Omega": 0.72,
+        "S": 0.72,
+        "MAE_control": 2.979068237868174,
+        "MAE_feedback": 1.3018613952434546,
+        "Delta": 1.6772068426247193,
+        "DM_HAC_p": 4.091805900552359e-06
+      },
+      "prev_hash": "db3fc8b151805b8c279c795068dbd2f8b26d8b53d87bdf0de0e141590f5eb1dc",
+      "entry_hash": "24f90ecc91375aedc98f8fc32939f443c1114661bb0042ed1e6adc734fea079b"
+    },
+    {
+      "timestamp_utc": "2026-12-21T03:39:56.496851+00:00",
+      "regime_id": "EMP_amdgpu_degC",
+      "bucket": "B2",
+      "verdict": "INCONCLUSIVE",
+      "failed_criteria": [
+        "rel_Delta=0.0245 < 0.05",
+        "DM_HAC_p=0.17019 >= 0.05",
+        "Boot_CI_low=-0.0260 <= thresh(0.0530)"
+      ],
+      "summary": {
+        "S": 1.0,
+        "MAE_control": 1.060992788924409,
+        "MAE_feedback": 1.034967586722843,
+        "DM_HAC_p": 0.17019010301948156
+      },
+      "prev_hash": "24f90ecc91375aedc98f8fc32939f443c1114661bb0042ed1e6adc734fea079b",
+      "entry_hash": "ea94d53fb19de6420e8f71ab882b43932203eee21c5eb43c117d7e9d159bb5b0"
+    },
+    {
+      "timestamp_utc": "2026-12-21T03:39:56.552329+00:00",
+      "regime_id": "EMP_cpufreq_MHz",
+      "bucket": "B2",
+      "verdict": "INCONCLUSIVE",
+      "failed_criteria": [
+        "Boot_CI_low=4.4759 <= thresh(17.1644)"
+      ],
+      "summary": {
+        "S": 1.0,
+        "MAE_control": 343.28896567081284,
+        "MAE_feedback": 321.02626819554604,
+        "DM_HAC_p": 0.013882919361771773
+      },
+      "prev_hash": "ea94d53fb19de6420e8f71ab882b43932203eee21c5eb43c117d7e9d159bb5b0",
+      "entry_hash": "6add463f5410e656ca99fcc9012673f2f4a6572f5582221704d6198db8bdf350"
+    },
+    {
+      "timestamp_utc": "2026-12-21T03:39:56.992862+00:00",
+      "regime_id": "S2_cpufreq_MHz",
+      "bucket": "B2",
+      "verdict": "IMPROVEMENT_REJECTED",
+      "failed_criteria": [
+        "rel_Delta=-0.0812 < 0.05",
+        "DM_HAC_p=0.99965 >= 0.05",
+        "Boot_CI_low=-45.9769 <= thresh(18.0047)"
+      ],
+      "summary": {
+        "S": 1.0,
+        "MAE_control": 360.09308742908587,
+        "MAE_ensemble": 389.3306842611775,
+        "DM_HAC_p": 0.9996489514295854
+      },
+      "prev_hash": "6add463f5410e656ca99fcc9012673f2f4a6572f5582221704d6198db8bdf350",
+      "entry_hash": "a36cf8fed13767ff8fae9d0aa08be3b4eb136a857fc2b20ba91bb54d6d2ba01f"
+    },
+    {
+      "timestamp_utc": "2026-12-21T03:39:57.787322+00:00",
+      "regime_id": "S3_k10temp_degC",
+      "bucket": "B2",
+      "verdict": "INCONCLUSIVE",
+      "failed_criteria": [
+        "rel_Delta=0.0398 < 0.05",
+        "DM_HAC_p=0.21519 >= 0.05",
+        "Boot_CI_low=-0.0069 <= thresh(0.0038)"
+      ],
+      "summary": {
+        "S": 1.0,
+        "MAE_control": 0.07613602945038421,
+        "MAE_ensemble": 0.07310908758198306,
+        "DM_HAC_p": 0.21518941124200697
+      },
+      "prev_hash": "a36cf8fed13767ff8fae9d0aa08be3b4eb136a857fc2b20ba91bb54d6d2ba01f",
+      "entry_hash": "1a0317ca6b35f66058cf98f67ee1ab03430203b24bb19c606153a90b3c22b221"
+    }
+  ],
+  "code_sha256": "55a5cfdc290eb875348c89ecff5096f3c6a623fcaa422b3af37091fd58fc6996",
+  "empirical_replay": {
+    "study_id": "INFINITY-TEKNET-STUDY-2026-001",
+    "source_csv": "/home/teax/Work/Universal-Physics-Index-UPI/examples/research/infinity_teknet_study_2026_001/real_host_sensors.csv",
+    "source_sha256": "852b58b91c6cfb68ddeaefde71c568c238e62192496ac6943739c887ea800089",
+    "protocol_sha256": "998971155ea2a94e07632aedd8f4265767be00a473414aef5a623ae6df16c847",
+    "sha256_integrity_ok": true,
+    "regimes": {
+      "amdgpu_degC": {
+        "n_test": 150,
+        "S": 1.0,
+        "mae_control": 1.060993,
+        "mae_naive": 1.52,
+        "mae_feedback": 1.034968,
+        "rel_improvement_vs_control": 0.0245,
+        "delta_vs_naive": 0.485032,
+        "dm_hac_p": 0.17019010301948156,
+        "boot_ci_low": -0.026046,
+        "boot_ci_high": 0.082322,
+        "verdict": "INCONCLUSIVE",
+        "parking_bucket": "B2",
+        "failed_criteria": [
+          "rel_Delta=0.0245 < 0.05",
+          "DM_HAC_p=0.17019 >= 0.05",
+          "Boot_CI_low=-0.0260 <= thresh(0.0530)"
+        ]
+      },
+      "cpufreq_MHz": {
+        "n_test": 150,
+        "S": 1.0,
+        "mae_control": 343.288966,
+        "mae_naive": 477.845673,
+        "mae_feedback": 321.026268,
+        "rel_improvement_vs_control": 0.0649,
+        "delta_vs_naive": 156.819405,
+        "dm_hac_p": 0.013882919361771773,
+        "boot_ci_low": 4.475946,
+        "boot_ci_high": 43.379267,
+        "verdict": "INCONCLUSIVE",
+        "parking_bucket": "B2",
+        "failed_criteria": [
+          "Boot_CI_low=4.4759 <= thresh(17.1644)"
+        ]
+      },
+      "k10temp_degC": {
+        "n_test": 150,
+        "S": 1.0,
+        "mae_control": 0.161227,
+        "mae_naive": 0.103333,
+        "mae_feedback": 0.130317,
+        "rel_improvement_vs_control": 0.1917,
+        "delta_vs_naive": -0.026984,
+        "dm_hac_p": 7.186150445592787e-06,
+        "boot_ci_low": 0.0161,
+        "boot_ci_high": 0.046181,
+        "verdict": "PROVISIONAL_ACCEPT",
+        "parking_bucket": null,
+        "failed_criteria": []
+      }
+    }
+  },
+  "study2_hedge_replay": {
+    "study_id": "INFINITY-TEKNET-STUDY-2026-002",
+    "protocol_sha256": "3238980254293c34db832cf5da85082e64d962301a6e2cfe1d09145ca34b0a7f",
+    "source_sha256": "f595d4a098628ea87dc8d657c7fb0984386eb47b7a426385e93bc1d775aa49ce",
+    "sha256_integrity_ok": true,
+    "regimes": {
+      "amdgpu_degC": {
+        "n_test": 510,
+        "S": 1.0,
+        "mae_control": 1.983995,
+        "mae_naive": 1.95098,
+        "mae_single_nlms": 1.6886,
+        "mae_ensemble": 1.621833,
+        "rel_improvement_vs_control": 0.1825,
+        "delta_vs_naive": 0.329148,
+        "delta_vs_single_nlms": 0.066767,
+        "dm_hac_p_vs_control": 2.393315028825782e-06,
+        "dm_hac_p_vs_single_nlms": 0.022065044494246955,
+        "boot_ci_low_vs_control": 0.221744,
+        "boot_ci_high_vs_control": 0.535701,
+        "non_inferiority_ratio": 0.8313,
+        "passes_non_inferiority": true,
+        "final_expert_weights": {
+          "naive_persistence": 0.4961,
+          "nlms_ar3_pi_c": 0.0839,
+          "ewma_0_35": 0.42
+        },
+        "verdict": "PROVISIONAL_ACCEPT",
+        "parking_bucket": null,
+        "failed_criteria": []
+      },
+      "cpufreq_MHz": {
+        "n_test": 510,
+        "S": 1.0,
+        "mae_control": 360.093087,
+        "mae_naive": 479.409404,
+        "mae_single_nlms": 385.160195,
+        "mae_ensemble": 389.330684,
+        "rel_improvement_vs_control": -0.0812,
+        "delta_vs_naive": 90.07872,
+        "delta_vs_single_nlms": -4.170489,
+        "dm_hac_p_vs_control": 0.9996489514295854,
+        "dm_hac_p_vs_single_nlms": 0.7203373119835893,
+        "boot_ci_low_vs_control": -45.976939,
+        "boot_ci_high_vs_control": -12.162108,
+        "non_inferiority_ratio": 1.0812,
+        "passes_non_inferiority": false,
+        "final_expert_weights": {
+          "naive_persistence": 0.1928,
+          "nlms_ar3_pi_c": 0.3879,
+          "ewma_0_35": 0.4193
+        },
+        "verdict": "IMPROVEMENT_REJECTED",
+        "parking_bucket": "B2",
+        "failed_criteria": [
+          "rel_Delta=-0.0812 < 0.05",
+          "DM_HAC_p=0.99965 >= 0.05",
+          "Boot_CI_low=-45.9769 <= thresh(18.0047)"
+        ]
+      },
+      "k10temp_degC": {
+        "n_test": 510,
+        "S": 1.0,
+        "mae_control": 0.360601,
+        "mae_naive": 0.141912,
+        "mae_single_nlms": 0.129892,
+        "mae_ensemble": 0.126816,
+        "rel_improvement_vs_control": 0.6483,
+        "delta_vs_naive": 0.015095,
+        "delta_vs_single_nlms": 0.003075,
+        "dm_hac_p_vs_control": 4.440892098500626e-16,
+        "dm_hac_p_vs_single_nlms": 0.3074076246601607,
+        "boot_ci_low_vs_control": 0.157822,
+        "boot_ci_high_vs_control": 0.308736,
+        "non_inferiority_ratio": 0.8936,
+        "passes_non_inferiority": true,
+        "final_expert_weights": {
+          "naive_persistence": 0.343,
+          "nlms_ar3_pi_c": 0.5639,
+          "ewma_0_35": 0.0931
+        },
+        "verdict": "PROVISIONAL_ACCEPT",
+        "parking_bucket": null,
+        "failed_criteria": []
+      }
+    },
+    "hedge_safety_gates": {
+      "R4_drift_verdict": "PROVISIONAL_ACCEPT",
+      "R5_null_verdict": "INCONCLUSIVE",
+      "R5_null_bucket": "B2",
+      "R6_degraded_verdict": "GATE_REJECT_PROCESS",
+      "R6_degraded_bucket": "B3",
+      "zero_future_leakage": true
+    }
+  },
+  "study3_anchored_hedge_replay": {
+    "study_id": "INFINITY-TEKNET-STUDY-2026-003",
+    "protocol_sha256": "958e77c7bda10b728e4be20ab448c4ab1ac3ed21e19ada340f1dd3095d60b1fd",
+    "source_sha256": "57d9191e9b889bfaea681c0818d88c9c2bcf088a8941e4b65f316ebb7275c183",
+    "sha256_integrity_ok": true,
+    "regimes": {
+      "amdgpu_degC": {
+        "n_test": 510,
+        "S": 1.0,
+        "mae_control": 1.957123,
+        "mae_naive": 1.664706,
+        "mae_single_nlms": 1.607823,
+        "mae_ensemble": 1.552201,
+        "rel_improvement_vs_control": 0.2069,
+        "delta_vs_naive": 0.112505,
+        "delta_vs_single_nlms": 0.055622,
+        "dm_hac_p_vs_control": 2.220446049250313e-16,
+        "dm_hac_p_vs_single_nlms": 0.00018907154872416232,
+        "boot_ci_low_vs_control": 0.298918,
+        "boot_ci_high_vs_control": 0.511283,
+        "non_inferiority_ratio": 0.9324,
+        "passes_non_inferiority": true,
+        "final_expert_weights": {
+          "frozen_ar3_anchor": 0.0636,
+          "naive_persistence": 0.1327,
+          "nlms_ar3_pi_c": 0.2442,
+          "ewma_0_35": 0.5595
+        },
+        "verdict": "PROVISIONAL_ACCEPT",
+        "parking_bucket": null,
+        "failed_criteria": []
+      },
+      "cpufreq_MHz": {
+        "n_test": 510,
+        "S": 1.0,
+        "mae_control": 418.731746,
+        "mae_naive": 352.135553,
+        "mae_single_nlms": 307.925442,
+        "mae_ensemble": 308.218244,
+        "rel_improvement_vs_control": 0.2639,
+        "delta_vs_naive": 43.917309,
+        "delta_vs_single_nlms": -0.292802,
+        "dm_hac_p_vs_control": 4.1605273981559776e-07,
+        "dm_hac_p_vs_single_nlms": 0.5265882894651805,
+        "boot_ci_low_vs_control": 64.020397,
+        "boot_ci_high_vs_control": 161.820935,
+        "non_inferiority_ratio": 0.8753,
+        "passes_non_inferiority": true,
+        "final_expert_weights": {
+          "frozen_ar3_anchor": 0.0954,
+          "naive_persistence": 0.0581,
+          "nlms_ar3_pi_c": 0.4376,
+          "ewma_0_35": 0.4088
+        },
+        "verdict": "PROVISIONAL_ACCEPT",
+        "parking_bucket": null,
+        "failed_criteria": []
+      },
+      "k10temp_degC": {
+        "n_test": 510,
+        "S": 1.0,
+        "mae_control": 0.076136,
+        "mae_naive": 0.066422,
+        "mae_single_nlms": 0.071269,
+        "mae_ensemble": 0.073109,
+        "rel_improvement_vs_control": 0.0398,
+        "delta_vs_naive": -0.006688,
+        "delta_vs_single_nlms": -0.00184,
+        "dm_hac_p_vs_control": 0.21518941124200697,
+        "dm_hac_p_vs_single_nlms": 0.685794388027962,
+        "boot_ci_low_vs_control": -0.006888,
+        "boot_ci_high_vs_control": 0.011537,
+        "non_inferiority_ratio": 1.1007,
+        "passes_non_inferiority": false,
+        "final_expert_weights": {
+          "frozen_ar3_anchor": 0.2393,
+          "naive_persistence": 0.2681,
+          "nlms_ar3_pi_c": 0.254,
+          "ewma_0_35": 0.2386
+        },
+        "verdict": "INCONCLUSIVE",
+        "parking_bucket": "B2",
+        "failed_criteria": [
+          "rel_Delta=0.0398 < 0.05",
+          "DM_HAC_p=0.21519 >= 0.05",
+          "Boot_CI_low=-0.0069 <= thresh(0.0038)"
+        ]
+      }
+    },
+    "anchored_hedge_safety_gates": {
+      "R4_drift_verdict": "PROVISIONAL_ACCEPT",
+      "R5_null_verdict": "INCONCLUSIVE",
+      "R5_null_bucket": "B2",
+      "R6_degraded_verdict": "GATE_REJECT_PROCESS",
+      "R6_degraded_bucket": "B3",
+      "zero_future_leakage": true
+    }
+  }
+}
