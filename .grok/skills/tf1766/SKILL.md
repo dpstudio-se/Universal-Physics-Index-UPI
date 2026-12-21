@@ -49,6 +49,13 @@ Do not build untestable higher-dimensional unifications in the style of M-theory
 Bind only where a numerical or structural match exists that can be checked.  
 Self-mirroring verifies the chain stays straight along the trunk.
 
+## Previously dismissed connections now woven in as traces
+- 0D / 1D / 27D state levels: kept as optional structural traces when the full 7-loop cycle is requested. They do not alter the measurable trunk.
+- Open ∞-bridge residual κ: kept as a trace for residual circulation. Exact 0D mirroring requires κ = 0 or η_reset = 1.
+- Conformal metric scaling g_μν = (1 + χ) η_μν: kept as a mathematical consequence of χ when the user asks for the geometric reading. It remains HYP outside the model.
+
+These traces are optional. They are not mixed into the numerical report unless explicitly requested.
+
 ## Workflow
 
 1. Identify the node or system.
