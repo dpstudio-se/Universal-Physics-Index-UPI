@@ -1,8 +1,6 @@
 # Tool: GitHub Integration
 
-Push physics notes, skills and mappings directly to Universal-Physics-Index-UPI.
+Push to both UPI and VR-ASI-CO with differentiated content.
 
-### Available Actions
-- push_files
-- get_file_contents
-- search_code
+- UPI: theoretical index
+- VR-ASI-CO: operational agent loop
