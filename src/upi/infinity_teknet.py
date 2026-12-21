@@ -74,6 +74,18 @@ STUDY_1_CSV_REL = "examples/research/infinity_teknet_study_2026_001/real_host_se
 STUDY_1_PROTOCOL_SHA256 = "998971155ea2a94e07632aedd8f4265767be00a473414aef5a623ae6df16c847"
 STUDY_1_CSV_SHA256 = "852b58b91c6cfb68ddeaefde71c568c238e62192496ac6943739c887ea800089"
 
+STUDY_2_PROTOCOL_REL = "examples/research/infinity_teknet_study_2026_002/protocol.json"
+STUDY_2_CSV_REL = "examples/research/infinity_teknet_study_2026_002/real_host_sensors.csv"
+STUDY_2_MANIFEST_REL = "examples/research/infinity_teknet_study_2026_002/collection_manifest.json"
+STUDY_2_PROTOCOL_SHA256 = "3238980254293c34db832cf5da85082e64d962301a6e2cfe1d09145ca34b0a7f"
+STUDY_2_CSV_SHA256 = "f595d4a098628ea87dc8d657c7fb0984386eb47b7a426385e93bc1d775aa49ce"
+
+STUDY_3_PROTOCOL_REL = "examples/research/infinity_teknet_study_2026_003/protocol.json"
+STUDY_3_CSV_REL = "examples/research/infinity_teknet_study_2026_003/real_host_sensors.csv"
+STUDY_3_MANIFEST_REL = "examples/research/infinity_teknet_study_2026_003/collection_manifest.json"
+STUDY_3_PROTOCOL_SHA256 = "958e77c7bda10b728e4be20ab448c4ab1ac3ed21e19ada340f1dd3095d60b1fd"
+STUDY_3_CSV_SHA256 = "57d9191e9b889bfaea681c0818d88c9c2bcf088a8941e4b65f316ebb7275c183"
+
 
 @dataclass(frozen=True)
 class CoverageMetrics:
@@ -510,6 +522,267 @@ def run_feedback_regime(
     )
 
 
+@dataclass(frozen=True)
+class HedgeRegimeResult:
+    regime_id: str
+    regime_type: str
+    n_test: int
+    data_quality: float
+    psi: float
+    omega: float
+    s_score: float
+    mae_control: float
+    mae_naive: float
+    mae_single_nlms: float
+    mae_ensemble: float
+    delta_vs_control: float
+    rel_improvement_vs_control: float
+    delta_vs_naive: float
+    delta_vs_single_nlms: float
+    dm_hac_p_vs_control: float
+    dm_hac_p_vs_single_nlms: float
+    boot_ci_low_vs_control: float
+    boot_ci_high_vs_control: float
+    best_baseline_mae: float
+    non_inferiority_ratio: float
+    passes_non_inferiority: bool
+    pi_c_clip_count: int
+    final_expert_weights: dict[str, float]
+    verdict: str
+    parking_bucket: str | None
+    failed_criteria: tuple[str, ...]
+    ensemble_predictions: tuple[float, ...]
+
+
+def run_hedge_ensemble_regime(
+    regime_id: str,
+    series: Sequence[float],
+    *,
+    regime_type: str = "hedge_ensemble_evaluation",
+    include_frozen_anchor: bool = False,
+    train_n: int = 60,
+    val_n: int = 30,
+    lags: int = 3,
+    eta: float = 0.08,
+    ewma_alpha: float = 0.35,
+    hedge_gamma: float = 0.35,
+    fixed_share_mix: float = 0.02,
+    drop_rate: float = 0.0,
+    seed: int = 1766,
+    dm_hac_max_lag: int = 6,
+    bootstrap_resamples: int = 1000,
+    bootstrap_block_len: int = 15,
+    non_inferiority_margin: float = 0.02,
+    gates: Mapping[str, float] | None = None,
+) -> HedgeRegimeResult:
+    """Zero-leakage Fixed-Share Hedge meta-controller over reactive (+ optional frozen AR(3)) experts."""
+    g = dict(DEFAULT_GATES if gates is None else gates)
+    start_test = train_n + val_n
+    if len(series) <= start_test + lags:
+        raise ValueError(f"Series too short for Hedge regime {regime_id}")
+
+    init_w, y_mean, y_scale = fit_ridge_ar(series[:train_n], lags=lags)
+    w_ctrl = init_w[:]
+    w_nlms = init_w[:]
+    rng = random.Random(seed + sum(ord(ch) for ch in regime_id))
+
+    # Warm up EWMA strictly causally on pre-test history [0 : start_test]
+    ewma_state = float(series[0])
+    for idx in range(1, start_test):
+        val = float(series[idx])
+        if math.isfinite(val):
+            ewma_state = ewma_alpha * val + (1.0 - ewma_alpha) * ewma_state
+
+    expert_names: tuple[str, ...] = (
+        ("frozen_ar3_anchor", "naive_persistence", "nlms_ar3_pi_c", "ewma_0_35")
+        if include_frozen_anchor
+        else ("naive_persistence", "nlms_ar3_pi_c", "ewma_0_35")
+    )
+    k_experts = len(expert_names)
+    weights = [1.0 / k_experts] * k_experts
+
+    n_valid = 0
+    n_functional = 0
+    n_eligible = 0
+    n_matched = 0
+    pi_c_clips = 0
+
+    err_ctrl_list: list[float] = []
+    err_naive_list: list[float] = []
+    err_nlms_list: list[float] = []
+    err_ens_list: list[float] = []
+    diffs_vs_ctrl: list[float] = []
+    diffs_vs_nlms: list[float] = []
+    ens_preds: list[float] = []
+
+    for t in range(start_test, len(series)):
+        y_true = float(series[t])
+        if not math.isfinite(y_true):
+            continue
+        n_valid += 1
+        hist = [series[t - k] for k in range(1, lags + 1)]
+        if not all(math.isfinite(v) for v in hist):
+            continue
+        n_functional += 1
+        n_eligible += 1
+
+        z_hist = [(float(v) - y_mean) / y_scale for v in hist]
+        x_vec = [1.0] + z_hist
+
+        pred_ctrl = y_mean + y_scale * sum(w_ctrl[i] * x_vec[i] for i in range(len(x_vec)))
+        pred_naive = float(series[t - 1])
+        pred_nlms = y_mean + y_scale * sum(w_nlms[i] * x_vec[i] for i in range(len(x_vec)))
+        pred_ewma = ewma_state
+
+        expert_preds: tuple[float, ...] = (
+            (pred_ctrl, pred_naive, pred_nlms, pred_ewma)
+            if include_frozen_anchor
+            else (pred_naive, pred_nlms, pred_ewma)
+        )
+        pred_ens = sum(weights[k] * expert_preds[k] for k in range(k_experts))
+        ens_preds.append(pred_ens)
+
+        ae_ctrl = abs(y_true - pred_ctrl)
+        ae_naive = abs(y_true - pred_naive)
+        ae_nlms = abs(y_true - pred_nlms)
+        ae_ens = abs(y_true - pred_ens)
+
+        err_ctrl_list.append(ae_ctrl)
+        err_naive_list.append(ae_naive)
+        err_nlms_list.append(ae_nlms)
+        err_ens_list.append(ae_ens)
+        diffs_vs_ctrl.append(ae_ctrl - ae_ens)
+        diffs_vs_nlms.append(ae_nlms - ae_ens)
+
+        # Strictly causal updates ONLY after pred_ens is locked in AND feedback arrives
+        feedback_arrived = rng.random() >= drop_rate
+        if feedback_arrived:
+            n_matched += 1
+            # 1. Fixed-Share Hedge update using bounded standardized losses
+            losses = [min(10.0, abs(y_true - expert_preds[k]) / y_scale) for k in range(k_experts)]
+            min_loss = min(losses)
+            unnorm = [
+                weights[k] * math.exp(-hedge_gamma * (losses[k] - min_loss))
+                for k in range(k_experts)
+            ]
+            total_w = sum(unnorm)
+            if total_w > 0.0 and math.isfinite(total_w):
+                normed = [u / total_w for u in unnorm]
+                weights = [
+                    (1.0 - fixed_share_mix) * normed[k] + (fixed_share_mix / k_experts)
+                    for k in range(k_experts)
+                ]
+
+            # 2. NLMS + Pi_C expert update
+            z_true = (y_true - y_mean) / y_scale
+            z_pred = sum(w_nlms[i] * x_vec[i] for i in range(len(x_vec)))
+            err_z = z_true - z_pred
+            norm_sq = sum(v * v for v in x_vec) + 1e-6
+            step = eta * err_z / norm_sq
+            w_cand = [w_nlms[i] + step * x_vec[i] for i in range(len(w_nlms))]
+            w_nlms, clipped = project_pi_c(w_cand)
+            if clipped:
+                pi_c_clips += 1
+
+            # 3. EWMA expert update (clipped against extreme outlier spikes via training scale)
+            capped_y = max(y_mean - 25.0 * y_scale, min(y_mean + 25.0 * y_scale, y_true))
+            ewma_state = ewma_alpha * capped_y + (1.0 - ewma_alpha) * ewma_state
+
+    n_test_total = len(series) - start_test
+    data_quality = n_valid / max(1, n_test_total)
+    cov = coverage_ratios(
+        n_valid=max(1, n_valid),
+        n_functional=n_functional,
+        n_eligible=max(1, n_eligible),
+        n_matched=n_matched,
+    )
+    mae_ctrl = sum(err_ctrl_list) / len(err_ctrl_list)
+    mae_naive = sum(err_naive_list) / len(err_naive_list)
+    mae_nlms = sum(err_nlms_list) / len(err_nlms_list)
+    mae_ens = sum(err_ens_list) / len(err_ens_list)
+
+    delta_ctrl = mae_ctrl - mae_ens
+    rel_impr = (delta_ctrl / mae_ctrl) if mae_ctrl > 0 else 0.0
+    delta_naive = mae_naive - mae_ens
+    delta_nlms = mae_nlms - mae_ens
+
+    dm_ctrl = diebold_mariano_hac(diffs_vs_ctrl, max_lag=dm_hac_max_lag)
+    dm_nlms = diebold_mariano_hac(diffs_vs_nlms, max_lag=dm_hac_max_lag)
+    boot_ctrl = circular_block_bootstrap_ci(
+        diffs_vs_ctrl,
+        n_resamples=bootstrap_resamples,
+        block_len=bootstrap_block_len,
+        seed=int(g["bootstrap_seed"]),
+    )
+    thresh_abs = g["min_relative_mae_improvement"] * mae_ctrl
+    best_baseline = min(mae_ctrl, mae_naive)
+    ni_ratio = (mae_ens / best_baseline) if best_baseline > 0 else 1.0
+    passes_ni = ni_ratio <= (1.0 + non_inferiority_margin)
+
+    process_failed: list[str] = []
+    if data_quality < g["min_valid_fraction"]:
+        process_failed.append(f"data_quality={data_quality:.4f} < {g['min_valid_fraction']}")
+    if cov.psi < g["min_psi"]:
+        process_failed.append(f"Psi={cov.psi:.4f} < {g['min_psi']}")
+    if cov.omega < g["min_omega"]:
+        process_failed.append(f"Omega={cov.omega:.4f} < {g['min_omega']}")
+    if cov.s < g["min_s"]:
+        process_failed.append(f"S={cov.s:.4f} < {g['min_s']}")
+
+    stat_failed: list[str] = []
+    if rel_impr < g["min_relative_mae_improvement"]:
+        stat_failed.append(f"rel_Delta={rel_impr:.4f} < {g['min_relative_mae_improvement']}")
+    if dm_ctrl["p_one_sided"] >= g["alpha_one_sided"]:
+        stat_failed.append(f"DM_HAC_p={dm_ctrl['p_one_sided']:.5f} >= {g['alpha_one_sided']}")
+    if boot_ctrl["ci_low"] <= thresh_abs:
+        stat_failed.append(f"Boot_CI_low={boot_ctrl['ci_low']:.4f} <= thresh({thresh_abs:.4f})")
+
+    failed = tuple(process_failed + stat_failed)
+    if process_failed:
+        verdict = "GATE_REJECT_PROCESS"
+        bucket: str | None = "B3"
+    elif boot_ctrl["ci_high"] <= 0.0:
+        verdict = "IMPROVEMENT_REJECTED"
+        bucket = "B2"
+    elif stat_failed:
+        verdict = "INCONCLUSIVE"
+        bucket = "B2"
+    else:
+        verdict = "PROVISIONAL_ACCEPT"
+        bucket = None
+
+    return HedgeRegimeResult(
+        regime_id=regime_id,
+        regime_type=regime_type,
+        n_test=len(err_ens_list),
+        data_quality=data_quality,
+        psi=cov.psi,
+        omega=cov.omega,
+        s_score=cov.s,
+        mae_control=mae_ctrl,
+        mae_naive=mae_naive,
+        mae_single_nlms=mae_nlms,
+        mae_ensemble=mae_ens,
+        delta_vs_control=delta_ctrl,
+        rel_improvement_vs_control=rel_impr,
+        delta_vs_naive=delta_naive,
+        delta_vs_single_nlms=delta_nlms,
+        dm_hac_p_vs_control=dm_ctrl["p_one_sided"],
+        dm_hac_p_vs_single_nlms=dm_nlms["p_one_sided"],
+        boot_ci_low_vs_control=boot_ctrl["ci_low"],
+        boot_ci_high_vs_control=boot_ctrl["ci_high"],
+        best_baseline_mae=best_baseline,
+        non_inferiority_ratio=ni_ratio,
+        passes_non_inferiority=passes_ni,
+        pi_c_clip_count=pi_c_clips,
+        final_expert_weights={expert_names[k]: round(weights[k], 4) for k in range(k_experts)},
+        verdict=verdict,
+        parking_bucket=bucket,
+        failed_criteria=failed,
+        ensemble_predictions=tuple(ens_preds),
+    )
+
+
 class BnParkingLog:
     """Append-only SHA-256 hash-chained B_n parking ledger (B1/B2/B3)."""
 
@@ -866,6 +1139,274 @@ def run_upi_teknet_self_test(
             },
         )
 
+    # Study 2 (INFINITY-TEKNET-STUDY-2026-002): Fixed-Share Hedge multi-expert replay & gates
+    study2_replay: dict[str, Any] | None = None
+    study2_csv = actual_data_root.parent / STUDY_2_CSV_REL
+    study2_proto = actual_data_root.parent / STUDY_2_PROTOCOL_REL
+    study2_manifest = actual_data_root.parent / STUDY_2_MANIFEST_REL
+    if study2_csv.is_file() and study2_proto.is_file():
+        s2_proto_sha = hashlib.sha256(study2_proto.read_bytes()).hexdigest()
+        s2_csv_sha = hashlib.sha256(study2_csv.read_bytes()).hexdigest()
+        s2_manifest_ok = True
+        if study2_manifest.is_file():
+            m_data = json.loads(study2_manifest.read_text(encoding="utf-8"))
+            s2_manifest_ok = (
+                m_data.get("protocol_sha256_before_collection") == s2_proto_sha
+                and m_data.get("csv_sha256") == s2_csv_sha
+            )
+        s2_integrity_ok = (
+            s2_proto_sha == STUDY_2_PROTOCOL_SHA256
+            and s2_csv_sha == STUDY_2_CSV_SHA256
+            and s2_manifest_ok
+        )
+        s2_cols = _load_study_csv(study2_csv)
+        s2_regimes: dict[str, Any] = {}
+        for col_name, values in sorted(s2_cols.items()):
+            if len(values) < 120:
+                continue
+            h_res = run_hedge_ensemble_regime(
+                f"S2_{col_name}",
+                values,
+                regime_type="real_physical_sensor_hedge",
+                bootstrap_resamples=bootstrap_resamples,
+            )
+            s2_regimes[col_name] = {
+                "n_test": h_res.n_test,
+                "S": h_res.s_score,
+                "mae_control": round(h_res.mae_control, 6),
+                "mae_naive": round(h_res.mae_naive, 6),
+                "mae_single_nlms": round(h_res.mae_single_nlms, 6),
+                "mae_ensemble": round(h_res.mae_ensemble, 6),
+                "rel_improvement_vs_control": round(h_res.rel_improvement_vs_control, 4),
+                "delta_vs_naive": round(h_res.delta_vs_naive, 6),
+                "delta_vs_single_nlms": round(h_res.delta_vs_single_nlms, 6),
+                "dm_hac_p_vs_control": h_res.dm_hac_p_vs_control,
+                "dm_hac_p_vs_single_nlms": h_res.dm_hac_p_vs_single_nlms,
+                "boot_ci_low_vs_control": round(h_res.boot_ci_low_vs_control, 6),
+                "boot_ci_high_vs_control": round(h_res.boot_ci_high_vs_control, 6),
+                "non_inferiority_ratio": round(h_res.non_inferiority_ratio, 4),
+                "passes_non_inferiority": h_res.passes_non_inferiority,
+                "final_expert_weights": h_res.final_expert_weights,
+                "verdict": h_res.verdict,
+                "parking_bucket": h_res.parking_bucket,
+                "failed_criteria": list(h_res.failed_criteria),
+            }
+            if h_res.parking_bucket is not None:
+                bn_log.append(
+                    regime_id=h_res.regime_id,
+                    bucket=h_res.parking_bucket,
+                    verdict=h_res.verdict,
+                    failed_criteria=h_res.failed_criteria,
+                    summary={
+                        "S": h_res.s_score,
+                        "MAE_control": h_res.mae_control,
+                        "MAE_ensemble": h_res.mae_ensemble,
+                        "DM_HAC_p": h_res.dm_hac_p_vs_control,
+                    },
+                )
+
+        # Study 2 Hedge falsification & safety gates (must still fail closed!)
+        h_drift = run_hedge_ensemble_regime(
+            "S2_R4_drift_shock",
+            drift_series,
+            regime_type="synthetic_controlled_hedge",
+            bootstrap_resamples=min(bootstrap_resamples, 500),
+        )
+        h_null = run_hedge_ensemble_regime(
+            "S2_R5_null_h0",
+            noise_series,
+            regime_type="falsification_control_hedge",
+            bootstrap_resamples=min(bootstrap_resamples, 500),
+        )
+        h_degraded = run_hedge_ensemble_regime(
+            "S2_R6_degraded_omega",
+            drift_series,
+            regime_type="process_gate_stress_hedge",
+            drop_rate=0.25,
+            bootstrap_resamples=min(bootstrap_resamples, 500),
+        )
+        h_mut = run_hedge_ensemble_regime(
+            "S2_R4_drift_shock",
+            mutated,
+            regime_type="leakage_probe_hedge",
+            bootstrap_resamples=200,
+        )
+        h_zero_leak = h_drift.ensemble_predictions[:cut_offset] == h_mut.ensemble_predictions[:cut_offset]
+        h_gates_ok = (
+            h_drift.verdict == "PROVISIONAL_ACCEPT"
+            and h_null.verdict != "PROVISIONAL_ACCEPT"
+            and h_null.parking_bucket == "B2"
+            and h_degraded.verdict == "GATE_REJECT_PROCESS"
+            and h_degraded.parking_bucket == "B3"
+            and h_zero_leak
+        )
+        study2_replay = {
+            "study_id": "INFINITY-TEKNET-STUDY-2026-002",
+            "protocol_sha256": s2_proto_sha,
+            "source_sha256": s2_csv_sha,
+            "sha256_integrity_ok": s2_integrity_ok,
+            "regimes": s2_regimes,
+            "hedge_safety_gates": {
+                "R4_drift_verdict": h_drift.verdict,
+                "R5_null_verdict": h_null.verdict,
+                "R5_null_bucket": h_null.parking_bucket,
+                "R6_degraded_verdict": h_degraded.verdict,
+                "R6_degraded_bucket": h_degraded.parking_bucket,
+                "zero_future_leakage": h_zero_leak,
+            },
+        }
+        record_check(
+            "stage_6c_study2_hedge_ensemble_replay",
+            s2_integrity_ok and h_gates_ok and bool(s2_regimes),
+            (
+                "Study 2 pre-registered protocol/CSV verified, Hedge safety gates passed, and all 60s channels replayed."
+                if s2_integrity_ok and h_gates_ok and s2_regimes
+                else "Study 2 integrity check or Hedge safety gates failed."
+            ),
+            {
+                "protocol_sha256": s2_proto_sha,
+                "csv_sha256": s2_csv_sha,
+                "verdicts": {k: v["verdict"] for k, v in s2_regimes.items()},
+                "non_inferiority": {k: v["passes_non_inferiority"] for k, v in s2_regimes.items()},
+            },
+        )
+
+    # Study 3 (INFINITY-TEKNET-STUDY-2026-003): 4-Expert Anchored Hedge (with frozen_ar3_anchor)
+    study3_replay: dict[str, Any] | None = None
+    study3_csv = actual_data_root.parent / STUDY_3_CSV_REL
+    study3_proto = actual_data_root.parent / STUDY_3_PROTOCOL_REL
+    study3_manifest = actual_data_root.parent / STUDY_3_MANIFEST_REL
+    if study3_csv.is_file() and study3_proto.is_file():
+        s3_proto_sha = hashlib.sha256(study3_proto.read_bytes()).hexdigest()
+        s3_csv_sha = hashlib.sha256(study3_csv.read_bytes()).hexdigest()
+        s3_manifest_ok = True
+        if study3_manifest.is_file():
+            m3_data = json.loads(study3_manifest.read_text(encoding="utf-8"))
+            s3_manifest_ok = (
+                m3_data.get("protocol_sha256_before_collection") == s3_proto_sha
+                and m3_data.get("csv_sha256") == s3_csv_sha
+            )
+        s3_integrity_ok = (
+            s3_proto_sha == STUDY_3_PROTOCOL_SHA256
+            and s3_csv_sha == STUDY_3_CSV_SHA256
+            and s3_manifest_ok
+        )
+        s3_cols = _load_study_csv(study3_csv)
+        s3_regimes: dict[str, Any] = {}
+        for col_name, values in sorted(s3_cols.items()):
+            if len(values) < 120:
+                continue
+            h3_res = run_hedge_ensemble_regime(
+                f"S3_{col_name}",
+                values,
+                regime_type="real_physical_sensor_anchored_hedge",
+                include_frozen_anchor=True,
+                bootstrap_resamples=bootstrap_resamples,
+            )
+            s3_regimes[col_name] = {
+                "n_test": h3_res.n_test,
+                "S": h3_res.s_score,
+                "mae_control": round(h3_res.mae_control, 6),
+                "mae_naive": round(h3_res.mae_naive, 6),
+                "mae_single_nlms": round(h3_res.mae_single_nlms, 6),
+                "mae_ensemble": round(h3_res.mae_ensemble, 6),
+                "rel_improvement_vs_control": round(h3_res.rel_improvement_vs_control, 4),
+                "delta_vs_naive": round(h3_res.delta_vs_naive, 6),
+                "delta_vs_single_nlms": round(h3_res.delta_vs_single_nlms, 6),
+                "dm_hac_p_vs_control": h3_res.dm_hac_p_vs_control,
+                "dm_hac_p_vs_single_nlms": h3_res.dm_hac_p_vs_single_nlms,
+                "boot_ci_low_vs_control": round(h3_res.boot_ci_low_vs_control, 6),
+                "boot_ci_high_vs_control": round(h3_res.boot_ci_high_vs_control, 6),
+                "non_inferiority_ratio": round(h3_res.non_inferiority_ratio, 4),
+                "passes_non_inferiority": h3_res.passes_non_inferiority,
+                "final_expert_weights": h3_res.final_expert_weights,
+                "verdict": h3_res.verdict,
+                "parking_bucket": h3_res.parking_bucket,
+                "failed_criteria": list(h3_res.failed_criteria),
+            }
+            if h3_res.parking_bucket is not None:
+                bn_log.append(
+                    regime_id=h3_res.regime_id,
+                    bucket=h3_res.parking_bucket,
+                    verdict=h3_res.verdict,
+                    failed_criteria=h3_res.failed_criteria,
+                    summary={
+                        "S": h3_res.s_score,
+                        "MAE_control": h3_res.mae_control,
+                        "MAE_ensemble": h3_res.mae_ensemble,
+                        "DM_HAC_p": h3_res.dm_hac_p_vs_control,
+                    },
+                )
+
+        h3_drift = run_hedge_ensemble_regime(
+            "S3_R4_drift_shock",
+            drift_series,
+            regime_type="synthetic_controlled_anchored_hedge",
+            include_frozen_anchor=True,
+            bootstrap_resamples=min(bootstrap_resamples, 500),
+        )
+        h3_null = run_hedge_ensemble_regime(
+            "S3_R5_null_h0",
+            noise_series,
+            regime_type="falsification_control_anchored_hedge",
+            include_frozen_anchor=True,
+            bootstrap_resamples=min(bootstrap_resamples, 500),
+        )
+        h3_degraded = run_hedge_ensemble_regime(
+            "S3_R6_degraded_omega",
+            drift_series,
+            regime_type="process_gate_stress_anchored_hedge",
+            include_frozen_anchor=True,
+            drop_rate=0.25,
+            bootstrap_resamples=min(bootstrap_resamples, 500),
+        )
+        h3_mut = run_hedge_ensemble_regime(
+            "S3_R4_drift_shock",
+            mutated,
+            regime_type="leakage_probe_anchored_hedge",
+            include_frozen_anchor=True,
+            bootstrap_resamples=200,
+        )
+        h3_zero_leak = h3_drift.ensemble_predictions[:cut_offset] == h3_mut.ensemble_predictions[:cut_offset]
+        h3_gates_ok = (
+            h3_drift.verdict == "PROVISIONAL_ACCEPT"
+            and h3_null.verdict != "PROVISIONAL_ACCEPT"
+            and h3_null.parking_bucket == "B2"
+            and h3_degraded.verdict == "GATE_REJECT_PROCESS"
+            and h3_degraded.parking_bucket == "B3"
+            and h3_zero_leak
+        )
+        study3_replay = {
+            "study_id": "INFINITY-TEKNET-STUDY-2026-003",
+            "protocol_sha256": s3_proto_sha,
+            "source_sha256": s3_csv_sha,
+            "sha256_integrity_ok": s3_integrity_ok,
+            "regimes": s3_regimes,
+            "anchored_hedge_safety_gates": {
+                "R4_drift_verdict": h3_drift.verdict,
+                "R5_null_verdict": h3_null.verdict,
+                "R5_null_bucket": h3_null.parking_bucket,
+                "R6_degraded_verdict": h3_degraded.verdict,
+                "R6_degraded_bucket": h3_degraded.parking_bucket,
+                "zero_future_leakage": h3_zero_leak,
+            },
+        }
+        record_check(
+            "stage_6d_study3_anchored_hedge_replay",
+            s3_integrity_ok and h3_gates_ok and bool(s3_regimes),
+            (
+                "Study 3 pre-registered protocol/CSV verified, 4-expert anchored Hedge safety gates passed, and all 60s channels replayed."
+                if s3_integrity_ok and h3_gates_ok and s3_regimes
+                else "Study 3 integrity check or 4-expert Hedge safety gates failed."
+            ),
+            {
+                "protocol_sha256": s3_proto_sha,
+                "csv_sha256": s3_csv_sha,
+                "verdicts": {k: v["verdict"] for k, v in s3_regimes.items()},
+                "non_inferiority": {k: v["passes_non_inferiority"] for k, v in s3_regimes.items()},
+            },
+        )
+
     # ------------------------------------------------------------------
     # Stage 9 (Test): UPI Feedback Mirror + Provenance Chain + Taurus
     # ------------------------------------------------------------------
@@ -885,16 +1426,19 @@ def run_upi_teknet_self_test(
             sort_keys=True,
         ).encode("utf-8")
         ev_hash = hashlib.sha256(ev_payload).hexdigest()
-        ev_source_0 = node_obj["evidence"][0]["source"]
-        ev_source_1 = node_obj["evidence"][1]["source"]
-        ev_stub_0 = f"provenance:{ev_source_0}".encode()
-        artifacts = (
-            EvidenceArtifact(ev_source_0, ev_stub_0, hashlib.sha256(ev_stub_0).hexdigest()),
-            EvidenceArtifact(ev_source_1, ev_payload, ev_hash),
-        )
+        ev_entries = node_obj["evidence"]
+        artifact_list: list[EvidenceArtifact] = []
+        for idx, ev_entry in enumerate(ev_entries):
+            src = str(ev_entry["source"])
+            if idx == len(ev_entries) - 1:
+                artifact_list.append(EvidenceArtifact(src, ev_payload, ev_hash))
+            else:
+                stub = f"provenance:{src}".encode()
+                artifact_list.append(EvidenceArtifact(src, stub, hashlib.sha256(stub).hexdigest()))
+        artifacts = tuple(artifact_list)
 
         def derive_s(ev_tuple: tuple[EvidenceArtifact, ...]) -> Quantity:
-            parsed = json.loads(ev_tuple[1].content.decode("utf-8"))
+            parsed = json.loads(ev_tuple[-1].content.decode("utf-8"))
             cov = coverage_ratios(
                 n_valid=int(parsed["n_valid"]),
                 n_functional=int(parsed["n_functional"]),
@@ -1084,6 +1628,10 @@ def run_upi_teknet_self_test(
     }
     if empirical_replay is not None:
         result["empirical_replay"] = empirical_replay
+    if study2_replay is not None:
+        result["study2_hedge_replay"] = study2_replay
+    if study3_replay is not None:
+        result["study3_anchored_hedge_replay"] = study3_replay
     return result
 
 

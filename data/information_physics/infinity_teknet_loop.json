@@ -79,6 +79,20 @@
       "notes": "Beat frozen AR(3) on R1 k10temp (+19.0%, DM_HAC p=7.20e-6), R4 controlled shift (+38.8%) and R7 3-node network (+27.5%); honestly parked R2 cpufreq (CI low below 5% threshold), R3 amdgpu (+3.1%, p=0.065), R5 white noise (p=0.278) and R6 degraded Omega (S=0.70 < 0.72) in B_n. Naive persistence beat AR(3)+NLMS on R1."
     },
     {
+      "type": "observation",
+      "source": "INFINITY-TEKNET-STUDY-2026-002 pre-registered 60s Fixed-Share Hedge study (protocol sha256:3238980254293c34db832cf5da85082e64d962301a6e2cfe1d09145ca34b0a7f, raw CSV sha256:f595d4a098628ea87dc8d657c7fb0984386eb47b7a426385e93bc1d775aa49ce, N_test=510)",
+      "date": "2026-12-21",
+      "confidence": 0.75,
+      "notes": "Fixed-Share Hedge over [naive, NLMS+Pi_C, EWMA] beat all baselines on thermal drift channels: k10temp (+64.83% vs ctrl, p=4.44e-16, beat naive 0.1268 vs 0.1419 degC, PROVISIONAL_ACCEPT) and amdgpu (+18.25% vs ctrl, p=2.39e-6, beat Study 1 single NLMS p=0.0221, PROVISIONAL_ACCEPT). Honestly falsified on stationary high-noise cpufreq_MHz (-8.12% vs frozen AR(3), IMPROVEMENT_REJECTED -> B2) because the reactive expert pool omitted the stationary frozen anchor."
+    },
+    {
+      "type": "observation",
+      "source": "INFINITY-TEKNET-STUDY-2026-003 pre-registered 60s 4-expert anchored Hedge study (protocol sha256:958e77c7bda10b728e4be20ab448c4ab1ac3ed21e19ada340f1dd3095d60b1fd, raw CSV sha256:57d9191e9b889bfaea681c0818d88c9c2bcf088a8941e4b65f316ebb7275c183, N_test=510)",
+      "date": "2026-12-21",
+      "confidence": 0.78,
+      "notes": "Adding frozen_ar3_anchor eliminated Study 2's stationary cpufreq penalty in direct ablation (non-inferiority 1.0812 FAIL -> 1.0183 PASS, anchor weight 36.4%) and achieved PROVISIONAL_ACCEPT + non-inferiority PASS on independent 60s amdgpu (+20.69%, p=2.22e-16, beat single NLMS p=1.89e-4) and cpufreq (+26.39%, p=4.16e-7), while honestly parking equilibrium k10temp below its 0.125 degC ADC quantization floor in B2 (INCONCLUSIVE)."
+    },
+    {
       "type": "calculation",
       "source": "UPI software self-test module src/upi/infinity_teknet.py (leakage check, Pi_C glitch check, HAC DM, Block Bootstrap, UPI feedback mirror and Taurus guardrails)",
       "date": "2026-12-21",

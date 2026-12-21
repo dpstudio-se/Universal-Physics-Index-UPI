@@ -17,10 +17,16 @@ from upi.infinity_teknet import (
     STOP_ADDRESS,
     STUDY_1_CSV_SHA256,
     STUDY_1_PROTOCOL_SHA256,
+    STUDY_2_CSV_SHA256,
+    STUDY_2_PROTOCOL_SHA256,
+    STUDY_3_CSV_SHA256,
+    STUDY_3_PROTOCOL_SHA256,
     BnParkingLog,
+    _load_study_csv,
     coverage_ratios,
     diebold_mariano_hac,
     project_pi_c,
+    run_hedge_ensemble_regime,
     run_upi_teknet_self_test,
     should_stop,
 )
@@ -139,6 +145,8 @@ def test_full_upi_teknet_self_test_passes_all_four_stages() -> None:
     assert stages["stage_3_observe_canonical_graph"]["outcome"] == "PASS"
     assert stages["stage_6_measure_gates_and_invariants"]["outcome"] == "PASS"
     assert stages["stage_6b_empirical_study1_replay"]["outcome"] == "PASS"
+    assert stages["stage_6c_study2_hedge_ensemble_replay"]["outcome"] == "PASS"
+    assert stages["stage_6d_study3_anchored_hedge_replay"]["outcome"] == "PASS"
     assert stages["stage_9_test_upi_mirror_provenance_taurus"]["outcome"] == "PASS"
     assert stages["stage_12_iterate_bn_ledger_and_stop"]["outcome"] == "PASS"
 
@@ -152,6 +160,49 @@ def test_full_upi_teknet_self_test_passes_all_four_stages() -> None:
     assert replay["regimes"]["k10temp_degC"]["delta_vs_naive"] < 0
     assert replay["regimes"]["cpufreq_MHz"]["delta_vs_naive"] > 0
     assert replay["regimes"]["amdgpu_degC"]["delta_vs_naive"] > 0
+
+    s2 = report["study2_hedge_replay"]
+    assert s2["study_id"] == "INFINITY-TEKNET-STUDY-2026-002"
+    assert s2["protocol_sha256"] == STUDY_2_PROTOCOL_SHA256
+    assert s2["source_sha256"] == STUDY_2_CSV_SHA256
+    assert s2["sha256_integrity_ok"] is True
+    assert s2["regimes"]["k10temp_degC"]["verdict"] == "PROVISIONAL_ACCEPT"
+    assert s2["regimes"]["k10temp_degC"]["passes_non_inferiority"] is True
+    assert s2["regimes"]["amdgpu_degC"]["verdict"] == "PROVISIONAL_ACCEPT"
+    assert s2["regimes"]["amdgpu_degC"]["passes_non_inferiority"] is True
+    assert s2["regimes"]["cpufreq_MHz"]["verdict"] == "IMPROVEMENT_REJECTED"
+    assert s2["regimes"]["cpufreq_MHz"]["parking_bucket"] == "B2"
+    assert s2["hedge_safety_gates"]["R5_null_bucket"] == "B2"
+    assert s2["hedge_safety_gates"]["R6_degraded_bucket"] == "B3"
+    assert s2["hedge_safety_gates"]["zero_future_leakage"] is True
+
+    s3 = report["study3_anchored_hedge_replay"]
+    assert s3["study_id"] == "INFINITY-TEKNET-STUDY-2026-003"
+    assert s3["protocol_sha256"] == STUDY_3_PROTOCOL_SHA256
+    assert s3["source_sha256"] == STUDY_3_CSV_SHA256
+    assert s3["sha256_integrity_ok"] is True
+    assert s3["regimes"]["amdgpu_degC"]["verdict"] == "PROVISIONAL_ACCEPT"
+    assert s3["regimes"]["amdgpu_degC"]["passes_non_inferiority"] is True
+    assert s3["regimes"]["cpufreq_MHz"]["verdict"] == "PROVISIONAL_ACCEPT"
+    assert s3["regimes"]["cpufreq_MHz"]["passes_non_inferiority"] is True
+    assert s3["regimes"]["k10temp_degC"]["verdict"] == "INCONCLUSIVE"
+    assert s3["regimes"]["k10temp_degC"]["parking_bucket"] == "B2"
+    assert s3["anchored_hedge_safety_gates"]["R5_null_bucket"] == "B2"
+    assert s3["anchored_hedge_safety_gates"]["R6_degraded_bucket"] == "B3"
+    assert s3["anchored_hedge_safety_gates"]["zero_future_leakage"] is True
+
+    # Direct ablation on Study 2 stationary cpufreq_MHz confirms frozen anchor restores non-inferiority
+    s2_cols = _load_study_csv(
+        ROOT / "examples/research/infinity_teknet_study_2026_002/real_host_sensors.csv"
+    )
+    ablation = run_hedge_ensemble_regime(
+        "ABLATION_S2_cpufreq",
+        s2_cols["cpufreq_MHz"],
+        include_frozen_anchor=True,
+        bootstrap_resamples=400,
+    )
+    assert ablation.passes_non_inferiority is True
+    assert ablation.final_expert_weights["frozen_ar3_anchor"] > 0.30
 
     s6 = stages["stage_6_measure_gates_and_invariants"]["metrics"]
     assert s6["S1_drift"]["verdict"] == "PROVISIONAL_ACCEPT"

@@ -40,9 +40,11 @@ from .infinity_teknet import (
 from .infinity_teknet import (
     BnParkingLog,
     CoverageMetrics,
+    HedgeRegimeResult,
     RegimeResult,
     coverage_ratios,
     run_feedback_regime,
+    run_hedge_ensemble_regime,
     run_upi_teknet_self_test,
 )
 from .models import (
@@ -243,9 +245,11 @@ __all__ = [
     "INFINITY_TEKNET_RECORDS",
     "CoverageMetrics",
     "RegimeResult",
+    "HedgeRegimeResult",
     "BnParkingLog",
     "coverage_ratios",
     "run_feedback_regime",
+    "run_hedge_ensemble_regime",
     "run_upi_teknet_self_test",
     "generate_debug_report",
     "render_debug_markdown",

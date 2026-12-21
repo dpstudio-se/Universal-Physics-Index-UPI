@@ -1,0 +1,77 @@
+{
+  "study_id": "INFINITY-TEKNET-STUDY-2026-002",
+  "title": "Pre-Registered Evaluation of Fixed-Share Hedge Multi-Expert Feedback in Infinity Teknet (3->6->9->12) on Independent 60s Host Sensor Streams",
+  "predecessor_study_id": "INFINITY-TEKNET-STUDY-2026-001",
+  "epistemic_policy": {
+    "no_cherry_picking": true,
+    "pre_registered_before_data_collection": true,
+    "synthetic_data_never_empirical_proof": true,
+    "failed_and_inconclusive_logged_to_Bn": true,
+    "ai_never_assigns_est": true,
+    "verification_type": "software_test"
+  },
+  "data_collection": {
+    "sampling_interval_s": 0.1,
+    "total_samples_per_series": 600,
+    "duration_target_s": 60.0,
+    "train_samples": 60,
+    "validation_samples": 30,
+    "test_samples": 510,
+    "leakage_policy": "strict_chronological_no_future_access",
+    "sensors": [
+      {
+        "column": "k10temp_degC",
+        "source": "/sys/class/hwmon/hwmon5/temp1_input",
+        "scale": 0.001,
+        "unit": "degC"
+      },
+      {
+        "column": "cpufreq_MHz",
+        "source": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq",
+        "scale": 0.001,
+        "unit": "MHz"
+      },
+      {
+        "column": "amdgpu_degC",
+        "source": "/sys/class/hwmon/hwmon4/temp1_input",
+        "scale": 0.001,
+        "unit": "degC"
+      }
+    ]
+  },
+  "ensemble_hyperparameters": {
+    "experts": [
+      "naive_persistence",
+      "nlms_ar3_pi_c",
+      "ewma_0_35"
+    ],
+    "ar_lags": 3,
+    "nlms_eta": 0.08,
+    "pi_c_l2_bound": 2.5,
+    "pi_c_bias_bound": 100.0,
+    "ewma_alpha": 0.35,
+    "hedge_learning_rate_gamma": 0.35,
+    "fixed_share_mixing_alpha": 0.02,
+    "update_only_on_matched_feedback": true
+  },
+  "acceptance_criteria": {
+    "min_data_quality": 0.95,
+    "min_psi": 0.80,
+    "min_omega": 0.90,
+    "min_s": 0.72,
+    "min_relative_mae_improvement_vs_control": 0.05,
+    "non_inferiority_margin_vs_best_baseline": 0.02,
+    "alpha_one_sided": 0.05,
+    "ci_level_two_sided": 0.95,
+    "dm_hac_max_lag": 6,
+    "block_bootstrap_resamples": 4000,
+    "block_bootstrap_block_len": 15,
+    "block_bootstrap_seed": 1766
+  },
+  "hypotheses": {
+    "H1_ctrl": "Fixed-Share Hedge ensemble beats frozen AR(3) control on out-of-sample MAE under S >= 0.72, rel_Delta >= 5%, DM_HAC p < 0.05 and 95% Block-Bootstrap CI low > 5% threshold.",
+    "H1_vs_study1_single": "On slow-drifting/quantized k10temp_degC, Fixed-Share Hedge ensemble significantly reduces MAE compared to Study 1 single-predictor AR(3)+NLMS (DM_HAC p < 0.05).",
+    "H1_all_weather": "Across all 3 real physical sensors, Fixed-Share Hedge ensemble stays within the pre-registered 2% non-inferiority margin of min(MAE_frozen_ctrl, MAE_naive_persistence) while decisively beating the worse baseline on every channel.",
+    "H0_falsification": "On i.i.d. white noise (R5), Hedge ensemble MUST NOT pass PROVISIONAL_ACCEPT (parked in B2); under 25% feedback drop (R6), process gate MUST return GATE_REJECT_PROCESS (parked in B3)."
+  }
+}
