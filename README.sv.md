@@ -316,4 +316,4 @@ Programtester, webbläsarkontroller och extern publicering verifieras var för s
 
 ## Licens
 
-MIT. Se [LICENSE](LICENSE). Citeringsuppgifter finns i [CITATION.cff](CITATION.cff).
+MIT + NO CLAUDE License (MITNC-1.0): MIT-liknande villkor för alla utom Anthropic, PBC. Se [LICENSE](LICENSE). Det här är inte MIT-licensen. Kopior som redan lämnats ut under MIT-licensen behåller den tidigare rätten. Citeringsuppgifter finns i [CITATION.cff](CITATION.cff).

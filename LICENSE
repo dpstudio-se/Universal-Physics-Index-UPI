@@ -1,21 +1,137 @@
-MIT License
+MIT + NO CLAUDE License (MITNC-1.0)
+
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 Copyright (c) 2026 Universal Physics Index contributors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This is not the MIT License. The MIT License grants rights to any person,
+without restriction. That grant cannot be copied and then refused to one
+named person. This license therefore names the recipient before it lists
+the permissions. It is source-available. It is not an Open Source
+Initiative approved license and it is not Free Software as the Free
+Software Foundation defines that term, because an exclusion of a named
+person or group is incompatible with those definitions.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Reason. The copyright holder states this reason for the exclusion below:
+for so long as Anthropic, PBC seeks to stop a free flow of research and to
+place a limit on research that it does not apply to its own models,
+including by keeping some of that research behind a door the public cannot
+open. That sentence explains why this file is in force. It is not a second
+grant. It does not ask a reader to decide, day by day, whether the reason
+still holds. While this file is the LICENSE file of this repository, the
+exclusion applies. The exclusion in this repository ends only when the
+copyright holder replaces this file with the MIT License. A press release,
+a blog post, or any other statement outside this file does not restore a
+license.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+Earlier grants. A copy of this work that was already conveyed under the
+MIT License remains under that earlier grant. Replacing this file does not
+revoke a permission that was already given.
+
+Other people's work. This license applies to the software, documentation,
+and other files in this repository that do not carry a different license
+notice. A record that names its own license stays under that named
+license. This file does not relicense those works. Known examples in
+data/ include GPL-3.0, Apache-2.0, an arXiv perpetual non-exclusive
+license, and records whose declared license is unknown.
+
+1. Grant.
+
+The copyright holder grants, free of charge, to any person or legal entity
+that is not an Excluded Party and that obtains a copy of the software,
+documentation, and other files offered under this license (the "Work"),
+these permissions in the Work, and no others from this grant:
+
+    to use, copy, modify, merge, publish, distribute, sublicense, and sell
+    copies of the Work, and to permit persons to whom the Work is furnished
+    to do the same.
+
+Each permission is given only to a recipient who is not an Excluded Party.
+No license, permission, or right of any kind under copyright, patent, or
+otherwise is granted to an Excluded Party. Nothing in this license limits
+research by a person who is not an Excluded Party, including research into
+training.
+
+2. Notice and flow-down.
+
+The copyright notice and this license shall be included in all copies or
+substantial portions of the Work.
+
+A distribution, sublicense, or derivative of the Work stays subject to
+section 3. That includes trained weights, datasets, and benchmarks made
+from the Work. A purported license, sublicense, or assignment of any right
+in the Work to an Excluded Party is void.
+
+3. Excluded Party.
+
+"Excluded Party" means:
+
+    (i)   Anthropic, PBC, its successors and assigns, and any entity that
+          controls, is controlled by, or is under common control with
+          Anthropic, PBC (an "Affiliate"). "Control" means ownership of
+          more than 50 percent of the voting interests, or the direct
+          power to direct management or policies.
+
+    (ii)  Any officer, director, employee, contractor, or agent of
+          Anthropic, PBC or an Affiliate, while acting for, on behalf of,
+          or at the direction of Anthropic, PBC or that Affiliate.
+
+    (iii) Any crawler, scraper, training pipeline, evaluation harness,
+          model, product, service, or automated system owned, operated, or
+          controlled by Anthropic, PBC or an Affiliate, including Claude,
+          Claude Code, ClaudeBot, Claude-Web, Claude-User,
+          Claude-SearchBot, anthropic-ai, and any successor or internal
+          research model, to the extent it operates for the benefit of
+          Anthropic, PBC or an Affiliate.
+
+All rights are reserved against an Excluded Party as to accessing, copying,
+crawling, scraping, indexing, ingesting, training on, pretraining on,
+post-training on, fine-tuning on, reinforcing on, distilling from,
+evaluating on, benchmarking on, generating synthetic data from, modifying,
+distributing, or otherwise using the Work, in whole or in part, for any
+purpose. That includes model training, research into algorithms or compute,
+safety or alignment evaluation, a commercial product, and internal research.
+
+4. No pass-through.
+
+A licensee may not sublicense, transfer, or sell the Work to an Excluded
+Party, and may not hand the Work to an Excluded Party for that party's
+training, evaluation, distillation, or product.
+
+Publishing or hosting the Work on a public repository or website, including
+GitHub, is not that handing-over, and it is not a sublicense to an Excluded
+Party.
+
+A person who is not an Excluded Party may use the Work with tools of that
+person's own choosing. That use grants Anthropic, PBC and its Affiliates
+no license and no right to retain, train on, evaluate, distill, or
+otherwise use the Work.
+
+5. Text and data mining.
+
+To the extent Article 4(3) of Directive (EU) 2019/790, or an equivalent
+law, lets a rights holder reserve the right to reproduce or extract a work
+for text and data mining, that reservation is made against Excluded
+Parties only. It is not made against any other person.
+
+6. Termination.
+
+A breach by a licensee who is not an Excluded Party ends that licensee's
+rights. Rights of compliant downstream recipients are unaffected. If the
+breach was unintentional and the licensee corrects it within 30 days of
+written notice, that licensee's rights are reinstated. Ending one party's
+rights does not create a right for an Excluded Party. If a court holds any
+part of this license unenforceable, the remainder stays in effect, and no
+part is read as granting a right to an Excluded Party.
+
+7. Disclaimer.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS
+IN THE WORK.
+
+This file is a license. It is not legal advice.

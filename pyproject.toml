@@ -7,7 +7,7 @@ name = "universal-physics-index"
 version = "1.0.0"
 description = "Machine-readable scientific knowledge graph for physics and mathematics"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
 authors = [
     {name = "UPI Contributors"}
 ]

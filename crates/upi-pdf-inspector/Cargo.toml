@@ -3,7 +3,7 @@ name = "upi-pdf-inspector"
 version = "0.1.0"
 edition = "2021"
 description = "Deterministic PDF inspection and evidence extraction adapter for Universal Physics Index"
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
 
 [dependencies]
 lopdf = "0.35"

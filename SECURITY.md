@@ -63,10 +63,10 @@ access control, not scientific verification.
 
 ## Compliance
 
-- MIT License
-- No usage restrictions
-- Open for security audits
-- Community-driven improvements welcome
+- LicenseRef-MITNC-1.0, see LICENSE
+- Permissive terms for every person who is not an Excluded Party
+- No license is granted to an Excluded Party, as LICENSE defines that term
+- Security reports are welcome from anyone who is not an Excluded Party
 
 ## Version Support
 
