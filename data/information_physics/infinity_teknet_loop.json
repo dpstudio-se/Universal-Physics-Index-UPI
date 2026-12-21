@@ -1,0 +1,137 @@
+{
+  "address": "UPI<information_physics,1,feedback,infinity_teknet_loop>",
+  "title": "Infinity Teknet falsifiable feedback loop",
+  "description": "Operational four-stage closed-loop process model (3 Observe -> 6 Measure -> 9 Test -> 12 Iterate or park in B_n) separating dimensionless process coverage S = Psi * Omega from out-of-sample predictive accuracy Delta = MAE_control - MAE_feedback under an invariant projection Pi_C and append-only B_n parking log. Stage numerals 3, 6, 9 and 12 are operational labels (SYM), not physical constants.",
+  "status": "HYP",
+  "quantities": [
+    {
+      "name": "gate_min_valid_fraction",
+      "value": 0.95,
+      "unit": "1",
+      "reference": "Pre-registered data-quality threshold in INFINITY-TEKNET-STUDY-2026-001 (design choice, not constant)"
+    },
+    {
+      "name": "gate_min_psi",
+      "value": 0.8,
+      "unit": "1",
+      "reference": "Pre-registered functional coverage threshold Psi = N_functional / N_valid"
+    },
+    {
+      "name": "gate_min_omega",
+      "value": 0.9,
+      "unit": "1",
+      "reference": "Pre-registered feedback-match ratio threshold Omega = N_matched / N_eligible"
+    },
+    {
+      "name": "gate_min_s",
+      "value": 0.72,
+      "unit": "1",
+      "reference": "Pre-registered combined process coverage threshold S = Psi * Omega"
+    },
+    {
+      "name": "gate_min_relative_mae_improvement",
+      "value": 0.05,
+      "unit": "1",
+      "reference": "Pre-registered relative MAE improvement threshold vs frozen control"
+    },
+    {
+      "name": "study_r1_k10temp_rel_improvement",
+      "value": 0.1896429736197695,
+      "unit": "1",
+      "reference": "Observed out-of-sample relative MAE improvement vs frozen AR(3) on host k10temp (N_test=150; naive persistence still beat AR(3)+NLMS)"
+    },
+    {
+      "name": "study_r6_degraded_s",
+      "value": 0.7,
+      "unit": "1",
+      "reference": "Observed S under 25% dropped feedback triggering GATE_REJECT_PROCESS (< 0.72) despite positive Delta"
+    }
+  ],
+  "definitions": [
+    "Stage 3 (Observe): chronological ingestion of y_t with timestamp and validity check before any test sample is exposed.",
+    "Stage 6 (Measure): Psi = N_functional / N_valid, Omega = N_matched / N_eligible, and S = Psi * Omega in [0, 1].",
+    "Stage 9 (Test): out-of-sample Delta = MAE_control - MAE_feedback tested against H0 via Newey-West HAC Diebold-Mariano and Circular Block Bootstrap under invariant projection Pi_C.",
+    "Stage 12 (Iterate / Park): continue only while evidence justifies another cycle; park failed, inconclusive, or process-rejected outcomes in append-only hash-chained B_n = B1 union B2 union B3.",
+    "S is dimensionless process coverage, distinct from predictive accuracy Delta and distinct from physical mass or consciousness."
+  ],
+  "equations": [
+    "Psi = N_functional / N_valid",
+    "Omega = N_matched / N_eligible",
+    "S = Psi * Omega",
+    "Delta = MAE_control - MAE_feedback",
+    "w_(t+1) = Pi_C(w_t + eta * e_t * x_t / (||x_t||_2^2 + eps))",
+    "|S_(n+1) - S_n| < eps_S"
+  ],
+  "assumptions": [
+    "Thresholds (Psi >= 0.80, Omega >= 0.90, S >= 0.72, relative MAE improvement >= 5%, one-sided alpha = 0.05) are pre-registered design choices, not universal physical constants.",
+    "Chronological train/validation/test splitting enforces zero future data leakage.",
+    "Frozen control and online feedback models share identical initial weights trained only on the training window.",
+    "Invariant projection Pi_C bounds adaptive weights (||w||_2 <= 2.5, |w_0| <= 100) to prevent divergence under sensor glitches.",
+    "Stage labels 3, 6, 9, 12 and infinity are operational notation (SYM) and carry no physical claim by themselves."
+  ],
+  "mechanism": "An online NLMS-adapted predictor projected onto a bounded weight ball Pi_C updates only when matched feedback arrives within its deadline. Process integrity (S = Psi * Omega) is gated independently from predictive loss differential (Delta = MAE_control - MAE_feedback) so degraded feedback channels are rejected even if sample MAE improves, and non-passing runs are preserved in an append-only SHA-256 B_n log.",
+  "evidence": [
+    {
+      "type": "observation",
+      "source": "INFINITY-TEKNET-STUDY-2026-001 pre-registered host-sensor study (protocol sha256:998971155ea2a94e07632aedd8f4265767be00a473414aef5a623ae6df16c847, raw CSV sha256:852b58b91c6cfb68ddeaefde71c568c238e62192496ac6943739c887ea800089)",
+      "date": "2026-12-21",
+      "confidence": 0.65,
+      "notes": "Beat frozen AR(3) on R1 k10temp (+19.0%, DM_HAC p=7.20e-6), R4 controlled shift (+38.8%) and R7 3-node network (+27.5%); honestly parked R2 cpufreq (CI low below 5% threshold), R3 amdgpu (+3.1%, p=0.065), R5 white noise (p=0.278) and R6 degraded Omega (S=0.70 < 0.72) in B_n. Naive persistence beat AR(3)+NLMS on R1."
+    },
+    {
+      "type": "calculation",
+      "source": "UPI software self-test module src/upi/infinity_teknet.py (leakage check, Pi_C glitch check, HAC DM, Block Bootstrap, UPI feedback mirror and Taurus guardrails)",
+      "date": "2026-12-21",
+      "confidence": 0.9,
+      "notes": "Establishes deterministic software and statistical gate behavior only (verification_type: software_test); does not prove a universal physical law."
+    }
+  ],
+  "primary_sources": [
+    "INFINITY-TEKNET-STUDY-2026-001 (protocol.json sha256:998971155ea2a94e07632aedd8f4265767be00a473414aef5a623ae6df16c847)",
+    "Diebold & Mariano (1995), Comparing Predictive Accuracy",
+    "Newey & West (1987), A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+    "Politis & Romano (1992), A Circular Block-Resampling Procedure for Stationary Data",
+    "Wolpert & Macready (1997), No Free Lunch Theorems for Optimization"
+  ],
+  "predictions": [
+    "Under non-stationary drift or abrupt regime shifts with Omega >= 0.90 and S >= 0.72, Pi_C-bounded online feedback reduces out-of-sample MAE relative to an identical frozen control.",
+    "Under i.i.d. white noise (H0 true), the pre-registered HAC DM and Block Bootstrap gates fail to accept the loop and route the run to B_n (B2).",
+    "When feedback drop rate drives Omega < 0.90 or S < 0.72, the process gate returns GATE_REJECT_PROCESS regardless of sample Delta and parks the run in B_n (B3).",
+    "No single fixed local predictor (such as AR(3)+NLMS) outperforms all active baselines (such as naive persistence) across all signal regimes; regime-adaptive model weighting is required to beat both frozen control and naive persistence."
+  ],
+  "falsification_conditions": [
+    "On pre-registered independent real sensor datasets with valid_fraction >= 0.95 and S >= 0.72, the two-sided 95% Circular Block Bootstrap CI for Delta = MAE_control - MAE_feedback lies entirely at or below 0.",
+    "Future-sample mutation changes any prior out-of-sample prediction (chronological leakage violation).",
+    "On i.i.d. white noise (H0 true), the decision gate systematically accepts at a false-positive rate exceeding the declared alpha = 0.05.",
+    "Degraded feedback coverage (Omega < 0.90 or S < 0.72) is erroneously accepted instead of returning GATE_REJECT_PROCESS."
+  ],
+  "information_layer": "ACADEMIC",
+  "reference_frame": "Chronological discrete-time sensor stream with pre-registered train/validation/test split and training-window standardization",
+  "normalization_method": "Training-window z-score standardization (mean and standard deviation computed strictly on training samples) for scale-invariant NLMS step size, plus relative MAE normalization Delta / MAE_control",
+  "normalization_claim": "Standardization makes the NLMS learning rate dimensionless and comparable across sensor units; it does not establish physical equivalence across sensor modalities.",
+  "null_model": "H0: Expected out-of-sample loss differential E[|e_control,t| - |e_feedback,t|] <= 0 (online feedback does not improve upon the frozen initial model).",
+  "control_condition": "Frozen Ridge-regularized AR(3) baseline trained identically on the training split, alongside secondary active baseline naive persistence y_hat_t = y_(t-1) and falsification null white-noise regime R5.",
+  "statistical_method": "One-sided Diebold-Mariano test with Newey-West Bartlett HAC variance (max_lag=4) paired with two-sided 95% Circular Block Bootstrap CI (4000 resamples, block length 10, fixed seed 1766).",
+  "confounders": [
+    "Serial autocorrelation in forecast errors inflating naive i.i.d. t-statistics",
+    "Short evaluation windows reducing statistical power on noisy or quantized channels",
+    "Signal quantization favoring lag-1 persistence over smooth AR(3) filters",
+    "Dropped or delayed feedback packets decoupling coverage S from prediction error"
+  ],
+  "replication_rule": "Independent chronological sensor collection under the same pre-registered protocol hash must reproduce process-gate behavior (accept under verified drift, reject under H0 noise and degraded Omega) without post-hoc threshold tuning.",
+  "causal_claim": false,
+  "causal_test_method": "Controlled intervention comparing identical initial models with feedback updates enabled versus frozen on the same chronological stream; no physical causation beyond the software estimator is claimed.",
+  "verification_type": "software_test",
+  "claims_experimental_verification": false,
+  "confusion_guard": "S = Psi * Omega measures process coverage, not predictive accuracy, physical mass, energy, or AI consciousness. Numerals 3, 6, 9, 12 and infinity are operational loop labels (SYM). Passing UPI software self-tests does not promote HYP to EST and does not bypass No Free Lunch, Turing, or Godel limits.",
+  "tags": [
+    "infinity-teknet",
+    "feedback-loop",
+    "falsifiable",
+    "process-coverage",
+    "diebold-mariano",
+    "block-bootstrap",
+    "self-test"
+  ],
+  "version": "0.1.0"
+}

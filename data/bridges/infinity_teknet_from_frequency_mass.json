@@ -1,0 +1,32 @@
+{
+  "source": "UPI<information_physics,1,feedback,infinity_teknet_loop>",
+  "target": "UPI<information_physics,1,inertia,frequency_mass_equivalent>",
+  "relation": "CANDIDATE_BRIDGE",
+  "status": "HYP",
+  "equations": [
+    "m = h f / c^2",
+    "S = Psi * Omega",
+    "M = m * S = (h f / c^2) * Psi * Omega"
+  ],
+  "assumptions": [
+    "m = h f / c^2 is the SI energy-mass equivalence of a quantum of frequency f.",
+    "S = Psi * Omega is a dimensionless process coverage ratio in [0, 1].",
+    "Any carrier frequency f used in M = m * S must be physically measured; 8 Hz is a SYM fixture only."
+  ],
+  "mechanism": "Composes the derived SI identity m = h f / c^2 with dimensionless process coverage S = Psi * Omega to form an uncalibrated accounting quantity M = m * S. Dimensional consistency in kilograms is preserved because S is dimensionless, but no physical calibration connects S to inertial mass.",
+  "evidence": [
+    {
+      "type": "calculation",
+      "source": "UPI dimensional composition of m = h f / c^2 (DER) with dimensionless S = Psi * Omega",
+      "date": "2026-12-21",
+      "confidence": 0.3,
+      "notes": "Confirms SI dimensional compatibility only; does not establish that a feedback loop has inertial mass M."
+    }
+  ],
+  "falsification_conditions": [
+    "Measuring a physical carrier at declared frequency f and showing that varying process coverage S at fixed carrier energy produces no inertial mass shift beyond E/c^2 falsifies interpreting M as a physical mass.",
+    "Promoting M = m * S to EST without a declared physical carrier and calibrated mass measurement violates the bridge contract."
+  ],
+  "confusion_guard": "CANDIDATE_BRIDGE with status HYP: m = h f / c^2 is DER from SI, but multiplying by process coverage S is an uncalibrated hypothesis, not a weighed mass. Never treat 8 Hz as a measured carrier.",
+  "version": "0.1.0"
+}

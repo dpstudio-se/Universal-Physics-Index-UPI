@@ -421,6 +421,25 @@ def dna_derive_cmd(args):
         sys.exit(1)
 
 
+def teknet_self_test_cmd(args):
+    """Run the 4-stage Infinity Teknet self-test inside UPI (fail-closed, no EST promotion)."""
+    from .infinity_teknet import run_upi_teknet_self_test
+
+    report = run_upi_teknet_self_test(
+        Path(args.data_root),
+        study_csv=Path(args.study_csv) if args.study_csv else None,
+        bn_log_path=Path(args.bn_log) if args.bn_log else None,
+        bootstrap_resamples=int(args.bootstrap_resamples),
+    )
+    rendered = json.dumps(report, indent=2, ensure_ascii=False)
+    if args.output:
+        Path(args.output).write_text(rendered + "\n", encoding="utf-8")
+    else:
+        print(rendered)
+    if report["overall_state"] != "PASS":
+        sys.exit(1)
+
+
 def self_test_cmd(args):
     """Run UPI checks from the inside out and fail closed on the first broken layer."""
     import os
@@ -452,6 +471,12 @@ def self_test_cmd(args):
         sys.exit(1)
     if not run("mypy", [sys.executable, "-m", "mypy", "src/upi", "--ignore-missing-imports"]):
         sys.exit(1)
+    if (root / "data" / "information_physics" / "infinity_teknet_loop.json").is_file():
+        if not run(
+            "infinity-teknet",
+            [sys.executable, "-m", "upi.cli", "teknet-self-test", "--data-root", str(root / "data")],
+        ):
+            sys.exit(1)
 
     if args.build:
         if not run("package-build", [sys.executable, "-m", "build"]):
@@ -657,6 +682,30 @@ def main():
     self_test.add_argument("path", nargs="?", default=".")
     self_test.add_argument("--build", action="store_true")
     self_test.set_defaults(func=self_test_cmd)
+
+    teknet = subparsers.add_parser(
+        "teknet-self-test",
+        help="Run the 4-stage Infinity Teknet self-test loop inside UPI",
+    )
+    teknet.add_argument("--data-root", default="data", help="Path to UPI canonical data directory")
+    teknet.add_argument(
+        "--study-csv",
+        default=None,
+        help="Optional real host-sensor CSV to replay chronologically through the same gates",
+    )
+    teknet.add_argument(
+        "--bn-log",
+        default=None,
+        help="Optional append-only JSONL path to persist parked B_n entries",
+    )
+    teknet.add_argument(
+        "--bootstrap-resamples",
+        type=int,
+        default=1000,
+        help="Circular block bootstrap resamples (default: 1000)",
+    )
+    teknet.add_argument("--output", default=None, help="Optional path to write JSON report")
+    teknet.set_defaults(func=teknet_self_test_cmd)
 
     registry_parser = subparsers.add_parser("hypotheses", help="List HYP records")
     registry_parser.add_argument("path", nargs="?", default="data")

@@ -28,6 +28,23 @@ from .dual_observer import (
     trace_integrity_ratio,
 )
 from .graph import UPIGraph
+from .infinity_teknet import (
+    CANONICAL_RECORDS as INFINITY_TEKNET_RECORDS,
+)
+from .infinity_teknet import (
+    NODE_ADDRESS as INFINITY_TEKNET_NODE_ADDRESS,
+)
+from .infinity_teknet import (
+    STOP_ADDRESS as INFINITY_TEKNET_STOP_ADDRESS,
+)
+from .infinity_teknet import (
+    BnParkingLog,
+    CoverageMetrics,
+    RegimeResult,
+    coverage_ratios,
+    run_feedback_regime,
+    run_upi_teknet_self_test,
+)
 from .models import (
     Address,
     Bridge,
@@ -220,6 +237,16 @@ __all__ = [
     "ResilienceController",
     # Graph
     "UPIGraph",
+    # Infinity Teknet self-testing loop
+    "INFINITY_TEKNET_NODE_ADDRESS",
+    "INFINITY_TEKNET_STOP_ADDRESS",
+    "INFINITY_TEKNET_RECORDS",
+    "CoverageMetrics",
+    "RegimeResult",
+    "BnParkingLog",
+    "coverage_ratios",
+    "run_feedback_regime",
+    "run_upi_teknet_self_test",
     "generate_debug_report",
     "render_debug_markdown",
     "CoreId",
