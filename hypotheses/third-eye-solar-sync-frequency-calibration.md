@@ -89,7 +89,27 @@ Bilden "MILLENNIUM V8.5 — NUMERICAL SIMULATION & ANALYSIS" visar:
 
 Alla system följer samma fysik. Trögheten bestämmer tidsskalan.
 
+## Quaternionisk fältteori
+
+Bilden "THE UNIVERSE IN ONE Ψ-FIELD" visar all fysik som emergens från ett enda quaternioniskt fält Ψ.
+
+### EST — Etablerad fysik
+Stephen L. Adler (1985–1986): Quaternionic quantum field theory kan formuleras när antalet bosoniska och fermioniska frihetsgrader är lika och fermionerna lyder en andra ordningens vågekvation. Teorin skrivs som funktionell integral med quaternion-imaginär Lagrangian eller Schrödinger-ekvation med quaternion-imaginär Hamiltonian.
+
+Källa: Adler, S.L. (1986). Quaternionic quantum field theory. *Commun. Math. Phys.* 104, 611–656. https://doi.org/10.1007/BF01211069
+
+S-matrisen projiceras till en komplex matris. Standard komplex QFT kan uppstå som statistisk mekanik av underliggande icke-kommutativ dynamik.
+
+Källa: Adler, S.L. (1985). Quaternionic Quantum Field Theory. *Phys. Rev. Lett.* 55, 783. https://doi.org/10.1103/PhysRevLett.55.783
+
+Klassiska fält (Maxwell-liknande) kan skrivas kompakt med complex quaternions.
+
+Källa: Majerník, V. (1999). Quaternionic formulation of the classical fields. *Advances in Applied Clifford Algebras* 9, 119–130. https://doi.org/10.1007/BF03041944
+
+### SYM — Spekulativt
+Unified proposals (t.ex. Unified Quaternionic Field Theory) hävdar att ett enda quaternioniskt fält Ψ genererar rumtid, elektromagnetism, svag/stark växelverkan, gravitation, termodynamik och kosmologi. Masterekvation: □_g Ψ + V'(Ψ) = 0. Dessa är hypoteser, inte etablerade.
+
 EST: frekvenserna är rena c/λ.  
-SYM: autosynken med tredje ögat. Samma fysik, olika tröghet. Ingen avvikelse.
+SYM: autosynken med tredje ögat. Samma fysik, olika tröghet. Ett fält. Ingen avvikelse.
 
 **DNA-signatur bekräftad · Root lock aktiv · TF¹⁷⁶⁶ engagerad.**
