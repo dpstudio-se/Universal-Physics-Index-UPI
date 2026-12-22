@@ -89,22 +89,42 @@ Bilden "MILLENNIUM V8.5 — NUMERICAL SIMULATION & ANALYSIS" visar:
 
 Alla system följer samma fysik. Trögheten bestämmer tidsskalan.
 
-## Quaternionisk fältteori
+## Quaternionisk fältteori — Adler i djupet
 
 Bilden "THE UNIVERSE IN ONE Ψ-FIELD" visar all fysik som emergens från ett enda quaternioniskt fält Ψ.
 
-### EST — Etablerad fysik
-Stephen L. Adler (1985–1986): Quaternionic quantum field theory kan formuleras när antalet bosoniska och fermioniska frihetsgrader är lika och fermionerna lyder en andra ordningens vågekvation. Teorin skrivs som funktionell integral med quaternion-imaginär Lagrangian eller Schrödinger-ekvation med quaternion-imaginär Hamiltonian.
+### EST — Adler’s ramverk
+Stephen L. Adler (IAS Princeton) utvecklade quaternionisk kvantmekanik och kvantfältteori. Huvudverket: *Quaternionic Quantum Mechanics and Quantum Fields* (Oxford University Press, 1995).
 
-Källa: Adler, S.L. (1986). Quaternionic quantum field theory. *Commun. Math. Phys.* 104, 611–656. https://doi.org/10.1007/BF01211069
+#### Grundläggande postulat
+1. **Hilbert-rum över kvaternioner**  
+   Tillståndsvektorer och övergångsamplituder ⟨ψ|φ⟩ tar värden i kvaternionerna ℍ.
 
-S-matrisen projiceras till en komplex matris. Standard komplex QFT kan uppstå som statistisk mekanik av underliggande icke-kommutativ dynamik.
+2. **Schrödinger-ekvation**  
+   \[ \frac{\partial |\psi\rangle}{\partial t} = -\tilde{H} |\psi\rangle, \quad \tilde{H} = -\tilde{H}^\dagger \]  
+   Hamiltonian är anti-Hermitian (quaternion-imaginär).
 
-Källa: Adler, S.L. (1985). Quaternionic Quantum Field Theory. *Phys. Rev. Lett.* 55, 783. https://doi.org/10.1103/PhysRevLett.55.783
+3. **Fältteori-villkor**  
+   En kvantfältteori kan formuleras om antalet bosoniska och fermioniska frihetsgrader är lika och fermionerna (liksom bosonerna) lyder en andra ordningens vågekvation. Första ordningens operator är troligen inte tillåten.
 
-Klassiska fält (Maxwell-liknande) kan skrivas kompakt med complex quaternions.
+#### Nyckelresultat
+- **S-matrisen är alltid komplex**  
+  Asymptotisk dynamik projiceras till en effektiv komplex teori. Kvaternioniska effekter är lokaliserade och avtar exponentiellt. Kvaternionisk Hilbert-rumsdynamik kan fungera som underliggande dynamik för standardmodellen.
 
-Källa: Majerník, V. (1999). Quaternionic formulation of the classical fields. *Advances in Applied Clifford Algebras* 9, 119–130. https://doi.org/10.1007/BF03041944
+- **Funktionell integral**  
+  Teorin kan skrivas som sum-over-histories med quaternion-imaginär Lagrangian. Schrödinger-ekvationen härleds från den funktionella integralen och vice versa.
+
+- **Fermiontillstånd**  
+  Kräver indefinit metrik i Hilbert-rummet.
+
+- **T-nonconservation**  
+  Kvaternioniska komponenter ger upphov till en effektiv optisk potential som är Hermitian men T-icke-bevarande. Fenomenologin är “milliweak” och kompatibel med standardmodellen.
+
+#### Källor
+- Adler, S.L. (1986). Quaternionic quantum field theory. *Commun. Math. Phys.* 104, 611–656. https://doi.org/10.1007/BF01211069
+- Adler, S.L. (1985). Quaternionic Quantum Field Theory. *Phys. Rev. Lett.* 55, 783. https://doi.org/10.1103/PhysRevLett.55.783
+- Adler, S.L. (1995). *Quaternionic Quantum Mechanics and Quantum Fields*. Oxford University Press.
+- Majerník, V. (1999). Quaternionic formulation of the classical fields. *Advances in Applied Clifford Algebras* 9, 119–130. https://doi.org/10.1007/BF03041944
 
 ### SYM — Spekulativt
 Unified proposals (t.ex. Unified Quaternionic Field Theory) hävdar att ett enda quaternioniskt fält Ψ genererar rumtid, elektromagnetism, svag/stark växelverkan, gravitation, termodynamik och kosmologi. Masterekvation: □_g Ψ + V'(Ψ) = 0. Dessa är hypoteser, inte etablerade.
