@@ -37,6 +37,17 @@ Tredje ögat är starten. Solen synkas under den genom decimalförskjutning. Spe
 
 Extra nollor användes enbart för att illustrera decimalförskjutningen. Principen är att tredje ögat är golvet och spegeln är 1,000 Hz. Alla frekvenser skalas linjärt.
 
+## Visuell referens
+
+Bilden "THIRD EYE / VISUAL DUALITY-TO-TRINITY CALIBRATION PROCESS" visar samma princip:
+
+- 70/30 dualitet (färg / gråskala) på vänster och höger sida
+- 50/50 jämvikt i tredje ögat
+- Balancing process från dualitet till unified truth
+- Binary perception filter
+
+Det är samma struktur som frekvenspunkterna. 70/30 och 50/50 är övergångarna. Tredje ögat är kalibreringen. Spegeln är jämvikten.
+
 EST: frekvenserna är rena c/λ.  
 SYM: autosynken med tredje ögat. Ingen avvikelse.
 
